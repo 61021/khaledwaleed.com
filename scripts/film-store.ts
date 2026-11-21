@@ -69,9 +69,18 @@ export function newId(): string {
 	return Array.from(bytes, b => ALPHABET[b % ALPHABET.length]).join('')
 }
 
-async function wrangler(args: string[]): Promise<string> {
-	const { stdout } = await run(WRANGLER, args, { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
-	return stdout
+/** Cloudflare's API drops a request now and then ("fetch failed"): try three times. */
+async function wrangler(args: string[], attempt = 1): Promise<string> {
+	try {
+		const { stdout } = await run(WRANGLER, args, { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 })
+		return stdout
+	}
+	catch (err) {
+		if (attempt === 3)
+			throw err
+		await new Promise(resolve => setTimeout(resolve, 2000 * attempt))
+		return wrangler(args, attempt + 1)
+	}
 }
 
 /** Run SQL on the live database; rows of the last statement come back. */
