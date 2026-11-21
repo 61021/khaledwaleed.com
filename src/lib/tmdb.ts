@@ -22,4 +22,6 @@ export interface FilmMeta {
 	/** Director(s) for films; creator(s) for TV. */
 	directors: string[]
 	posterPath: string | null
+	/** '' when TMDB knows no IMDb id; missing on responses cached before it was sent. */
+	imdbId?: string
 }

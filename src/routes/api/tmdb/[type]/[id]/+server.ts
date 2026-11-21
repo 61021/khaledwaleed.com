@@ -31,14 +31,17 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 	if (!key)
 		return json({ error: 'TMDB key not configured' }, { status: 503 })
 
-	const path = type === 'movie' ? `/movie/${id}?append_to_response=credits` : `/tv/${id}`
+	const path = type === 'movie'
+		? `/movie/${id}?append_to_response=credits,external_ids`
+		: `/tv/${id}?append_to_response=external_ids`
 	const r = await fetch(
-		`https://api.themoviedb.org/3${path}${path.includes('?') ? '&' : '?'}api_key=${key}`,
+		`https://api.themoviedb.org/3${path}&api_key=${key}`,
 		{ headers: { Accept: 'application/json' } },
 	)
 	if (!r.ok)
 		return json({ error: 'not found' }, { status: 404 })
 	const d = (await r.json()) as TmdbObj
+	const imdbId = String((d.external_ids as TmdbObj | undefined)?.imdb_id ?? '')
 
 	let meta: FilmMeta
 	if (type === 'movie') {
@@ -51,6 +54,7 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 			genres: names(d.genres),
 			directors: crew.filter(c => c.job === 'Director').map(c => c.name as string),
 			posterPath: (d.poster_path as string) ?? null,
+			imdbId,
 		}
 	}
 	else {
@@ -62,6 +66,7 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 			genres: names(d.genres),
 			directors: names(d.created_by),
 			posterPath: (d.poster_path as string) ?? null,
+			imdbId,
 		}
 	}
 

@@ -17,6 +17,8 @@ export interface FilmMetaFields {
 	directors: string[]
 	/** TMDB poster_path; '' = none. */
 	posterPath: string
+	/** tt-id; '' = none. The score itself arrives with scripts/imdb-ratings.ts. */
+	imdbId: string
 }
 
 /** Shape a TMDB FilmMeta response into the stored snapshot columns. */
@@ -29,6 +31,7 @@ export function metaToFields(m: FilmMeta): FilmMetaFields {
 		genres: m.genres,
 		directors: m.directors,
 		posterPath: m.posterPath ?? '',
+		imdbId: m.imdbId ?? '',
 	}
 }
 
@@ -46,6 +49,9 @@ export interface FilmRecord extends FilmMetaFields {
 	privateNotes: string
 	/** Filename of our own copy of the poster; '' until /manage has stored it. */
 	poster: string
+	/** 0 = not rated yet. */
+	imdbRating: number
+	imdbVotes: number
 }
 
 /** Fields written when adding/updating a title. */
@@ -78,4 +84,7 @@ export interface PersonalFilm {
 	/** minutes; movie runtime or TV episode runtime; 0 = unknown */
 	runtime: number
 	genres: string[]
+	imdbId: string
+	/** 0 = not rated yet. */
+	imdbRating: number
 }

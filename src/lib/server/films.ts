@@ -4,15 +4,15 @@ import type { D1Database } from '@cloudflare/workers-types'
 
 /** What /films may read: never privateNotes, never the TMDB posterPath. */
 export const PUBLIC_COLUMNS
-	= 'id, tmdbId, type, rating, watched, watchedOn, notes, title, year, format, directors, poster, runtime, genres'
+	= 'id, tmdbId, type, rating, watched, watchedOn, notes, title, year, format, directors, poster, runtime, genres, imdbId, imdbRating'
 
 export const ORDER = 'ORDER BY rating DESC, watchedOn DESC, rowid ASC'
 
 export type FilmRow = Omit<FilmRecord, 'genres' | 'directors'> & { genres: string, directors: string }
 
-type Editable = Omit<FilmRecord, 'id' | 'poster'>
+type Editable = Omit<FilmRecord, 'id' | 'poster' | 'imdbRating' | 'imdbVotes'>
 
-const TEXT = ['watchedOn', 'notes', 'privateNotes', 'title', 'format', 'posterPath'] as const
+const TEXT = ['watchedOn', 'notes', 'privateNotes', 'title', 'format', 'posterPath', 'imdbId'] as const
 const INTEGER = ['tmdbId', 'rating', 'watched', 'year', 'runtime'] as const
 const LISTS = ['genres', 'directors'] as const
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789'
@@ -137,7 +137,7 @@ export function isDuplicate(err: unknown): boolean {
 	return err instanceof Error && /UNIQUE constraint failed/i.test(err.message)
 }
 
-type PublicRow = Pick<FilmRow, 'id' | 'tmdbId' | 'type' | 'rating' | 'watched' | 'watchedOn' | 'notes' | 'title' | 'year' | 'format' | 'directors' | 'poster' | 'runtime' | 'genres'>
+type PublicRow = Pick<FilmRow, 'id' | 'tmdbId' | 'type' | 'rating' | 'watched' | 'watchedOn' | 'notes' | 'title' | 'year' | 'format' | 'directors' | 'poster' | 'runtime' | 'genres' | 'imdbId' | 'imdbRating'>
 
 /** The public log, rating desc then most recently watched. */
 export async function listPublicFilms(db: D1Database): Promise<PersonalFilm[]> {
@@ -157,6 +157,8 @@ export async function listPublicFilms(db: D1Database): Promise<PersonalFilm[]> {
 		poster: f.poster,
 		runtime: f.runtime,
 		genres: parseList(f.genres),
+		imdbId: f.imdbId,
+		imdbRating: f.imdbRating,
 	}))
 	films.sort((a, b) => b.rating - a.rating || b.watchedOn.localeCompare(a.watchedOn))
 	return films
