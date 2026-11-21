@@ -1,9 +1,10 @@
 <script lang='ts'>
 	import type { FilmInput, FilmMetaFields, FilmRecord } from '$lib/films'
 	import type { FilmMeta, MediaType, SearchResult } from '$lib/tmdb'
-	import { beforeNavigate } from '$app/navigation'
+	import { afterNavigate, beforeNavigate } from '$app/navigation'
 	import { Container } from '$lib'
 	import Poster from '$lib/components/Poster.svelte'
+	import { formatDate } from '$lib/dates'
 	import { metaToFields } from '$lib/films'
 	import { posterRef, tmdbRef } from '$lib/posters'
 	import { onMount } from 'svelte'
@@ -93,21 +94,37 @@
 		}
 	}
 
-	// --- Add / edit form -------------------------------------------------
+	function onSearchSubmit(e: Event) {
+		e.preventDefault()
+		if (results.length)
+			pick(results[0])
+	}
+
+	const focusField = (el: HTMLElement): void => el.focus({ preventScroll: true })
+
+	// The router hands focus to <body> once the page is in; take it back.
+	afterNavigate(() => document.getElementById('mg-search')?.focus({ preventScroll: true }))
+
+	// --- The sheet: one title, its details, and the score keys -------------
+	// A score key is the save: tapping one writes everything on the sheet.
+	const SCORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
 	let selected = $state<SearchResult | null>(null)
 	let editing = $state<FilmRecord | null>(null)
-	let rating = $state(8)
+	let rating = $state(0)
 	let watched = $state(1)
-	let watchedOn = $state(today())
+	let watchedOn = $state(day(0))
 	let notes = $state('')
 	let privateNotes = $state('')
-	let saving = $state(false)
+	let notesOpen = $state(false)
+	let savingScore = $state(0)
 	let saveError = $state('')
-	/** The form's values as they were loaded, for the unsaved-work guard. */
+	let saved = $state<FilmRecord | null>(null)
+	/** The sheet's values as they were loaded, for the unsaved-work guard. */
 	let baseline = $state('')
 
 	function formSnapshot(): string {
-		return JSON.stringify([rating, watched, watchedOn, notes, privateNotes])
+		return JSON.stringify([watched, watchedOn, notes, privateNotes])
 	}
 
 	const dirty = $derived(!!selected && formSnapshot() !== baseline)
@@ -123,53 +140,60 @@
 			e.preventDefault()
 	}
 
-	function today() {
-		return new Date().toISOString().slice(0, 10)
+	/** A local calendar day as yyyy-mm-dd; `back` days before today. */
+	function day(back: number): string {
+		const d = new Date(Date.now() - back * 86_400_000)
+		return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 	}
+
+	const DAYS = [
+		{ label: 'Today', value: day(0) },
+		{ label: 'Yesterday', value: day(1) },
+	]
 
 	/** The record already holding this search result, if any. */
 	const existing = (r: SearchResult): FilmRecord | undefined =>
 		films.find(f => f.tmdbId === r.tmdbId && f.type === r.mediaType)
 
-	function pick(r: SearchResult) {
-		// Already in the collection? Jump straight to editing that record;
-		// saving a duplicate would only bounce off the unique index.
-		const dupe = existing(r)
-		if (dupe)
-			return edit(dupe)
+	function open(r: SearchResult, record: FilmRecord | null) {
 		selected = r
-		editing = null
-		rating = 8
-		watched = 1
-		watchedOn = today()
-		notes = ''
-		privateNotes = ''
+		editing = record
+		rating = record?.rating ?? 0
+		watched = record?.watched ?? 1
+		watchedOn = record?.watchedOn?.slice(0, 10) || day(0)
+		notes = record?.notes ?? ''
+		privateNotes = record?.privateNotes ?? ''
+		notesOpen = false
+		saveError = ''
+		saved = null
 		results = []
 		query = ''
 		baseline = formSnapshot()
 	}
 
+	function pick(r: SearchResult) {
+		const record = existing(r)
+		if (!record)
+			return open(r, null)
+		// Searching for a title that is already logged means watching it again.
+		open(r, record)
+		watched = record.watched + 1
+		watchedOn = day(0)
+		baseline = formSnapshot()
+	}
+
 	function edit(f: FilmRecord) {
-		editing = f
-		selected = {
+		open({
 			tmdbId: f.tmdbId,
 			mediaType: f.type,
 			title: f.title || `#${f.tmdbId}`,
 			year: f.year ?? 0,
 			posterPath: f.posterPath || null,
-		}
-		rating = f.rating
-		watched = f.watched
-		watchedOn = f.watchedOn?.slice(0, 10) || today()
-		notes = f.notes ?? ''
-		privateNotes = f.privateNotes ?? ''
-		results = []
-		query = ''
-		baseline = formSnapshot()
-		window.scrollTo({ top: 0, behavior: 'smooth' })
+		}, f)
+		window.scrollTo({ top: 0 })
 	}
 
-	function cancel() {
+	function close() {
 		selected = null
 		editing = null
 		saveError = ''
@@ -203,11 +227,10 @@
 		}
 	}
 
-	async function save(e: Event) {
-		e.preventDefault()
-		if (!selected)
+	async function save(score: number) {
+		if (!selected || savingScore)
 			return
-		saving = true
+		savingScore = score
 		saveError = ''
 		// Denormalize the TMDB snapshot into the record, so the public page
 		// renders everything from D1 in one query.
@@ -218,7 +241,7 @@
 			? {} // TMDB is down; keep the stored snapshot rather than degrade it
 			: {
 				// TMDB is down: keep the essentials from the search pick;
-						// the refresh button can fill in directors/genres later.
+						// the refresh action can fill in directors/genres later.
 				title: selected.title,
 				year: selected.year,
 				format: selected.mediaType === 'tv' ? 'TV Series' : 'Movie',
@@ -230,7 +253,7 @@
 		const data: FilmInput = {
 			tmdbId: selected.tmdbId,
 			type: selected.mediaType,
-			rating,
+			rating: score,
 			watched,
 			watchedOn,
 			notes,
@@ -243,25 +266,43 @@
 				: await api<FilmRecord>('', { method: 'POST', body: data })
 			// The image becomes ours at save time; skip only when the stored
 			// file already matches this TMDB poster.
-			if (data.posterPath && (!rec.poster || data.posterPath !== editing?.posterPath))
-				await ensurePoster(rec.id, data.posterPath)
-			cancel()
-			await loadFilms()
+			const stored = data.posterPath && (!rec.poster || data.posterPath !== editing?.posterPath)
+				? await ensurePoster(rec.id, data.posterPath)
+				: null
+			const record = stored ?? rec
+			films = [record, ...films.filter(f => f.id !== record.id)]
+			close()
+			saved = record
 		}
 		catch (err) {
 			if (!expired(err))
 				saveError = (err as Error).message || 'Could not save.'
 		}
 		finally {
-			saving = false
+			savingScore = 0
 		}
 	}
 
-	// --- Collection list -------------------------------------------------
+	// --- The log -----------------------------------------------------------
 	// Reassigned wholesale on every change (see refreshMeta), so raw state
 	// skips proxying a few hundred records.
+	const RECENT = 8
+
 	let films = $state.raw<FilmRecord[]>([])
+	let loading = $state(true)
 	let listError = $state('')
+	let find = $state('')
+	let showAll = $state(false)
+
+	// Latest first: the title to fix is almost always the one just logged.
+	const recent = $derived(
+		films.toSorted((a, b) => (b.watchedOn ?? '').localeCompare(a.watchedOn ?? '')),
+	)
+	const matching = $derived.by(() => {
+		const q = find.trim().toLowerCase()
+		return q ? recent.filter(f => f.title.toLowerCase().includes(q)) : recent
+	})
+	const shown = $derived(showAll || find.trim() ? matching : matching.slice(0, RECENT))
 
 	async function loadFilms() {
 		listError = ''
@@ -270,21 +311,25 @@
 		}
 		catch (err) {
 			if (!expired(err))
-				listError = (err as Error).message || 'Could not load your collection.'
+				listError = (err as Error).message || 'Could not load the log.'
+		}
+		finally {
+			loading = false
 		}
 	}
 
 	async function remove(f: FilmRecord) {
 		// eslint-disable-next-line no-alert
-		if (!confirm('Remove this title from your collection?'))
+		if (!confirm(`Remove ${f.title} from the log?`))
 			return
 		try {
 			await api(`/${f.id}`, { method: 'DELETE' })
 			films = films.filter(x => x.id !== f.id)
+			close()
 		}
 		catch (err) {
 			if (!expired(err))
-				listError = (err as Error).message || 'Could not remove.'
+				saveError = (err as Error).message || 'Could not remove.'
 		}
 	}
 
@@ -351,10 +396,10 @@
 	}
 
 	// Re-fetch one title's snapshot (poster swaps, corrected credits, …).
-	let refreshingId = $state<string | null>(null)
+	let refreshing = $state(false)
 	async function refreshMeta(f: FilmRecord) {
-		refreshingId = f.id
-		listError = ''
+		refreshing = true
+		saveError = ''
 		const m = await fetchMeta(f.type, f.tmdbId)
 		if (m) {
 			const fields = metaToFields(m)
@@ -366,22 +411,31 @@
 					= fields.posterPath && (fields.posterPath !== f.posterPath || !f.poster)
 						? await ensurePoster(f.id, fields.posterPath)
 						: null
-				films = films.map(x =>
-					x.id === f.id ? { ...x, ...fields, ...(stored ? { poster: stored.poster } : {}) } : x,
-				)
+				const next = { ...f, ...fields, ...(stored ? { poster: stored.poster } : {}) }
+				films = films.map(x => (x.id === f.id ? next : x))
+				if (editing?.id === f.id)
+					editing = next
 			}
 			catch (err) {
 				if (!expired(err))
-					listError = (err as Error).message || 'Could not refresh.'
+					saveError = (err as Error).message || 'Could not refresh.'
 			}
 		}
 		else {
-			listError = 'TMDB is unreachable. Try again shortly.'
+			saveError = 'TMDB is unreachable. Try again shortly.'
 		}
-		refreshingId = null
+		refreshing = false
 	}
 
-	const kind = (t: MediaType) => (t === 'tv' ? 'TV' : 'Film')
+	const kind = (t: MediaType) => (t === 'tv' ? 'Series' : 'Film')
+
+	const rowLine = (f: FilmRecord): string =>
+		[
+			f.year || '',
+			f.imdbRating ? `IMDb ${f.imdbRating.toFixed(1)}` : '',
+			f.watched > 1 ? `${f.watched} viewings` : '',
+			f.watchedOn ? formatDate(f.watchedOn) : '',
+		].filter(Boolean).join(' · ')
 </script>
 
 <svelte:head>
@@ -391,6 +445,15 @@
 
 <svelte:window onbeforeunload={onBeforeUnload} />
 
+{#snippet star(size: number)}
+	<svg xmlns='http://www.w3.org/2000/svg' width={size} height={size} viewBox='0 0 256 256' aria-hidden='true'
+	><!-- Icon from Phosphor by Phosphor Icons - https://github.com/phosphor-icons/core/blob/main/LICENSE --><path
+		fill='currentColor'
+		d='m234.29 114.85l-45 38.83L203 211.75a16.4 16.4 0 0 1-24.5 17.82L128 198.49l-50.53 31.08A16.4 16.4 0 0 1 53 211.75l13.76-58.07l-45-38.83A16.46 16.46 0 0 1 31.08 86l59-4.76l22.76-55.08a16.36 16.36 0 0 1 30.27 0l22.75 55.08l59 4.76a16.46 16.46 0 0 1 9.37 28.86Z'
+	/></svg
+	>
+{/snippet}
+
 <Container size='prose'>
 	{#if sessionLost}
 		<section class='signin'>
@@ -399,111 +462,161 @@
 			<button class='btn mt-6' type='button' onclick={() => location.reload()}>Reload</button>
 		</section>
 	{:else}
-		<section class='mt-4'>
+		<section class='pt-24'>
 			<div class='flex items-baseline justify-between gap-4'>
-				<h1 class='m-title'>Manage · Films</h1>
+				<h1 class='m-title'>Log a film</h1>
 				<a class='link-quiet' href='/cdn-cgi/access/logout' data-sveltekit-reload>Sign out</a>
 			</div>
 
+			<p class='sr-only' role='status'>{saved ? `Saved ${saved.title}, ${saved.rating} out of 10.` : ''}</p>
+
 			{#if !selected}
-				<!-- Search to add -->
-				<div class='mt-4'>
-					<label class='lbl' for='mg-search'>Add a title</label>
+				<form class='mt-5' role='search' onsubmit={onSearchSubmit}>
+					<label class='sr-only' for='mg-search'>Search a film or series</label>
 					<input
 						id='mg-search'
 						name='q'
-						class='field mt-1.5 w-full'
+						class='field'
 						type='search'
-						placeholder='Search a film or show to add…'
+						placeholder='Search a film or series'
 						autocomplete='off'
+						autocapitalize='off'
+						spellcheck='false'
+						enterkeyhint='search'
 						bind:value={query}
 						oninput={onQuery}
+						{@attach focusField}
 					/>
-					{#if searching}<p class='muted mt-3'>Searching…</p>{/if}
-					{#if results.length}
-						<ul class='results mt-3'>
-							{#each results as r (r.mediaType + r.tmdbId)}
-								{@const dupe = existing(r)}
-								<li>
-									<button class='result' type='button' onclick={() => pick(r)}>
-										<Poster poster={tmdbRef(r.posterPath)} alt="" width={42} />
-										<span class='result-main'>
-											<span class='result-title'>{r.title}</span>
-											<span class='muted'>{r.year || '?'} · {kind(r.mediaType)}</span>
-										</span>
-										<span class={['result-add', dupe && 'always']}
-										>{dupe ? 'In collection · Edit' : 'Add'}</span
-										>
-									</button>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</div>
+				</form>
+
+				{#if saved && !query}
+					<div class='saved mt-3'>
+						<span class='saved-text'>
+							Saved <b>{saved.title}</b>
+							<span class='saved-score'>{@render star(12)}{saved.rating}</span>
+						</span>
+						<button class='link-quiet' type='button' onclick={() => saved && edit(saved)}>Edit</button>
+					</div>
+				{/if}
+
+				{#if results.length}
+					<ul class='results mt-2'>
+						{#each results as r (r.mediaType + r.tmdbId)}
+							{@const dupe = existing(r)}
+							<li>
+								<button class='result' type='button' onclick={() => pick(r)}>
+									<Poster poster={tmdbRef(r.posterPath)} alt="" width={44} />
+									<span class='result-main'>
+										<span class='result-title'>{r.title}</span>
+										<span class='muted'>{r.year || 'No year'} · {kind(r.mediaType)}</span>
+									</span>
+									{#if dupe}
+										<span class='result-mine'>{@render star(12)}{dupe.rating}</span>
+									{/if}
+								</button>
+							</li>
+						{/each}
+					</ul>
+				{:else if searching}
+					<ul class='results mt-2' aria-hidden='true'>
+						{#each { length: 4 }, i (i)}
+							<li class='ghost-row'><span class='ghost-poster'></span><span class='ghost-line'></span></li>
+						{/each}
+					</ul>
+				{:else if query.trim()}
+					<p class='muted mt-4'>Nothing on TMDB matches “{query.trim()}”. Try the original title or add the year.</p>
+				{/if}
 			{:else}
-				<!-- Add / edit details -->
-				<form class='card mt-8' onsubmit={save}>
-					<div class='flex gap-4'>
+				<div class='sheet mt-5'>
+					<div class='sheet-head'>
 						<Poster
 							poster={(editing && posterRef(editing)) || tmdbRef(selected.posterPath)}
 							alt=""
-							width={66}
+							width={56}
 							vivid
 						/>
-						<div class='min-w-0'>
+						<div class='min-w-0 flex-1'>
 							<div class='result-title'>{selected.title}</div>
-							<div class='muted'>{selected.year || '?'} · {kind(selected.mediaType)}</div>
-							<div class='muted mt-1 text-xs'>{editing ? 'Editing' : 'Adding'}</div>
+							<div class='muted'>{selected.year || 'No year'} · {kind(selected.mediaType)}</div>
 						</div>
+						<button class='link-quiet' type='button' onclick={close}>Cancel</button>
 					</div>
 
-					<div class='mt-5 grid gap-4 sm:grid-cols-3'>
-						<label class='lbl'
-						>Rating
-							<input
-								class='field'
-								type='number'
-								min='1'
-								max='10'
-								step='1'
-								bind:value={rating}
-								required
-							/>
-						</label>
-						<label class='lbl'
-						>Times watched
-							<input class='field' type='number' min='1' step='1' bind:value={watched} />
-						</label>
-						<label class='lbl'
-						>Watched on
-							<input class='field' type='date' bind:value={watchedOn} />
-						</label>
-					</div>
+					<fieldset class='group mt-5'>
+						<legend class='lbl'>Watched</legend>
+						<div class='days'>
+							{#each DAYS as d (d.value)}
+								<button
+									type='button'
+									class={['chip', watchedOn === d.value && 'on']}
+									aria-pressed={watchedOn === d.value}
+									onclick={() => (watchedOn = d.value)}
+								>{d.label}</button>
+							{/each}
+							<label class='date'>
+								<span class='sr-only'>Another date</span>
+								<input type='date' bind:value={watchedOn} max={day(0)} />
+							</label>
+						</div>
+					</fieldset>
 
-					<label class='lbl mt-4'
-					>Note <span class='muted'>(public)</span>
-						<textarea class='field' rows='2' bind:value={notes}></textarea>
-					</label>
-					<label class='lbl mt-4'
-					>Private note <span class='muted'>(hidden on the site)</span>
-						<textarea class='field' rows='2' bind:value={privateNotes}></textarea>
-					</label>
+					{#if editing}
+						<div class='group mt-4'>
+							<span class='lbl' id='mg-viewings'>Viewings</span>
+							<div class='stepper' role='group' aria-labelledby='mg-viewings'>
+								<button type='button' class='chip' aria-label='One viewing fewer' disabled={watched <= 1} onclick={() => watched--}>−</button>
+								<output class='stepper-n'>{watched}</output>
+								<button type='button' class='chip' aria-label='One more viewing' onclick={() => watched++}>+</button>
+							</div>
+						</div>
+					{/if}
+
+					{#if notesOpen}
+						<label class='lbl mt-4'
+						>Note, shown on the site
+							<textarea class='field' rows='2' bind:value={notes}></textarea>
+						</label>
+						<label class='lbl mt-4'
+						>Private note, never shown
+							<textarea class='field' rows='2' bind:value={privateNotes}></textarea>
+						</label>
+					{:else}
+						<button class='link-quiet mt-4' type='button' onclick={() => (notesOpen = true)}>
+							{notes || privateNotes ? 'Edit the notes' : 'Add a note'}
+						</button>
+					{/if}
+
+					<fieldset class='group mt-6' disabled={!!savingScore}>
+						<legend class='lbl'>{editing ? 'Tap a score to save' : 'Tap your score to save'}</legend>
+						<div class='keys'>
+							{#each SCORES as n (n)}
+								<button
+									type='button'
+									class={['key', rating === n && 'on', savingScore === n && 'busy']}
+									aria-label={`${n} out of 10${rating === n ? ', the current score' : ''}`}
+									onclick={() => save(n)}
+								>{n}</button>
+							{/each}
+						</div>
+					</fieldset>
 
 					{#if saveError}<p class='err mt-3' role='alert'>{saveError}</p>{/if}
-					<div class='mt-5 flex items-center gap-4'>
-						<button class='btn' type='submit' disabled={saving}>
-							{saving ? 'Saving…' : editing ? 'Save changes' : 'Add to collection'}
-						</button>
-						<button class='link-quiet' type='button' onclick={cancel}>Cancel</button>
-					</div>
-				</form>
+					<p class='muted mt-3' role='status'>{savingScore ? 'Saving…' : ''}</p>
+
+					{#if editing}
+						{@const record = editing}
+						<div class='sheet-foot'>
+							<button class='link-quiet' type='button' disabled={refreshing} onclick={() => refreshMeta(record)}>
+								{refreshing ? 'Refreshing…' : 'Refresh from TMDB'}
+							</button>
+							<button class='link-quiet del' type='button' onclick={() => remove(record)}>Remove from the log</button>
+						</div>
+					{/if}
+				</div>
 			{/if}
 
-			<!-- The collection -->
-			<h2 class='m-sub mt-4'>In your collection · {films.length}</h2>
-			{#if listError}<p class='err mt-2' role='alert'>{listError}</p>{/if}
 			{#if syncing || missing.length}
-				<div class='banner mt-3'>
+				<div class='banner mt-6'>
 					{#if syncing}
 						<span class='muted'>Syncing TMDB snapshots… {syncDone}/{syncTotal}</span>
 					{:else}
@@ -526,56 +639,52 @@
 					{/if}
 				</div>
 			{/if}
-			<ul class='mt-3 divide-y divide-[var(--rule)]'>
-				{#each films as f (f.id)}
-					<li class='row'>
-						<Poster poster={posterRef(f) ?? tmdbRef(f.posterPath)} alt="" width={40} />
-						<div class='row-main'>
-							<div class='result-title'>{f.title || `#${f.tmdbId}`}</div>
-							<div class='muted'>
-								{f.year ? `${f.year} · ` : ''}rating {f.rating} · seen {f.watched}× · {f.watchedOn?.slice(
-									0,
-									10,
-								)}
-							</div>
-						</div>
-						<div class='row-actions'>
-							<button class='link-quiet' type='button' onclick={() => edit(f)}>Edit</button>
-							<button
-								class='link-quiet icon-btn'
-								type='button'
-								onclick={() => refreshMeta(f)}
-								disabled={refreshingId === f.id}
-								title='Re-fetch TMDB metadata'
-								aria-label='Refresh metadata'
-							>{#if refreshingId === f.id}…{:else}<svg
-								xmlns='http://www.w3.org/2000/svg'
-								width='14'
-								height='14'
-								viewBox='0 0 256 256'
-								aria-hidden='true'
-							><!-- Icon from Phosphor by Phosphor Icons - https://github.com/phosphor-icons/core/blob/main/LICENSE --><path
-								fill='currentColor'
-								d='M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z'
-							/></svg
-							>{/if}</button
-							>
-							<button
-								class='del icon-btn'
-								type='button'
-								onclick={() => remove(f)}
-								aria-label='Remove'
-							><svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 256 256' aria-hidden='true'
-							><!-- Icon from Phosphor by Phosphor Icons - https://github.com/phosphor-icons/core/blob/main/LICENSE --><path
-								fill='currentColor'
-								d='M205.66 194.34a8 8 0 0 1-11.32 11.32L128 139.31l-66.34 66.35a8 8 0 0 1-11.32-11.32L116.69 128L50.34 61.66a8 8 0 0 1 11.32-11.32L128 116.69l66.34-66.35a8 8 0 0 1 11.32 11.32L139.31 128Z'
-							/></svg
-							></button
-							>
-						</div>
-					</li>
-				{/each}
-			</ul>
+
+			<div class='log-head mt-8'>
+				<h2 class='m-sub'>{find.trim() || showAll ? 'The log' : 'Latest'}</h2>
+				{#if films.length > RECENT}
+					<label class='log-find'>
+						<span class='sr-only'>Find in the log</span>
+						<input class='field field-sm' type='search' placeholder='Find in the log' autocomplete='off' bind:value={find} />
+					</label>
+				{/if}
+			</div>
+			{#if listError}
+				<div class='banner mt-3' role='alert'>
+					<span class='err'>{listError}</span>
+					<button class='btn-sm' type='button' onclick={loadFilms}>Try again</button>
+				</div>
+			{:else if loading}
+				<ul class='mt-2' aria-hidden='true'>
+					{#each { length: 5 }, i (i)}
+						<li class='ghost-row'><span class='ghost-poster'></span><span class='ghost-line'></span></li>
+					{/each}
+				</ul>
+			{:else if !films.length}
+				<p class='muted mt-3'>Nothing logged yet. Search a title above, tap a score, and it lands here.</p>
+			{:else if !shown.length}
+				<p class='muted mt-3'>Nothing in the log matches “{find.trim()}”.</p>
+			{:else}
+				<ul class='mt-2 divide-y divide-[var(--rule)]'>
+					{#each shown as f (f.id)}
+						<li>
+							<button class='row' type='button' onclick={() => edit(f)}>
+								<Poster poster={posterRef(f) ?? tmdbRef(f.posterPath)} alt="" width={40} />
+								<span class='row-main'>
+									<span class='result-title'>{f.title || `#${f.tmdbId}`}</span>
+									<span class='muted'>{rowLine(f)}</span>
+								</span>
+								<span class='result-mine'>{@render star(12)}{f.rating}</span>
+							</button>
+						</li>
+					{/each}
+				</ul>
+				{#if !showAll && !find.trim() && films.length > RECENT}
+					<button class='link-quiet mt-4' type='button' onclick={() => (showAll = true)}>
+						Show all {films.length}
+					</button>
+				{/if}
+			{/if}
 		</section>
 	{/if}
 </Container>
@@ -583,7 +692,7 @@
 <style>
 	.signin {
 		max-width: 22rem;
-		margin: 4rem auto 0;
+		margin: 7rem auto 0;
 	}
 
 	.m-title {
@@ -610,32 +719,54 @@
 		font-size: 0.9rem;
 	}
 
+	/* 16px keeps iOS from zooming the page when a field takes focus. */
 	.field {
 		width: 100%;
-		padding: 0.6rem 0.8rem;
+		padding: 0.75rem 0.9rem;
 		border: 1px solid var(--rule);
 		border-radius: 0.6rem;
 		background: var(--bg-soft);
 		color: var(--ink);
 		font-family: var(--font-body);
 		font-size: 1rem;
+		font-weight: 400;
+		letter-spacing: 0;
+		text-transform: none;
 		transition: border-color var(--dur-quick) var(--ease-out);
 	}
 	.field:focus {
 		outline: none;
 		border-color: var(--accent);
 	}
+	.field-sm {
+		padding: 0.45rem 0.7rem;
+	}
 
 	.lbl {
 		display: flex;
 		flex-direction: column;
-		gap: 0.35rem;
+		gap: 0.45rem;
+		padding: 0;
 		font-family: var(--font-body);
 		font-size: 0.78rem;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		font-weight: 600;
 		color: var(--ink-muted);
+	}
+
+	.group {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-width: 0;
+		margin-inline: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.group > legend {
+		margin-bottom: 0.45rem;
 	}
 
 	.btn {
@@ -653,69 +784,256 @@
 	.btn:hover {
 		opacity: 0.9;
 	}
-	.btn:disabled {
-		opacity: 0.55;
-		cursor: default;
-	}
 
-	.card {
-		padding: 1.25rem;
+	/* ---------- The sheet ---------- */
+	.sheet {
+		padding: 1rem;
 		border: 1px solid var(--rule);
 		border-radius: 1rem;
 		background: var(--bg-soft);
 	}
 
+	.sheet-head {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.9rem;
+	}
+
+	.sheet-foot {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 1rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+	}
+
+	.days,
+	.stepper {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.chip,
+	.key,
+	.date input {
+		min-height: 2.75rem;
+		border: 1px solid var(--rule);
+		border-radius: 0.6rem;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: var(--font-body);
+		font-size: 1rem;
+		font-variant-numeric: tabular-nums;
+		cursor: pointer;
+		transition:
+			border-color var(--dur-quick) var(--ease-out),
+			background-color var(--dur-quick) var(--ease-out),
+			color var(--dur-quick) var(--ease-out),
+			scale var(--dur-quick) var(--ease-out);
+	}
+
+	.chip {
+		padding: 0 0.95rem;
+	}
+
+	.date input {
+		padding: 0 0.7rem;
+		color-scheme: dark;
+	}
+
+	.chip:active,
+	.key:active {
+		scale: 0.97;
+	}
+
+	.chip.on,
+	.key.on {
+		border-color: var(--accent);
+		background: var(--accent);
+		color: var(--bg);
+		font-weight: 600;
+	}
+
+	.chip:disabled {
+		color: var(--ink-dim);
+		cursor: default;
+	}
+
+	.stepper-n {
+		min-width: 2rem;
+		text-align: center;
+		font-family: var(--font-body);
+		font-size: 1.05rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--ink);
+	}
+
+	.keys {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.5rem;
+	}
+
+	.key {
+		min-height: 3.25rem;
+		font-size: 1.15rem;
+	}
+
+	fieldset:disabled .key:not(.busy) {
+		color: var(--ink-dim);
+		cursor: default;
+	}
+
+	.key.busy {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	@media (hover: hover) {
+		.chip:not(.on):not(:disabled):hover,
+		.key:not(.on):hover,
+		.date input:hover {
+			border-color: var(--accent);
+		}
+	}
+
+	.chip:focus-visible,
+	.key:focus-visible,
+	.date input:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	/* ---------- Saved line ---------- */
+	.saved {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.6rem 0.9rem;
+		border: 1px solid color-mix(in oklab, var(--accent) 32%, var(--rule));
+		border-radius: 0.6rem;
+		background: color-mix(in oklab, var(--accent) 7%, var(--bg-soft));
+	}
+
+	.saved-text {
+		min-width: 0;
+		font-size: 0.95rem;
+		color: var(--ink-muted);
+	}
+
+	.saved-text b {
+		font-weight: 600;
+		color: var(--ink);
+	}
+
+	.saved-score,
+	.result-mine {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.25rem;
+		color: var(--accent);
+		font-family: var(--font-body);
+		font-size: 0.95rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.saved-score {
+		margin-left: 0.35rem;
+		vertical-align: -0.1em;
+	}
+
+	/* ---------- Search results and log rows ---------- */
 	.results {
 		display: flex;
 		flex-direction: column;
-		gap: 0.25rem;
 	}
-	.result {
+
+	.result,
+	.row {
 		display: flex;
 		align-items: center;
 		gap: 0.9rem;
 		width: 100%;
+		min-height: 3.5rem;
 		padding: 0.5rem;
-		border-radius: 0.7rem;
+		border-radius: 0.6rem;
 		text-align: left;
 		cursor: pointer;
 		transition: background-color var(--dur-quick) var(--ease-out);
 	}
-	.result:hover {
-		background: var(--bg-soft);
+
+	.row {
+		padding: 0.65rem 0.25rem;
 	}
-	.result-main {
+
+	@media (hover: hover) {
+		.result:hover,
+		.row:hover {
+			background: var(--bg-soft);
+		}
+	}
+
+	.result:focus-visible,
+	.row:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+	}
+
+	.result-main,
+	.row-main {
 		display: flex;
 		min-width: 0;
 		flex: 1;
 		flex-direction: column;
+		gap: 0.15rem;
 	}
+
 	.result-title {
 		font-family: var(--font-display);
 		font-size: 1.1rem;
 		color: var(--ink);
 		line-height: 1.2;
 	}
-	.result-add {
-		font-family: var(--font-body);
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: var(--accent);
-		opacity: 0;
-		transition: opacity var(--dur-quick) var(--ease-out);
+
+	.ghost-row {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.5rem 0.25rem;
 	}
-	.result:hover .result-add {
-		opacity: 1;
+
+	.ghost-poster,
+	.ghost-line {
+		background: var(--bg-soft);
+		border-radius: 0.3rem;
 	}
-	/* Titles already in the collection announce it before hover. */
-	.result-add.always {
-		opacity: 1;
-		color: var(--ink-muted);
+
+	.ghost-poster {
+		width: 44px;
+		height: 66px;
 	}
-	.result:hover .result-add.always {
-		color: var(--accent);
+
+	.ghost-line {
+		width: min(14rem, 55%);
+		height: 1rem;
+	}
+
+	/* ---------- The log ---------- */
+	.log-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.log-find {
+		width: min(13rem, 55%);
 	}
 
 	.banner {
@@ -746,33 +1064,8 @@
 		opacity: 0.9;
 	}
 
-	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		padding: 0.7rem 0.25rem;
-	}
-	.row-main {
-		min-width: 0;
-		flex: 1;
-	}
-	.row-actions {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		flex-shrink: 0;
-	}
-	.icon-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		line-height: 1;
-	}
-
 	.del {
 		color: var(--ink-dim);
-		cursor: pointer;
-		transition: color var(--dur-quick) var(--ease-out);
 	}
 	.del:hover {
 		color: color-mix(in oklab, var(--danger) 78%, var(--ink));
