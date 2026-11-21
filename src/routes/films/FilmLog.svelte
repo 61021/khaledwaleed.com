@@ -27,8 +27,7 @@
 	const key = (f: Personal): string => `${f.type}/${f.tmdbId}`
 	const title = (f: Personal): string => f.title || `#${f.tmdbId}`
 
-	// Posters link out to the title's TMDB page; TMDB is where all the
-	// metadata comes from, and no IMDb ids are stored.
+	// Posters link out to the title's TMDB page, where the metadata comes from.
 	const tmdbUrl = (f: Personal): string => `https://www.themoviedb.org/${f.type}/${f.tmdbId}`
 
 	// --- Summary numbers -------------------------------------------------
@@ -264,6 +263,8 @@
 	}
 
 	// --- Row copy ----------------------------------------------------------
+	const imdb = (f: Personal): string => (f.imdbRating ? f.imdbRating.toFixed(1) : '')
+
 	const kindLabel = (f: Personal): string =>
 		f.type === 'tv' ? (/mini/i.test(f.format) ? 'Mini series' : 'Series') : 'Film'
 
@@ -538,6 +539,11 @@
 										<span class='r-mine' aria-label={`My rating ${f.rating} out of 10`}>
 											{@render star(13)}{f.rating}
 										</span>
+										{#if imdb(f)}
+											<span class='r-imdb' aria-label={`IMDb rating ${imdb(f)} out of 10`}>
+												<span class='r-lbl'>IMDb</span>{imdb(f)}
+											</span>
+										{/if}
 										{#if f.watched > 1}{@render rewatch(f.watched)}{/if}
 									</p>
 									{#if f.directors.length}
@@ -581,6 +587,9 @@
 									><span class='sr-only'>rated</span>{@render star(10)}{f.rating}</span
 									></span
 									>
+									{#if imdb(f)}
+										<span class='cell-sub cell-imdb'>IMDb {imdb(f)}</span>
+									{/if}
 								</a>
 							</li>
 						{/each}
@@ -610,7 +619,9 @@
 				class='max-w-sm [font-family:var(--font-body)] text-[0.72rem] font-semibold tracking-[0.04em] text-[var(--ink-muted)]'
 			>
 				Posters and metadata via The Movie Database. This product uses the TMDB API but is not
-				endorsed or certified by TMDB.
+				endorsed or certified by TMDB. IMDb scores courtesy of
+				<a href='https://www.imdb.com' target='_blank' rel='noopener noreferrer'>IMDb</a>, used
+				with permission.
 			</p>
 		</div>
 		{#if showReturn}
@@ -959,6 +970,24 @@
 		white-space: nowrap;
 	}
 
+	.r-imdb {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.32rem;
+		color: var(--ink-muted);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.r-lbl {
+		font-family: var(--font-body);
+		font-size: 0.64rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--ink-dim);
+	}
+
 	.lrow-by {
 		margin: 0;
 		font-family: var(--font-body);
@@ -992,7 +1021,7 @@
 
 	.wall li {
 		content-visibility: auto;
-		contain-intrinsic-size: auto 230px;
+		contain-intrinsic-size: auto 246px;
 	}
 
 	@media (max-width: 400px) {
@@ -1029,6 +1058,10 @@
 		letter-spacing: 0.03em;
 		color: var(--ink-dim);
 		font-variant-numeric: tabular-nums;
+	}
+
+	.cell-imdb {
+		margin-top: 0.1rem;
 	}
 
 	.cell-rating {
