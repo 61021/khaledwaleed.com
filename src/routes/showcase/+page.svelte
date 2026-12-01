@@ -49,7 +49,6 @@
 	image='/og-showcase.png'
 	imageAlt='Six clips from the showcase: interactions and animations from my projects.'
 	keywords={['showcase', 'craft', 'interaction design', 'motion', 'animation', 'design engineer', 'ui']}
-	noindex
 />
 <SchemaOrg {schema} />
 

@@ -52,6 +52,14 @@
 			keywords:
 				'work portfolio products auction key rocca menu risha amanat baghdad enjaz oil coupon vitex open source nuxt ui',
 		},
+		{
+			id: 'showcase',
+			title: 'Showcase',
+			subtitle: 'Interactions and animations, recorded from the real code',
+			href: '/showcase',
+			kind: 'page',
+			keywords: 'motion animation interaction design details craft videos clips',
+		},
 		{ id: 'writing', title: 'Writing', subtitle: 'Essays & notes', href: '/writing', kind: 'page' },
 		{
 			id: 'likes',

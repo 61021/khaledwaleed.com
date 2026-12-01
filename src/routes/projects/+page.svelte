@@ -248,7 +248,7 @@
 
 <PageHeader room='projects' title='Projects'>
 	{#snippet lede()}
-		<p>What I have shipped, with the numbers.</p>
+		<p>What I have shipped, with the numbers. Clips of the details are on <a href='/showcase' class='link'>Showcase</a>.</p>
 	{/snippet}
 </PageHeader>
 
