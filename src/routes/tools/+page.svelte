@@ -4,7 +4,7 @@
 	import { formatDate } from '$lib/posts'
 	import { reveal } from '$lib/reveal'
 
-	const lastUpdated = '2026-09-22'
+	const lastUpdated = '2026-12-08'
 
 	const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
@@ -19,8 +19,8 @@
 			name: 'Desk',
 			items: [
 				{
-					label: 'ASUS Zenbook 14',
-					note: 'UX3405MA, Core Ultra 9 185H. Hostname: runa.',
+					label: 'ASUS ROG Zephyrus G14',
+					note: 'GA403WR, Ryzen AI 9 HX 370, RTX 5070 Ti. Hostname: runa.',
 				},
 				'Logitech MX Master mouse',
 				'Logitech MX Keys keyboard',
