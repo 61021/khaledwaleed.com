@@ -4,7 +4,7 @@
 	import { formatDate } from '$lib/posts'
 	import { reveal } from '$lib/reveal'
 
-	const lastUpdated = '2026-12-08'
+	const lastUpdated = '2026-12-14'
 
 	const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
@@ -76,7 +76,7 @@
 				'kitty',
 				'fish',
 				'paru',
-				{ label: 'eww', note: 'The status bar is hand-built.' },
+				{ label: 'Quickshell', note: 'The status bar is hand-built.' },
 				'VS Code',
 				'Claude Code',
 				'Firefox',
