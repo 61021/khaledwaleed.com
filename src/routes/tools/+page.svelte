@@ -4,7 +4,7 @@
 	import { formatDate } from '$lib/posts'
 	import { reveal } from '$lib/reveal'
 
-	const lastUpdated = '2026-12-14'
+	const lastUpdated = '2026-12-18'
 
 	const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
@@ -82,6 +82,8 @@
 				'Firefox',
 				'mpv',
 				{ label: 'restic', note: 'I back the laptop up to R2 with it.' },
+				{ label: 'Syncthing', note: 'Phone screenshots land on the laptop seconds after I take them.' },
+				{ label: 'KDE Connect', note: 'One clipboard across the phone and the laptop.' },
 				{
 					label: 'IBM Plex everywhere',
 					note: 'Forced system-wide through fontconfig; JetBrains Mono in the terminal.',
