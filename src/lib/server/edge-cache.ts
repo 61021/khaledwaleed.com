@@ -53,7 +53,9 @@ function freshSeconds(cacheControl: string | null): number {
 	if (!cacheControl || !cacheControl.includes('public'))
 		return 0
 	const maxAge = /(?:^|[,\s])max-age=(\d+)/.exec(cacheControl)
-	return maxAge ? Number(maxAge[1]) : 0
+	return maxAge
+		? Number(maxAge[1])
+		: 0
 }
 
 async function store(cache: Cache, key: Request, response: Response): Promise<void> {
@@ -105,14 +107,18 @@ export async function withEdgeCache(
 		return response
 	}
 
-	const waitUntil = platform?.ctx ? platform.ctx.waitUntil.bind(platform.ctx) : null
+	const waitUntil = platform?.ctx
+		? platform.ctx.waitUntil.bind(platform.ctx)
+		: null
 	const hit = await cache.match(key)
 	if (hit) {
 		const age = (Date.now() - Number(hit.headers.get('x-edge-stored-at'))) / 1000
 		const stale = !Number.isFinite(age) || age > Number(hit.headers.get('x-edge-fresh'))
 		if (stale && waitUntil) {
 			waitUntil(
-				event.fetch(requestUrl.href, { headers: { [REFRESH_HEADER]: '1' } }).catch(() => {}),
+				event.fetch(requestUrl.href, {
+					headers: { [REFRESH_HEADER]: '1' },
+				}).catch(() => {}),
 			)
 		}
 		const response = new Response(hit.body, hit)

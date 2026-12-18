@@ -36,14 +36,20 @@
 	// so the built HTML always carries the full list) and written back from
 	// the click handlers with replaceState; an $effect may not call
 	// replaceState mid-flush.
-	const fromUrl = browser ? page.url.searchParams.get('topic') : null
+	const fromUrl = browser
+		? page.url.searchParams.get('topic')
+		: null
 	let topic = $state<string | null>(
-		fromUrl && topics.some(t => t.name === fromUrl) ? fromUrl : null,
+		fromUrl && topics.some(t => t.name === fromUrl)
+			? fromUrl
+			: null,
 	)
 
 	const shown = $derived.by(() => {
 		const t = topic
-		return t ? posts.filter(p => p.tags.includes(t)) : posts
+		return t
+			? posts.filter(p => p.tags.includes(t))
+			: posts
 	})
 
 	const shared = new Set(topics.map(t => t.name))
@@ -53,7 +59,9 @@
 	// A tag clicked far down a card row leaves the viewport stranded past
 	// the shortened list; nearest is a no-op when the index is in view.
 	function pickTopic(next: string | null, fromRow = false): void {
-		topic = next === topic ? null : next
+		topic = next === topic
+			? null
+			: next
 		const url = new URL(location.href)
 		if (topic)
 			url.searchParams.set('topic', topic)
@@ -107,7 +115,9 @@
 	{/if}
 
 	<p class='sr-only' aria-live='polite'>
-		{topic ? `${shown.length} of ${posts.length} pieces tagged ${topic}` : `${posts.length} pieces`}
+		{topic
+			? `${shown.length} of ${posts.length} pieces tagged ${topic}`
+			: `${posts.length} pieces`}
 	</p>
 
 	<ol class='mt-10 space-y-12'>

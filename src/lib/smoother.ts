@@ -36,7 +36,12 @@ export function mountSmoother(wrapper: HTMLElement, content: HTMLElement): () =>
 			// re-stamps an inline `smooth` after every refresh, a second
 			// clock under the same wheel.
 			document.documentElement.setAttribute('data-smoother', '')
-			smoother = Smoother.create({ wrapper, content, smooth: 0.5, effects: false })
+			smoother = Smoother.create({
+				wrapper,
+				content,
+				smooth: 0.5,
+				effects: false,
+			})
 			refreshTriggers = () => ScrollTrigger.refresh()
 		})()
 	}

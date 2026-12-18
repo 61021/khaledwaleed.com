@@ -14,7 +14,12 @@ export function driveDot(el: HTMLElement, spec: DriveSpec, distancePx: number, s
 		const tween = gsap.fromTo(
 			el,
 			{ x: 0 },
-			{ x: distancePx, duration: seconds, ease: spec.ease, overwrite: true },
+			{
+				x: distancePx,
+				duration: seconds,
+				ease: spec.ease,
+				overwrite: true,
+			},
 		)
 		return () => tween.kill()
 	}

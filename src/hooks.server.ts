@@ -84,22 +84,35 @@ export const handle: Handle = async ({ event, resolve }) => {
 				)
 		if (!owner) {
 			return withSecurityHeaders(
-				new Response('Sign in required', { status: 401, headers: { 'cache-control': 'no-store' } }),
+				new Response('Sign in required', {
+					status: 401,
+					headers: { 'cache-control': 'no-store' },
+				}),
 			)
 		}
 		event.locals.owner = owner
 	}
 	const moved = movedPrefixes.find(([from]) => path.startsWith(from))
-	const target = redirects[path] ?? (moved ? path.replace(moved[0], moved[1]) : undefined)
+	const target = redirects[path] ?? (moved
+		? path.replace(moved[0], moved[1])
+		: undefined)
 	if (target) {
-		return withSecurityHeaders(new Response(null, { status: 301, headers: { location: target } }))
+		return withSecurityHeaders(new Response(null, {
+			status: 301,
+			headers: { location: target },
+		}))
 	}
 	const detour = hidden[path]
 	if (detour) {
-		return withSecurityHeaders(new Response(null, { status: 302, headers: { location: detour } }))
+		return withSecurityHeaders(new Response(null, {
+			status: 302,
+			headers: { location: detour },
+		}))
 	}
 
-	const room = event.route.id === null ? '404' : roomForPath(event.url.pathname)
+	const room = event.route.id === null
+		? '404'
+		: roomForPath(event.url.pathname)
 	const render = async (): Promise<Response> => {
 		let buffer = ''
 		const response = await resolve(event, {

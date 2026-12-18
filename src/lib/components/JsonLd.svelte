@@ -76,7 +76,10 @@
 			'Linux',
 		],
 		'knowsLanguage': ['en', 'ar'],
-		'sameAs': [...site.socials.map(s => s.href), ...site.profiles],
+		'sameAs': [
+			...site.socials.map(s => s.href),
+			...site.profiles,
+		],
 	}
 
 	const websiteSchema = {

@@ -11,7 +11,14 @@
 		{ key: 'tint', name: 'no blur' },
 	]
 
-	const labels = ['Store', 'Mac', 'iPad', 'iPhone', 'Watch', 'Support']
+	const labels = [
+		'Store',
+		'Mac',
+		'iPad',
+		'iPhone',
+		'Watch',
+		'Support',
+	]
 
 	const tiles = [
 		{ name: 'Orange', paint: '#f26b1d', ink: '#fff' },

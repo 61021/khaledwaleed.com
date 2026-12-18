@@ -11,12 +11,17 @@ export const prerender = false
 // ledger fills in when it lands.
 export const load: PageLoad = async ({ fetch, setHeaders }) => {
 	const films: Promise<PersonalFilm[]> = fetch('/api/films')
-		.then(r => (r.ok ? (r.json() as Promise<PersonalFilm[]>) : []))
+		.then(r => (r.ok
+			? (r.json() as Promise<PersonalFilm[]>)
+			: []))
 		.catch(() => [])
 	if (browser && isHydrated())
 		return { films }
 	const list = await films
-	if (!browser)
-		setHeaders({ 'cache-control': list.length ? 'public, max-age=300' : 'no-store' })
+	if (!browser) {
+		setHeaders({
+			'cache-control': list.length ? 'public, max-age=300' : 'no-store',
+		})
+	}
 	return { films: list as PersonalFilm[] | Promise<PersonalFilm[]> }
 }

@@ -24,7 +24,11 @@
 		const centre = trigger.getBoundingClientRect().left + trigger.offsetWidth / 2
 		const past = centre + half - (document.documentElement.clientWidth - GUTTER)
 		const short = GUTTER - (centre - half)
-		shift = past > 0 ? -past : short > 0 ? short : 0
+		shift = past > 0
+			? -past
+			: short > 0
+			? short
+			: 0
 	}
 
 	function open() {

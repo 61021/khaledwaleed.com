@@ -9,7 +9,20 @@ export const LINK_LABEL: Record<CraftLink, string> = {
 	essay: 'Read the essay',
 }
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const MONTHS = [
+	'January',
+	'February',
+	'March',
+	'April',
+	'May',
+	'June',
+	'July',
+	'August',
+	'September',
+	'October',
+	'November',
+	'December',
+]
 
 /** "2026-08" → "August 2026". */
 export function monthLabel(made: string): string {

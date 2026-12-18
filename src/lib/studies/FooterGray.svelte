@@ -6,14 +6,25 @@
 
 	const aim = alphaFor(SMALL_TEXT_RATIO, footer.ground)
 	const columns = [
-		{ heading: 'Shop and Learn', links: ['Store', 'Mac', 'iPad', 'iPhone'] },
-		{ heading: 'Account', links: ['Manage Your Apple Account', 'Apple Store Account', 'iCloud.com'] },
-		{ heading: 'Apple Store', links: ['Find a Store', 'Genius Bar', 'Today at Apple'] },
+		{
+			heading: 'Shop and Learn',
+			links: ['Store', 'Mac', 'iPad', 'iPhone'],
+		},
+		{
+			heading: 'Account',
+			links: ['Manage Your Apple Account', 'Apple Store Account', 'iCloud.com'],
+		},
+		{
+			heading: 'Apple Store',
+			links: ['Find a Store', 'Genius Bar', 'Today at Apple'],
+		},
 	]
 
 	let mode = $state<Mode>('served')
 
-	const fine = $derived(mode === 'served' ? footer.fine : aim)
+	const fine = $derived(mode === 'served'
+		? footer.fine
+		: aim)
 	const rows = $derived([
 		{ name: 'fine print', alpha: fine },
 		{ name: 'links', alpha: footer.link },

@@ -5,7 +5,9 @@
 
 <Seo title='Page not found' noindex />
 
-<PageHeader room='404' title={page.status === 404 ? 'Page not found' : 'Something went wrong'}>
+<PageHeader room='404' title={page.status === 404
+	? 'Page not found'
+	: 'Something went wrong'}>
 	{#snippet lede()}
 		<p>
 			{page.status === 404

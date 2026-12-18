@@ -38,7 +38,9 @@
 		if (hours < 24)
 			return `${hours} h ago`
 		const days = Math.round(hours / 24)
-		return days === 1 ? 'yesterday' : `${days} days ago`
+		return days === 1
+			? 'yesterday'
+			: `${days} days ago`
 	}
 </script>
 
@@ -72,7 +74,9 @@
 					<a
 						href={`?range=${r.key}`}
 						class={['line-opt', data.range === r.key && 'on']}
-						aria-current={data.range === r.key ? 'page' : undefined}
+						aria-current={data.range === r.key
+							? 'page'
+							: undefined}
 						data-sveltekit-noscroll
 					>
 						{r.label}

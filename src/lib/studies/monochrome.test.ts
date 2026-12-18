@@ -29,7 +29,12 @@ describe('contrast', () => {
 	})
 
 	it('puts every site\'s primary text above AAA', () => {
-		for (const key of ['resend', 'vercel', 'linear', 'raycast'] as const) {
+		for (const key of [
+			'resend',
+			'vercel',
+			'linear',
+			'raycast',
+		] as const) {
 			const p = palette(key)
 			expect(contrast(p.text, p.canvas)).toBeGreaterThan(7)
 		}

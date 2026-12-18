@@ -41,7 +41,10 @@ const { values: opt, positionals } = parseArgs({
 		tv: { type: 'boolean', default: false },
 		movie: { type: 'boolean', default: false },
 		id: { type: 'string' },
-		on: { type: 'string', default: today() },
+		on: {
+			type: 'string',
+			default: today(),
+		},
 		note: { type: 'string', default: '' },
 		private: { type: 'string', default: '' },
 		dry: { type: 'boolean', default: false },
@@ -57,18 +60,28 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(opt.on))
 
 loadEnv()
 
-const type: MediaType | undefined = opt.tv ? 'tv' : opt.movie ? 'movie' : undefined
+const type: MediaType | undefined = opt.tv
+	? 'tv'
+	: opt.movie ? 'movie' : undefined
 
 async function pick(): Promise<Candidate> {
-	if (opt.id)
-		return { tmdbId: Number(opt.id), type: type ?? 'movie', title: query, year: 0 }
+	if (opt.id) {
+		return {
+			tmdbId: Number(opt.id),
+			type: type ?? 'movie',
+			title: query,
+			year: 0,
+		}
+	}
 	const found = (await search(query, type)).filter(c => !opt.year || c.year === Number(opt.year))
 	if (!found.length)
 		fail(`TMDB has nothing for "${query}"`)
 	const exact = found.filter(c => c.title.toLowerCase() === query.toLowerCase())
 	if (exact.length === 1 || found.length === 1)
 		return exact[0] ?? found[0]
-	const list = found.slice(0, 6).map(c => `  --id ${c.tmdbId}${c.type === 'tv' ? ' --tv' : ''}   ${c.title} (${c.year || 'no year'}, ${c.type})`)
+	const list = found.slice(0, 6).map(c => `  --id ${c.tmdbId}${c.type === 'tv'
+		? ' --tv'
+		: ''}   ${c.title} (${c.year || 'no year'}, ${c.type})`)
 	fail(`More than one match for "${query}". Run again with one of:\n${list.join('\n')}`)
 }
 
@@ -87,8 +100,12 @@ if (existing) {
 		`rating = ${rating}`,
 		'watched = watched + 1',
 		`watchedOn = ${quote(opt.on)}`,
-		...(opt.note ? [`notes = ${quote(opt.note)}`] : []),
-		...(opt.private ? [`privateNotes = ${quote(opt.private)}`] : []),
+		...(opt.note
+			? [`notes = ${quote(opt.note)}`]
+			: []),
+		...(opt.private
+			? [`privateNotes = ${quote(opt.private)}`]
+			: []),
 		'updated = strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')',
 	]
 	await d1(`UPDATE films SET ${sets.join(', ')} WHERE id = ${quote(existing.id)}`)
@@ -100,12 +117,19 @@ const title = await details(chosen.type, chosen.tmdbId)
 const imdb = (await imdbRatings([title.imdbId])).get(title.imdbId)
 
 if (opt.dry) {
-	process.stdout.write(`dry run: ${JSON.stringify({ ...title, rating, watchedOn: opt.on, imdb })}\n`)
+	process.stdout.write(`dry run: ${JSON.stringify({
+		...title,
+		rating,
+		watchedOn: opt.on,
+		imdb,
+	})}\n`)
 	process.exit(0)
 }
 
 const id = newId()
-const poster = title.posterPath ? await storePoster(id, title.posterPath) : ''
+const poster = title.posterPath
+	? await storePoster(id, title.posterPath)
+	: ''
 
 const row: Record<string, string | number> = {
 	id,

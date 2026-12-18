@@ -20,7 +20,9 @@
 
 	const height = $derived(Math.round((width * 3) / 2))
 	// Served from our own stored widths; request a small size and a 2× for retina.
-	const src = $derived(poster ? posterSrc(poster, vivid ? 342 : 185) : null)
+	const src = $derived(poster
+		? posterSrc(poster, vivid ? 342 : 185)
+		: null)
 	const srcset = $derived(
 		poster
 			? vivid
@@ -50,7 +52,9 @@
 {:else}
 	<div
 		class={['ghost', fluid && 'fluid']}
-		style={fluid ? undefined : `width:${width}px;height:${height}px;`}
+		style={fluid
+			? undefined
+			: `width:${width}px;height:${height}px;`}
 		aria-hidden='true'
 	>
 		✦

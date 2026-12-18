@@ -12,8 +12,22 @@ export type FilmRow = Omit<FilmRecord, 'genres' | 'directors'> & { genres: strin
 
 type Editable = Omit<FilmRecord, 'id' | 'poster' | 'imdbRating' | 'imdbVotes'>
 
-const TEXT = ['watchedOn', 'notes', 'privateNotes', 'title', 'format', 'posterPath', 'imdbId'] as const
-const INTEGER = ['tmdbId', 'rating', 'watched', 'year', 'runtime'] as const
+const TEXT = [
+	'watchedOn',
+	'notes',
+	'privateNotes',
+	'title',
+	'format',
+	'posterPath',
+	'imdbId',
+] as const
+const INTEGER = [
+	'tmdbId',
+	'rating',
+	'watched',
+	'year',
+	'runtime',
+] as const
 const LISTS = ['genres', 'directors'] as const
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789'
 
@@ -22,7 +36,9 @@ export class FilmInputError extends Error {}
 export function parseList(raw: string | null | undefined): string[] {
 	try {
 		const value: unknown = JSON.parse(raw ?? '[]')
-		return Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : []
+		return Array.isArray(value)
+			? value.filter((x): x is string => typeof x === 'string')
+			: []
 	}
 	catch {
 		return []
@@ -30,7 +46,11 @@ export function parseList(raw: string | null | undefined): string[] {
 }
 
 export function toRecord(row: FilmRow): FilmRecord {
-	return { ...row, genres: parseList(row.genres), directors: parseList(row.directors) }
+	return {
+		...row,
+		genres: parseList(row.genres),
+		directors: parseList(row.directors),
+	}
 }
 
 /** A PocketBase-shaped id, so new rows look like the migrated ones. */
@@ -84,7 +104,9 @@ export function cleanInput(body: unknown, partial: boolean): Partial<Editable> {
 }
 
 function columnValue(key: string, value: unknown): unknown {
-	return Array.isArray(value) ? JSON.stringify(value) : value
+	return Array.isArray(value)
+		? JSON.stringify(value)
+		: value
 }
 
 export async function listFilms(db: D1Database): Promise<FilmRecord[]> {
@@ -94,14 +116,19 @@ export async function listFilms(db: D1Database): Promise<FilmRecord[]> {
 
 export async function getFilm(db: D1Database, id: string): Promise<FilmRecord | null> {
 	const row = await db.prepare('SELECT * FROM films WHERE id = ?').bind(id).first<FilmRow>()
-	return row ? toRecord(row) : null
+	return row
+		? toRecord(row)
+		: null
 }
 
 export async function createFilm(db: D1Database, input: Partial<Editable>): Promise<FilmRecord> {
 	const id = newId()
 	const keys = Object.keys(input)
 	const columns = ['id', ...keys].join(', ')
-	const marks = ['?', ...keys.map(() => '?')].join(', ')
+	const marks = [
+		'?',
+		...keys.map(() => '?'),
+	].join(', ')
 	await db
 		.prepare(`INSERT INTO films (${columns}) VALUES (${marks})`)
 		.bind(id, ...keys.map(k => columnValue(k, input[k as keyof Editable])))
@@ -116,7 +143,10 @@ export async function updateFilm(
 ): Promise<FilmRecord | null> {
 	const keys = Object.keys(patch)
 	if (keys.length) {
-		const sets = [...keys.map(k => `${k} = ?`), 'updated = strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')'].join(', ')
+		const sets = [
+			...keys.map(k => `${k} = ?`),
+			'updated = strftime(\'%Y-%m-%dT%H:%M:%fZ\', \'now\')',
+		].join(', ')
 		await db
 			.prepare(`UPDATE films SET ${sets} WHERE id = ?`)
 			.bind(...keys.map(k => columnValue(k, patch[k as keyof typeof patch])), id)
@@ -149,7 +179,9 @@ export async function listPublicFilms(db: D1Database): Promise<PersonalFilm[]> {
 		rating: f.rating,
 		watched: f.watched,
 		watchedOn: f.watchedOn,
-		...(f.notes ? { notes: f.notes } : {}),
+		...(f.notes
+			? { notes: f.notes }
+			: {}),
 		title: f.title,
 		year: f.year,
 		format: f.format,

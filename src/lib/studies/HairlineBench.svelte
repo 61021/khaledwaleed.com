@@ -44,7 +44,9 @@
 						{/if}
 					</div>
 				</div>
-				<p class='fig-cap'>{p.name}{p.key === 'linear' ? ', lit where your pointer is' : ''}</p>
+				<p class='fig-cap'>{p.name}{p.key === 'linear'
+					? ', lit where your pointer is'
+					: ''}</p>
 			</div>
 		{/each}
 	</div>

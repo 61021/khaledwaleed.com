@@ -50,7 +50,9 @@ export function cubicBezier(x1: number, y1: number, x2: number, y2: number): Eas
 
 /** CSS steps(count) with the default jump-end behavior. */
 export function stepsEase(count: number): EaseFn {
-	return t => (t >= 1 ? 1 : Math.floor(Math.max(0, t) * count) / count)
+	return t => (t >= 1
+		? 1
+		: Math.floor(Math.max(0, t) * count) / count)
 }
 
 /** What a browser does with linear(): straight lines between the stops. */
@@ -89,9 +91,34 @@ export interface CssKeyword {
 // The whole built-in vocabulary. Every keyword is one cubic-bezier;
 // linear is the same curve with its handles left on the diagonal.
 export const cssKeywords: CssKeyword[] = [
-	{ name: 'linear', timing: 'linear', code: 'cubic-bezier(0, 0, 1, 1)', fn: t => t },
-	{ name: 'ease', timing: 'ease', code: 'cubic-bezier(0.25, 0.1, 0.25, 1)', fn: cubicBezier(0.25, 0.1, 0.25, 1) },
-	{ name: 'ease-in', timing: 'ease-in', code: 'cubic-bezier(0.42, 0, 1, 1)', fn: cubicBezier(0.42, 0, 1, 1) },
-	{ name: 'ease-out', timing: 'ease-out', code: 'cubic-bezier(0, 0, 0.58, 1)', fn: cubicBezier(0, 0, 0.58, 1) },
-	{ name: 'ease-in-out', timing: 'ease-in-out', code: 'cubic-bezier(0.42, 0, 0.58, 1)', fn: cubicBezier(0.42, 0, 0.58, 1) },
+	{
+		name: 'linear',
+		timing: 'linear',
+		code: 'cubic-bezier(0, 0, 1, 1)',
+		fn: t => t,
+	},
+	{
+		name: 'ease',
+		timing: 'ease',
+		code: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+		fn: cubicBezier(0.25, 0.1, 0.25, 1),
+	},
+	{
+		name: 'ease-in',
+		timing: 'ease-in',
+		code: 'cubic-bezier(0.42, 0, 1, 1)',
+		fn: cubicBezier(0.42, 0, 1, 1),
+	},
+	{
+		name: 'ease-out',
+		timing: 'ease-out',
+		code: 'cubic-bezier(0, 0, 0.58, 1)',
+		fn: cubicBezier(0, 0, 0.58, 1),
+	},
+	{
+		name: 'ease-in-out',
+		timing: 'ease-in-out',
+		code: 'cubic-bezier(0.42, 0, 0.58, 1)',
+		fn: cubicBezier(0.42, 0, 0.58, 1),
+	},
 ]

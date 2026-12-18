@@ -24,12 +24,16 @@ export function posterKey(recordId: string, width: StoredWidth, file: string): s
 
 /** A stored poster, or null while a record still has none. */
 export function posterRef(f: { id: string, poster?: string }): PosterRef | null {
-	return f.poster ? { kind: 'stored', recordId: f.id, file: f.poster } : null
+	return f.poster
+		? { kind: 'stored', recordId: f.id, file: f.poster }
+		: null
 }
 
 /** A TMDB search candidate: /manage only, resolved through our image proxy. */
 export function tmdbRef(path: string | null | undefined): PosterRef | null {
-	return path ? { kind: 'tmdb', path } : null
+	return path
+		? { kind: 'tmdb', path }
+		: null
 }
 
 export function posterSrc(ref: PosterRef, size: PosterSize): string {

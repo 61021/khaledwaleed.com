@@ -14,9 +14,16 @@ export const GET: RequestHandler = async ({ platform }) => {
 		if (!db)
 			throw new Error('D1 binding missing')
 		const films = await listPublicFilms(db)
-		return json(films, { headers: { 'cache-control': films.length ? 'public, max-age=300' : 'no-store' } })
+		return json(films, {
+			headers: {
+				'cache-control': films.length ? 'public, max-age=300' : 'no-store',
+			},
+		})
 	}
 	catch {
-		return json([], { status: 503, headers: { 'cache-control': 'no-store' } })
+		return json([], {
+			status: 503,
+			headers: { 'cache-control': 'no-store' },
+		})
 	}
 }

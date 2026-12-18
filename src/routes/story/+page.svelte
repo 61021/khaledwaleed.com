@@ -111,7 +111,9 @@
 	]
 
 	const period = (exp: Experience) =>
-		exp.end ? `${exp.start} to ${exp.end}` : `since ${exp.start}`
+		exp.end
+			? `${exp.start} to ${exp.end}`
+			: `since ${exp.start}`
 
 	const linkedIn = site.socials.find(s => s.label === 'LinkedIn')?.href
 	const cvUrl = '/Khaled-Waleed-Resume.pdf'
@@ -131,8 +133,18 @@
 		'breadcrumb': {
 			'@type': 'BreadcrumbList',
 			'itemListElement': [
-				{ '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site.url },
-				{ '@type': 'ListItem', 'position': 2, 'name': 'Story', 'item': `${site.url}/story` },
+				{
+					'@type': 'ListItem',
+					'position': 1,
+					'name': 'Home',
+					'item': site.url,
+				},
+				{
+					'@type': 'ListItem',
+					'position': 2,
+					'name': 'Story',
+					'item': `${site.url}/story`,
+				},
 			],
 		},
 	}

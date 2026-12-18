@@ -21,7 +21,14 @@
 	title='A study of monochrome'
 	bareTitle
 	description='Resend, Vercel, Linear and Raycast look alike and are built differently. Live specimens of their blacks, glass, edges, color and type.'
-	keywords={['monochrome web design', 'dark mode', 'backdrop-filter', 'glassmorphism', 'css hairline', 'design teardown']}
+	keywords={[
+		'monochrome web design',
+		'dark mode',
+		'backdrop-filter',
+		'glassmorphism',
+		'css hairline',
+		'design teardown',
+	]}
 	type='article'
 	publishedTime={study.opened}
 />

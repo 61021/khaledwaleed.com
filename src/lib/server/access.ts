@@ -24,7 +24,9 @@ export async function accessOwner(
 	}
 	try {
 		const { payload } = await jwtVerify(token, jwks, { issuer: teamDomain, audience: aud })
-		return payload.email === OWNER_EMAIL ? OWNER_EMAIL : null
+		return payload.email === OWNER_EMAIL
+			? OWNER_EMAIL
+			: null
 	}
 	catch {
 		jwks = undefined

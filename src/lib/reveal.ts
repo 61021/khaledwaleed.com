@@ -46,7 +46,10 @@ function seatOrHold(node: HTMLElement) {
 					seat(held)
 			})
 		})
-		swapWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-swap'] })
+		swapWatch.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-swap'],
+		})
 	}
 }
 

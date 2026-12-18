@@ -61,7 +61,9 @@ export function loadEnv(): void {
 }
 
 export function quote(value: string | number): string {
-	return typeof value === 'number' ? String(value) : `'${value.replaceAll('\'', '\'\'')}'`
+	return typeof value === 'number'
+		? String(value)
+		: `'${value.replaceAll('\'', '\'\'')}'`
 }
 
 export function newId(): string {
@@ -85,7 +87,15 @@ async function wrangler(args: string[], attempt = 1): Promise<string> {
 
 /** Run SQL on the live database; rows of the last statement come back. */
 export async function d1<T = Json>(sql: string): Promise<T[]> {
-	const out = await wrangler(['d1', 'execute', DATABASE, '--remote', '--json', '--command', sql])
+	const out = await wrangler([
+		'd1',
+		'execute',
+		DATABASE,
+		'--remote',
+		'--json',
+		'--command',
+		sql,
+	])
 	const blocks = JSON.parse(out.slice(out.indexOf('['))) as { results?: T[] }[]
 	return blocks.at(-1)?.results ?? []
 }
@@ -95,7 +105,15 @@ export async function d1Batch(statements: string[]): Promise<void> {
 	const file = path.join(tmpdir(), `film-log-${newId()}.sql`)
 	await writeFile(file, statements.join('\n'))
 	try {
-		await wrangler(['d1', 'execute', DATABASE, '--remote', '--yes', '--file', file])
+		await wrangler([
+			'd1',
+			'execute',
+			DATABASE,
+			'--remote',
+			'--yes',
+			'--file',
+			file,
+		])
 	}
 	finally {
 		await rm(file, { force: true })
@@ -103,7 +121,9 @@ export async function d1Batch(statements: string[]): Promise<void> {
 }
 
 async function tmdb(route: string): Promise<Json> {
-	const join = route.includes('?') ? '&' : '?'
+	const join = route.includes('?')
+		? '&'
+		: '?'
 	const r = await fetch(`https://api.themoviedb.org/3${route}${join}api_key=${process.env.TMDB_API_KEY}`)
 	if (!r.ok)
 		throw new Error(`TMDB answered ${r.status} for ${route.split('?')[0]}`)
@@ -111,7 +131,9 @@ async function tmdb(route: string): Promise<Json> {
 }
 
 function names(list: unknown): string[] {
-	return Array.isArray(list) ? list.map(x => (x as Json).name as string).filter(Boolean) : []
+	return Array.isArray(list)
+		? list.map(x => (x as Json).name as string).filter(Boolean)
+		: []
 }
 
 export async function search(query: string, type?: MediaType): Promise<Candidate[]> {
@@ -133,7 +155,9 @@ export async function imdbIdOf(type: MediaType, tmdbId: number): Promise<string>
 
 /** The same snapshot /manage stores, plus the IMDb id. */
 export async function details(type: MediaType, tmdbId: number): Promise<Title> {
-	const extra = type === 'movie' ? 'credits,external_ids' : 'external_ids'
+	const extra = type === 'movie'
+		? 'credits,external_ids'
+		: 'external_ids'
 	const d = await tmdb(`/${type}/${tmdbId}?append_to_response=${extra}`)
 	const crew = ((d.credits as Json | undefined)?.crew as Json[] | undefined) ?? []
 	const movie = type === 'movie'
@@ -142,10 +166,16 @@ export async function details(type: MediaType, tmdbId: number): Promise<Title> {
 		type,
 		title: String((movie ? d.title : d.name) ?? ''),
 		year: Number(String((movie ? d.release_date : d.first_air_date) ?? '').slice(0, 4)) || 0,
-		format: movie ? 'Movie' : /miniseries/i.test(String(d.type ?? '')) ? 'TV Mini Series' : 'TV Series',
+		format: movie
+			? 'Movie'
+			: /miniseries/i.test(String(d.type ?? ''))
+				? 'TV Mini Series'
+				: 'TV Series',
 		runtime: Number(movie ? d.runtime : (d.episode_run_time as number[] | undefined)?.[0]) || 0,
 		genres: names(d.genres),
-		directors: movie ? crew.filter(c => c.job === 'Director').map(c => String(c.name)) : names(d.created_by),
+		directors: movie
+			? crew.filter(c => c.job === 'Director').map(c => String(c.name))
+			: names(d.created_by),
 		posterPath: String(d.poster_path ?? ''),
 		imdbId: String((d.external_ids as Json | undefined)?.imdb_id ?? ''),
 	}
@@ -197,11 +227,17 @@ export async function imdbRatings(ids: Iterable<string>): Promise<Map<string, Im
 		await mkdir(path.dirname(RATINGS_FILE), { recursive: true })
 		await writeFile(RATINGS_FILE, new Uint8Array(await r.arrayBuffer()))
 	}
-	const lines = createInterface({ input: createReadStream(RATINGS_FILE).pipe(createGunzip()) })
+	const lines = createInterface({
+		input: createReadStream(RATINGS_FILE).pipe(createGunzip()),
+	})
 	for await (const line of lines) {
 		const [id, rating, votes] = line.split('\t')
-		if (wanted.has(id))
-			found.set(id, { rating: Number(rating), votes: Number(votes) })
+		if (wanted.has(id)) {
+			found.set(id, {
+				rating: Number(rating),
+				votes: Number(votes),
+			})
+		}
 	}
 	return found
 }

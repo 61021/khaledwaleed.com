@@ -292,8 +292,18 @@
 		'breadcrumb': {
 			'@type': 'BreadcrumbList',
 			'itemListElement': [
-				{ '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site.url },
-				{ '@type': 'ListItem', 'position': 2, 'name': 'Likes', 'item': `${site.url}/likes` },
+				{
+					'@type': 'ListItem',
+					'position': 1,
+					'name': 'Home',
+					'item': site.url,
+				},
+				{
+					'@type': 'ListItem',
+					'position': 2,
+					'name': 'Likes',
+					'item': `${site.url}/likes`,
+				},
 			],
 		},
 	}

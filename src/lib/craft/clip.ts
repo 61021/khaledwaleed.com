@@ -1,7 +1,11 @@
 import type { Attachment } from 'svelte/attachments'
 
-const nearby = 'IntersectionObserver' in globalThis ? new Map<Element, () => void>() : null
-const visible = 'IntersectionObserver' in globalThis ? new Map<Element, (seen: boolean) => void>() : null
+const nearby = 'IntersectionObserver' in globalThis
+	? new Map<Element, () => void>()
+	: null
+const visible = 'IntersectionObserver' in globalThis
+	? new Map<Element, (seen: boolean) => void>()
+	: null
 let near: IntersectionObserver | undefined
 let seen: IntersectionObserver | undefined
 

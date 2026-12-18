@@ -36,7 +36,13 @@ describe('tracking', () => {
 describe('targets', () => {
 	it('counts the links narrower than 44', () => {
 		const narrow = navLinks.filter(l => l.width < TARGET).map(l => l.label)
-		expect(narrow).toEqual(['Apple', 'Mac', 'iPad', 'Search', 'Bag'])
+		expect(narrow).toEqual([
+			'Apple',
+			'Mac',
+			'iPad',
+			'Search',
+			'Bag',
+		])
 	})
 
 	it('keeps every link above the floor', () => {

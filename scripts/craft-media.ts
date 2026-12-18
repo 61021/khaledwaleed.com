@@ -37,7 +37,9 @@ if (!source) {
 
 const OUT = path.resolve('static/craft-media')
 const MANIFEST = path.resolve('src/lib/craft/media.json')
-const manifest: Record<string, unknown> = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {}
+const manifest: Record<string, unknown> = existsSync(MANIFEST)
+	? JSON.parse(readFileSync(MANIFEST, 'utf8'))
+	: {}
 
 function hashed(file: string, id: string, ext: string): string {
 	const bytes = readFileSync(file)
@@ -66,8 +68,14 @@ for (const id of ids) {
 	manifest[id] = {
 		width: meta.width,
 		height: meta.height,
-		seconds: existsSync(clip) ? meta.seconds : 0,
-		...(existsSync(clip) ? { video: hashed(clip, id, 'mp4') } : {}),
+		seconds: existsSync(clip)
+			? meta.seconds
+			: 0,
+		...(existsSync(clip)
+			? {
+					video: hashed(clip, id, 'mp4'),
+				}
+			: {}),
 		poster: hashed(poster, id, 'webp'),
 		lqip: meta.lqip,
 	}
@@ -96,13 +104,22 @@ if (newest.length === COLS * ROWS) {
 	const cells = await Promise.all(newest.map(async (m, i) => ({
 		input: await sharp(path.join(OUT, m.poster))
 			.resize(cellW, cellH, { fit: 'cover' })
-			.composite([{ input: corner, blend: 'dest-in' }])
+			.composite([
+				{ input: corner, blend: 'dest-in' },
+			])
 			.png()
 			.toBuffer(),
 		left: GAP + (i % COLS) * (cellW + GAP),
 		top: GAP + Math.floor(i / COLS) * (cellH + GAP),
 	})))
-	await sharp({ create: { width: W, height: H, channels: 3, background: '#0a0a0a' } })
+	await sharp({
+		create: {
+			width: W,
+			height: H,
+			channels: 3,
+			background: '#0a0a0a',
+		},
+	})
 		.composite(cells)
 		.png({ compressionLevel: 9 })
 		.toFile(path.resolve('static/og-showcase.png'))

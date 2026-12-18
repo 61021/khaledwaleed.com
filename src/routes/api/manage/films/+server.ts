@@ -7,7 +7,9 @@ export const prerender = false
 
 export const GET: RequestHandler = async ({ platform }) => {
 	const { db } = bindings(platform)
-	return json({ films: await listFilms(db) }, { headers: { 'cache-control': 'no-store' } })
+	return json({ films: await listFilms(db) }, {
+		headers: { 'cache-control': 'no-store' },
+	})
 }
 
 export const POST: RequestHandler = async ({ platform, request }) => {

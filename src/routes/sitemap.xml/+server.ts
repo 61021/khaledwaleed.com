@@ -4,7 +4,17 @@ import { studies } from '$lib/studies/studies'
 
 export const prerender = true
 
-const staticRoutes = ['/', '/story', '/projects', '/showcase', '/likes', '/films', '/tools', '/contact', '/writing']
+const staticRoutes = [
+	'/',
+	'/story',
+	'/projects',
+	'/showcase',
+	'/likes',
+	'/films',
+	'/tools',
+	'/contact',
+	'/writing',
+]
 
 export function GET() {
 	// Only claim a lastmod when we actually know it; search engines learn to
@@ -14,7 +24,9 @@ export function GET() {
 	const routes: { loc: string, lastmod?: string }[] = [
 		...staticRoutes.map(r => ({
 			loc: r,
-			lastmod: r === '/writing' ? latestPost : undefined,
+			lastmod: r === '/writing'
+				? latestPost
+				: undefined,
 		})),
 		...posts.map(p => ({ loc: `/writing/${p.slug}`, lastmod: p.date })),
 		{ loc: '/studies', lastmod: studies.at(-1)?.opened },
@@ -24,7 +36,9 @@ export function GET() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
 	.map((r) => {
-		const lastmod = r.lastmod ? `\n\t\t<lastmod>${r.lastmod}</lastmod>` : ''
+		const lastmod = r.lastmod
+			? `\n\t\t<lastmod>${r.lastmod}</lastmod>`
+			: ''
 		return `	<url>
 		<loc>${site.url}${r.loc}</loc>${lastmod}
 	</url>`

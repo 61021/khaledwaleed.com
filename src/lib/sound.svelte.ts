@@ -23,7 +23,12 @@ const TRACKS = [
 // The gestures Chrome counts as user activation. Scrolling is
 // deliberately not one of them, so the first click, tap, or keypress
 // is the earliest any browser lets the music begin.
-const GESTURES = ['pointerdown', 'keydown', 'touchend', 'click'] as const
+const GESTURES = [
+	'pointerdown',
+	'keydown',
+	'touchend',
+	'click',
+] as const
 const ARM_AFTER_NAV = 700
 
 type Tick = 'tap' | 'open' | 'close'
@@ -74,11 +79,17 @@ class SoundSystem {
 			return
 		}
 		if (this.enabled) {
-			this.chime([[659, 0], [831, 0.06], [988, 0.12]], 0.15, 0.04)
+			this.chime([
+				[659, 0],
+				[831, 0.06],
+				[988, 0.12],
+			], 0.15, 0.04)
 			this.startMusic()
 		}
 		else {
-			this.chime([[294, 0]], 0.18, 0.04)
+			this.chime([
+				[294, 0],
+			], 0.18, 0.04)
 			this.stopMusic()
 		}
 	}
@@ -113,10 +124,16 @@ class SoundSystem {
 			}
 		}
 		else if (kind === 'open') {
-			this.chime([[659, 0], [988, 0.07]], 0.16, 0.038)
+			this.chime([
+				[659, 0],
+				[988, 0.07],
+			], 0.16, 0.038)
 		}
 		else {
-			this.chime([[988, 0], [659, 0.06]], 0.16, 0.032)
+			this.chime([
+				[988, 0],
+				[659, 0.06],
+			], 0.16, 0.032)
 		}
 	}
 

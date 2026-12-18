@@ -23,7 +23,14 @@
 	title='A study of apple.com'
 	bareTitle
 	description='Apple writes its design guidelines for apps. Live figures of how apple.com follows them: type and tracking, 44px targets, the glass bar, contrast and motion.'
-	keywords={['apple human interface guidelines', 'apple.com design', 'sf pro tracking', 'touch target size', 'backdrop-filter', 'design teardown']}
+	keywords={[
+		'apple human interface guidelines',
+		'apple.com design',
+		'sf pro tracking',
+		'touch target size',
+		'backdrop-filter',
+		'design teardown',
+	]}
 	type='article'
 	publishedTime={study.opened}
 />

@@ -28,7 +28,12 @@
 		'url': `${site.url}/showcase`,
 		'name': 'Showcase',
 		description,
-		'author': { '@type': 'Person', '@id': `${site.url}/#person`, 'name': site.name, 'url': site.url },
+		'author': {
+			'@type': 'Person',
+			'@id': `${site.url}/#person`,
+			'name': site.name,
+			'url': site.url,
+		},
 		'hasPart': tiles.map(t => ({
 			'@type': t.media.video ? 'VideoObject' : 'ImageObject',
 			'name': `${t.title}, ${t.project}`,
@@ -36,7 +41,9 @@
 			'thumbnailUrl': `${site.url}/craft-media/${t.media.poster}`,
 			'contentUrl': `${site.url}/craft-media/${t.media.video ?? t.media.poster}`,
 			'uploadDate': `${t.made}-01`,
-			...(t.media.video ? { duration: `PT${Math.max(1, Math.round(t.media.seconds))}S` } : {}),
+			...(t.media.video
+				? { duration: `PT${Math.max(1, Math.round(t.media.seconds))}S` }
+				: {}),
 			'width': t.media.width,
 			'height': t.media.height,
 		})),
@@ -48,7 +55,15 @@
 	{description}
 	image='/og-showcase.png'
 	imageAlt='Six clips from the showcase: interactions and animations from my projects.'
-	keywords={['showcase', 'craft', 'interaction design', 'motion', 'animation', 'design engineer', 'ui']}
+	keywords={[
+		'showcase',
+		'craft',
+		'interaction design',
+		'motion',
+		'animation',
+		'design engineer',
+		'ui',
+	]}
 />
 <SchemaOrg {schema} />
 

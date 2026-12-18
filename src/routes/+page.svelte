@@ -51,7 +51,9 @@
 		const src = `/paintings/${key}`
 		return entry
 			? entry.widths
-				.map(w => `${w === entry.width ? src : `${src}-${w}`}.${ext} ${w}w`)
+				.map(w => `${w === entry.width
+					? src
+					: `${src}-${w}`}.${ext} ${w}w`)
 				.join(', ')
 			: `${src}.${ext}`
 	}

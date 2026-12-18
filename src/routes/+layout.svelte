@@ -98,7 +98,9 @@
 	function tickOnClick(e: MouseEvent) {
 		if (bare)
 			return
-		const el = e.target instanceof Element ? e.target.closest('a, button') : null
+		const el = e.target instanceof Element
+			? e.target.closest('a, button')
+			: null
 		if (el)
 			sound.tick('tap')
 	}
@@ -160,7 +162,9 @@
 
 	function onScroll() {
 		const y = window.scrollY
-		scrolled = scrolled ? y > 16 : y > 64
+		scrolled = scrolled
+			? y > 16
+			: y > 64
 	}
 
 	// A reload restores its old seat before any wheel moves.
@@ -182,7 +186,18 @@
 	// secrets. The Konami code takes the curtain for an encore; so does
 	// a certain phrase, kept here only as a SHA-256 digest so the words
 	// themselves never enter a public repo. Typing in a field never counts.
-	const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a']
+	const KONAMI = [
+		'arrowup',
+		'arrowup',
+		'arrowdown',
+		'arrowdown',
+		'arrowleft',
+		'arrowright',
+		'arrowleft',
+		'arrowright',
+		'b',
+		'a',
+	]
 	const PHRASE_LEN = 5
 	const PHRASE_DIGEST = '760da8335e0a4744e99ec6aee79a1e6fee7519a82cd245b1d8e9f95ed8704eb8'
 	let konamiAt = 0
@@ -199,7 +214,9 @@
 		if (!crypto?.subtle)
 			return
 		const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(candidate))
-		const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
+		const hex = [
+			...new Uint8Array(digest),
+		].map(b => b.toString(16).padStart(2, '0')).join('')
 		if (hex !== PHRASE_DIGEST)
 			return
 		typed = ''
@@ -224,7 +241,11 @@
 		const key = e.key.toLowerCase()
 		if (key === 'm')
 			sound.toggle()
-		konamiAt = key === KONAMI[konamiAt] ? konamiAt + 1 : key === KONAMI[0] ? 1 : 0
+		konamiAt = key === KONAMI[konamiAt]
+			? konamiAt + 1
+			: key === KONAMI[0]
+			? 1
+			: 0
 		if (konamiAt === KONAMI.length) {
 			konamiAt = 0
 			curtain.encore()
@@ -240,7 +261,9 @@
 	// browser-chrome tint in step. SSR stamps the same values via
 	// hooks.server.ts; this covers client-side navigations.
 	$effect(() => {
-		const room = page.status >= 400 ? '404' : roomForPath(page.url.pathname)
+		const room = page.status >= 400
+			? '404'
+			: roomForPath(page.url.pathname)
 		document.documentElement.setAttribute('data-room', room)
 		const themeColor = roomBg[room]
 		if (themeColor) {
@@ -277,7 +300,9 @@
 	// on their way (the first /films visit spends ~500ms there). Once the
 	// router lands or gives up, the thread follows the page again.
 	let heading = $state.raw<{ href: string | null }>()
-	const threadHref = $derived(heading ? heading.href : (nav[wallIndex(page.url.pathname)]?.href ?? null))
+	const threadHref = $derived(heading
+		? heading.href
+		: (nav[wallIndex(page.url.pathname)]?.href ?? null))
 
 	// Measured rather than derived: webfonts load after the first render
 	// and move the links. The first seat and every resize land in place;
@@ -287,7 +312,9 @@
 		if (!thread)
 			return
 		const seat = (run: boolean) => {
-			const link = threadHref ? primaryNav.querySelector<HTMLElement>(`a[href='${threadHref}']`) : null
+			const link = threadHref
+				? primaryNav.querySelector<HTMLElement>(`a[href='${threadHref}']`)
+				: null
 			if (!link)
 				return
 			if (!run)
@@ -350,7 +377,15 @@
 
 	// The old room keeps its own palette while it walks off: <html> has
 	// turned to the next room's by then.
-	const ROOM_TOKENS = ['--bg', '--bg-soft', '--ink', '--ink-muted', '--ink-dim', '--rule', '--accent']
+	const ROOM_TOKENS = [
+		'--bg',
+		'--bg-soft',
+		'--ink',
+		'--ink-muted',
+		'--ink-dim',
+		'--rule',
+		'--accent',
+	]
 
 	let held: HTMLElement[] = []
 
@@ -417,11 +452,19 @@
 		const to = navigation.to?.url.pathname ?? '/'
 		const a = wallIndex(from)
 		const b = wallIndex(to)
-		if (a !== -1 && b !== -1 && a !== b)
-			return b > a ? 'forward' : 'back'
-		if (navigation.type === 'popstate')
-			return navigation.delta < 0 ? 'back' : 'forward'
-		return to.split('/').length >= from.split('/').length ? 'forward' : 'back'
+		if (a !== -1 && b !== -1 && a !== b) {
+			return b > a
+				? 'forward'
+				: 'back'
+		}
+		if (navigation.type === 'popstate') {
+			return navigation.delta < 0
+				? 'back'
+				: 'forward'
+		}
+		return to.split('/').length >= from.split('/').length
+			? 'forward'
+			: 'back'
 	}
 
 	onNavigate((navigation) => {
@@ -460,7 +503,9 @@
 		// Start the next painting's decode if intent didn't get there first.
 		// Nothing waits on it: a canvas that isn't ready develops in on its
 		// own (Painting.svelte, .loaded).
-		void warmPainting(navigation.to ? paintingKeyForPath(navigation.to.url.pathname) : null)
+		void warmPainting(navigation.to
+			? paintingKeyForPath(navigation.to.url.pathname)
+			: null)
 		// The walk (see app.css): the copy of the old room covers the wall,
 		// the router swaps the room under it at once, then both rooms travel
 		// on one clock.
@@ -480,8 +525,13 @@
 		const swiping = inFrom && inTo
 		const stage = smoothContent ?? document.getElementById('main') ?? undefined
 		const token = ++walkToken
-		if (stage)
-			hold(stage, crossing ? [...document.querySelectorAll('.site-header')] : [])
+		if (stage) {
+			hold(stage, crossing
+				? [
+					...document.querySelectorAll('.site-header'),
+				]
+				: [])
+		}
 		if (crossing) {
 			html.setAttribute('data-cross', inTo ? 'studies' : 'museum')
 			// The stroke that rides the edge; release() takes it down with
@@ -493,7 +543,9 @@
 			held.push(pen)
 		}
 		else if (swiping) {
-			html.setAttribute('data-swipe', depth(to) > depth(from) ? 'forward' : 'back')
+			html.setAttribute('data-swipe', depth(to) > depth(from)
+				? 'forward'
+				: 'back')
 		}
 		else {
 			html.setAttribute('data-walk', walkDirection(navigation))
@@ -519,7 +571,9 @@
 					html.removeAttribute('data-walk')
 					html.removeAttribute('data-cross')
 					html.removeAttribute('data-swipe')
-				}, crossing ? CROSS_IN : swiping ? SWIPE_IN : WALK_IN)
+				}, crossing
+					? CROSS_IN
+					: swiping ? SWIPE_IN : WALK_IN)
 			})
 		}
 		// `complete` settles right after the swap: walk onto the new room,
@@ -634,7 +688,9 @@
 						class="-my-2 py-2 font-display text-[1.05rem] transition-colors {item.href === threadHref
 							? 'text-[var(--accent)]'
 							: 'text-[var(--ink-muted)] hover:text-[var(--ink)]'}"
-						aria-current={isActive(item.href, page.url.pathname) ? 'page' : undefined}
+						aria-current={isActive(item.href, page.url.pathname)
+							? 'page'
+							: undefined}
 					>
 						{item.name}
 					</a>

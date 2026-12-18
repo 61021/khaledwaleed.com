@@ -182,7 +182,9 @@
 					'item': {
 						'@type': 'CreativeWork',
 						'name': p.name,
-						...(p.url ? { url: p.url } : {}),
+						...(p.url
+							? { url: p.url }
+							: {}),
 						'author': { '@id': `${site.url}/#person` },
 					},
 				})),
@@ -190,8 +192,18 @@
 		'breadcrumb': {
 			'@type': 'BreadcrumbList',
 			'itemListElement': [
-				{ '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site.url },
-				{ '@type': 'ListItem', 'position': 2, 'name': 'Projects', 'item': `${site.url}/projects` },
+				{
+					'@type': 'ListItem',
+					'position': 1,
+					'name': 'Home',
+					'item': site.url,
+				},
+				{
+					'@type': 'ListItem',
+					'position': 2,
+					'name': 'Projects',
+					'item': `${site.url}/projects`,
+				},
 			],
 		},
 	}

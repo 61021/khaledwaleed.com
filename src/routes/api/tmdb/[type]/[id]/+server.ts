@@ -9,7 +9,9 @@ export const prerender = false
 
 type TmdbObj = Record<string, unknown>
 function names(arr: unknown): string[] {
-	return Array.isArray(arr) ? arr.map(x => (x as TmdbObj).name as string).filter(Boolean) : []
+	return Array.isArray(arr)
+		? arr.map(x => (x as TmdbObj).name as string).filter(Boolean)
+		: []
 }
 
 export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
@@ -36,7 +38,9 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 		: `/tv/${id}?append_to_response=external_ids`
 	const r = await fetch(
 		`https://api.themoviedb.org/3${path}&api_key=${key}`,
-		{ headers: { Accept: 'application/json' } },
+		{
+			headers: { Accept: 'application/json' },
+		},
 	)
 	if (!r.ok)
 		return json({ error: 'not found' }, { status: 404 })
@@ -61,7 +65,9 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 		meta = {
 			title: (d.name as string) ?? '',
 			year: Number(String(d.first_air_date ?? '').slice(0, 4)) || 0,
-			type: /miniseries/i.test(String(d.type ?? '')) ? 'TV Mini Series' : 'TV Series',
+			type: /miniseries/i.test(String(d.type ?? ''))
+				? 'TV Mini Series'
+				: 'TV Series',
 			runtime: (d.episode_run_time as number[])?.[0] ?? null,
 			genres: names(d.genres),
 			directors: names(d.created_by),

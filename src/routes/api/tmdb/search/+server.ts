@@ -21,7 +21,9 @@ export const GET: RequestHandler = async ({ url, platform, fetch }) => {
 	const tmdb = `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(
 		q,
 	)}&include_adult=false&api_key=${key}`
-	const r = await fetch(tmdb, { headers: { Accept: 'application/json' } })
+	const r = await fetch(tmdb, {
+		headers: { Accept: 'application/json' },
+	})
 	if (!r.ok)
 		return json({ results: [] satisfies SearchResult[] })
 	const data = (await r.json()) as { results?: TmdbObj[] }
@@ -40,5 +42,7 @@ export const GET: RequestHandler = async ({ url, platform, fetch }) => {
 		})
 		.slice(0, 12)
 
-	return json({ results }, { headers: { 'cache-control': 'public, max-age=300' } })
+	return json({ results }, {
+		headers: { 'cache-control': 'public, max-age=300' },
+	})
 }

@@ -37,7 +37,11 @@ function readFaces(css: string): Face[] {
 		const unicodeRange = block.match(/unicode-range:([^;]+);/)?.[1]
 		if (!file || !style || !unicodeRange)
 			throw new Error(`unparsable @font-face:\n@font-face${block}`)
-		faces.push({ file, style: style as Face['style'], unicodeRange: unicodeRange.trim() })
+		faces.push({
+			file,
+			style: style as Face['style'],
+			unicodeRange: unicodeRange.trim(),
+		})
 	}
 	return faces
 }
@@ -49,7 +53,9 @@ function expand(unicodeRange: string): string {
 	for (const part of unicodeRange.split(',')) {
 		const [from, to] = part.trim().replace(/^U\+/i, '').split('-')
 		const start = Number.parseInt(from, 16)
-		const end = to ? Number.parseInt(to, 16) : start
+		const end = to
+			? Number.parseInt(to, 16)
+			: start
 		for (let cp = start; cp <= end; cp++)
 			text += String.fromCodePoint(cp)
 	}

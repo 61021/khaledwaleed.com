@@ -41,7 +41,10 @@
 		return `M ${pts.join(' L ')}`
 	}
 
-	const paths = $derived(curves.map(c => ({ ...c, d: pathFor(c.fn) })))
+	const paths = $derived(curves.map(c => ({
+		...c,
+		d: pathFor(c.fn),
+	})))
 </script>
 
 <svg class='plot' viewBox={`0 ${top} ${width} ${height}`} role='img' aria-label={alt}>

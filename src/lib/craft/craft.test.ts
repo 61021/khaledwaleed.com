@@ -5,10 +5,23 @@ import { craftTiles, deal, monthLabel } from './craft'
 import { items } from './items'
 import media from './media.json'
 
-const still: CraftMedia = { width: 1280, height: 720, seconds: 0, poster: 'x.webp', lqip: 'data:,' }
+const still: CraftMedia = {
+	width: 1280,
+	height: 720,
+	seconds: 0,
+	poster: 'x.webp',
+	lqip: 'data:,',
+}
 
 function item(id: string, made: string): CraftItem {
-	return { id, title: id, project: 'p', about: 'a', made, ground: 'dark' }
+	return {
+		id,
+		title: id,
+		project: 'p',
+		about: 'a',
+		made,
+		ground: 'dark',
+	}
 }
 
 describe('monthLabel', () => {
@@ -21,22 +34,41 @@ describe('monthLabel', () => {
 
 describe('craftTiles', () => {
 	it('orders newest first and keeps registry order inside a month', () => {
-		const list = [item('a', '2025-01'), item('b', '2026-03'), item('c', '2026-03'), item('d', '2026-09')]
-		const tiles = craftTiles(list, { a: still, b: still, c: still, d: still })
+		const list = [
+			item('a', '2025-01'),
+			item('b', '2026-03'),
+			item('c', '2026-03'),
+			item('d', '2026-09'),
+		]
+		const tiles = craftTiles(list, {
+			a: still,
+			b: still,
+			c: still,
+			d: still,
+		})
 		expect(tiles.map(t => t.id)).toEqual(['d', 'b', 'c', 'a'])
 		expect(tiles.map(t => t.order)).toEqual([0, 1, 2, 3])
 	})
 
 	it('leaves out anything without media', () => {
-		const tiles = craftTiles([item('a', '2025-01'), item('b', '2026-03')], { a: still })
+		const tiles = craftTiles([
+			item('a', '2025-01'),
+			item('b', '2026-03'),
+		], { a: still })
 		expect(tiles.map(t => t.id)).toEqual(['a'])
 	})
 })
 
 describe('deal', () => {
 	it('deals left to right so the top row reads newest first', () => {
-		expect(deal([1, 2, 3, 4, 5, 6, 7], 3)).toEqual([[1, 4, 7], [2, 5], [3, 6]])
-		expect(deal([1, 2, 3], 1)).toEqual([[1, 2, 3]])
+		expect(deal([1, 2, 3, 4, 5, 6, 7], 3)).toEqual([
+			[1, 4, 7],
+			[2, 5],
+			[3, 6],
+		])
+		expect(deal([1, 2, 3], 1)).toEqual([
+			[1, 2, 3],
+		])
 	})
 })
 

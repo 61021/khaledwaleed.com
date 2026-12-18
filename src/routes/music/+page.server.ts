@@ -50,7 +50,9 @@ async function fetchTop<T>(
 ): Promise<T[]> {
 	const res = await fetch(
 		`https://api.spotify.com/v1/me/top/${type}?time_range=${range}&limit=${limit}`,
-		{ headers: { Authorization: `Bearer ${token}` } },
+		{
+			headers: { Authorization: `Bearer ${token}` },
+		},
 	)
 	if (!res.ok)
 		return []
@@ -70,7 +72,9 @@ async function fetchRecent(token: string, limit: number): Promise<SpotPlayed[]> 
 
 export const load: PageServerLoad = async ({ url, platform, setHeaders }) => {
 	const requested = (url.searchParams.get('range') ?? 'medium') as RangeKey
-	const rangeKey: RangeKey = requested in RANGES ? requested : 'medium'
+	const rangeKey: RangeKey = requested in RANGES
+		? requested
+		: 'medium'
 	const range = RANGES[rangeKey]
 
 	// Cloudflare runtime secrets live on platform.env; local dev reads .env.

@@ -19,7 +19,12 @@ function untranslatableCode() {
 const config = {
 	// Consult https://svelte.dev/docs/kit/integrations
 	// for more information about preprocessors
-	preprocess: [vitePreprocess(), mdsvex({ rehypePlugins: [untranslatableCode] })],
+	preprocess: [
+		vitePreprocess(),
+		mdsvex({
+			rehypePlugins: [untranslatableCode],
+		}),
+	],
 	kit: {
 		// A phone tab outlives deploys, and with every chunk immutable-cached
 		// nothing ever fails loudly enough for SvelteKit's own fallback: the

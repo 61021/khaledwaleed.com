@@ -10,6 +10,9 @@ const vitePlus = {
 }
 
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit()],
+	plugins: [
+		tailwindcss(),
+		sveltekit(),
+	],
 	...vitePlus,
 })

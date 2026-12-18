@@ -33,7 +33,12 @@ type Node = any
 export function el(type: string, props: Record<string, unknown>, ...children: Node[]): Node {
 	return {
 		type,
-		props: { ...props, children: children.length === 1 ? children[0] : children },
+		props: {
+			...props,
+			children: children.length === 1
+				? children[0]
+				: children,
+		},
 	}
 }
 
@@ -111,7 +116,9 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 		},
 		el(
 			'div',
-			{ style: { display: 'flex', alignItems: 'center', gap: '16px' } },
+			{
+				style: { display: 'flex', alignItems: 'center', gap: '16px' },
+			},
 			el('img', {
 				src: markSrc(c.accent),
 				width: 84,
@@ -143,7 +150,9 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 		),
 		el(
 			'div',
-			{ style: { display: 'flex', flexDirection: 'column', gap: '24px' } },
+			{
+				style: { display: 'flex', flexDirection: 'column', gap: '24px' },
+			},
 			el(
 				'div',
 				{
@@ -158,13 +167,22 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 						letterSpacing: '-0.01em',
 					},
 				},
-				...card.headline.map(line => el('div', { style: { display: 'flex' } }, line)),
+				...card.headline.map(line => el('div', {
+					style: { display: 'flex' },
+				}, line)),
 			),
 			...(card.sub
 				? [
 						el(
 							'div',
-							{ style: { display: 'flex', fontSize: '30px', color: c.muted, lineHeight: 1.4 } },
+							{
+								style: {
+									display: 'flex',
+									fontSize: '30px',
+									color: c.muted,
+									lineHeight: 1.4,
+								},
+							},
 							card.sub,
 						),
 					]
@@ -183,14 +201,24 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 					color: c.dim,
 				},
 			},
-			el('div', { style: { display: 'flex' } }, card.footerLeft),
-			el('div', { style: { display: 'flex' } }, card.footerRight),
+			el('div', {
+				style: { display: 'flex' },
+			}, card.footerLeft),
+			el('div', {
+				style: { display: 'flex' },
+			}, card.footerRight),
 		),
 	)
 
 	const fonts: { name: string, data: Buffer, weight: 400, style: 'normal' | 'italic' }[] = []
-	if (sourceSansRegular)
-		fonts.push({ name: 'Source Sans 3', data: sourceSansRegular, weight: 400, style: 'normal' })
+	if (sourceSansRegular) {
+		fonts.push({
+			name: 'Source Sans 3',
+			data: sourceSansRegular,
+			weight: 400,
+			style: 'normal',
+		})
+	}
 	if (newsreader) {
 		fonts.push({
 			name: 'Newsreader',
@@ -206,11 +234,23 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 
 /** Break a title into 1–3 lines that fit the card, and pick a size. */
 export function layoutHeadline(title: string): { lines: string[], size: number } {
-	const size = title.length > 70 ? 60 : title.length > 45 ? 68 : title.length > 26 ? 80 : 96
+	const size = title.length > 70
+		? 60
+		: title.length > 45
+			? 68
+			: title.length > 26
+				? 80
+				: 96
 	// Rough character budget per line at each size (1000px box). Measured
 	// off satori's own output rather than the browser's, on Fraunces;
 	// Newsreader sets narrower, so these now run conservative.
-	const budget = size >= 96 ? 19 : size >= 80 ? 23 : size >= 68 ? 27 : 31
+	const budget = size >= 96
+		? 19
+		: size >= 80
+			? 23
+			: size >= 68
+				? 27
+				: 31
 
 	const words = title.split(' ')
 	const lines: string[] = []
@@ -221,10 +261,15 @@ export function layoutHeadline(title: string): { lines: string[], size: number }
 			line = word
 		}
 		else {
-			line = line ? `${line} ${word}` : word
+			line = line
+				? `${line} ${word}`
+				: word
 		}
 	}
 	if (line)
 		lines.push(line)
-	return { lines: lines.slice(0, 4), size }
+	return {
+		lines: lines.slice(0, 4),
+		size,
+	}
 }

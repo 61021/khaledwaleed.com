@@ -31,11 +31,15 @@
 
 	const fullTitle = $derived(
 		title
-			? bareTitle ? title : `${title} · ${site.name}`
+			? bareTitle
+				? title
+				: `${title} · ${site.name}`
 			: `${site.name} · ${site.role} in ${site.location.city}, ${site.location.country}`,
 	)
 	const url = $derived(`${site.url}${page.url.pathname}`)
-	const imageUrl = $derived(image.startsWith('http') ? image : `${site.url}${image}`)
+	const imageUrl = $derived(image.startsWith('http')
+		? image
+		: `${site.url}${image}`)
 </script>
 
 <svelte:head>

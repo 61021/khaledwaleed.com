@@ -35,11 +35,15 @@
 	const movieCount = $derived(personal.filter(f => f.type === 'movie').length)
 	const showCount = $derived(personal.filter(f => f.type === 'tv').length)
 	const lastUpdated = $derived(
-		personal.reduce((a, f) => (f.watchedOn > a ? f.watchedOn : a), personal[0]?.watchedOn ?? ''),
+		personal.reduce((a, f) => (f.watchedOn > a
+			? f.watchedOn
+			: a), personal[0]?.watchedOn ?? ''),
 	)
 	const firstYear = $derived(
 		personal
-			.reduce((a, f) => (f.watchedOn && (!a || f.watchedOn < a) ? f.watchedOn : a), '')
+			.reduce((a, f) => (f.watchedOn && (!a || f.watchedOn < a)
+				? f.watchedOn
+				: a), '')
 			.slice(0, 4),
 	)
 
@@ -64,7 +68,9 @@
 	let filter = $state<Filter>(
 		typeParam === 'films' || typeParam === 'movies'
 			? 'films'
-			: typeParam === 'series' || typeParam === 'shows' ? 'series' : 'all',
+			: typeParam === 'series' || typeParam === 'shows'
+			? 'series'
+			: 'all',
 	)
 
 	const filterOptions = $derived<{ value: Filter, label: string, count: number }[]>([
@@ -76,7 +82,9 @@
 	const matchesFilter = (f: Personal): boolean => {
 		if (filter === 'all')
 			return true
-		return filter === 'series' ? f.type === 'tv' : f.type === 'movie'
+		return filter === 'series'
+			? f.type === 'tv'
+			: f.type === 'movie'
 	}
 
 	// --- Search ------------------------------------------------------------
@@ -115,24 +123,35 @@
 	const initialSort: Sort
 		= sortParam === 'release' || sortParam === 'year'
 			? 'release'
-			: sortParam === 'watched' || sortParam === 'recent' ? 'watched' : 'mine'
+			: sortParam === 'watched' || sortParam === 'recent'
+			? 'watched'
+			: 'mine'
 	const dirParam = params.get('dir')
 
 	let sort = $state<Sort>(initialSort)
 	let dir = $state<Dir>(
-		dirParam === 'asc' || dirParam === 'desc' ? dirParam : DEFAULT_DIR[initialSort],
+		dirParam === 'asc' || dirParam === 'desc'
+			? dirParam
+			: DEFAULT_DIR[initialSort],
 	)
 
 	const sortOptions: { value: Sort, label: string, star?: boolean, by: string }[] = [
 		{ value: 'watched', label: 'Watched', by: 'watch date' },
 		{ value: 'release', label: 'Release', by: 'release year' },
-		{ value: 'mine', label: 'Mine', star: true, by: 'my rating' },
+		{
+			value: 'mine',
+			label: 'Mine',
+			star: true,
+			by: 'my rating',
+		},
 	]
 
 	// Picking the active sort again flips its direction.
 	function setSort(v: Sort): void {
 		if (sort === v) {
-			dir = dir === 'desc' ? 'asc' : 'desc'
+			dir = dir === 'desc'
+				? 'asc'
+				: 'desc'
 		}
 		else {
 			sort = v
@@ -144,7 +163,9 @@
 	const collator = new Intl.Collator('en', { sensitivity: 'base' })
 
 	const sorted = $derived.by<Personal[]>(() => {
-		const m = dir === 'asc' ? 1 : -1
+		const m = dir === 'asc'
+			? 1
+			: -1
 		const byTitle = (a: Personal, b: Personal): number => collator.compare(title(a), title(b))
 		const arr = personal.filter(visible)
 
@@ -179,9 +200,14 @@
 	const sessionLabel = (f: Personal): string => {
 		if (sort === 'mine')
 			return ''
-		if (sort === 'watched')
-			return f.watchedOn ? f.watchedOn.slice(0, 4) : 'undated'
-		return f.year ? String(f.year) : 'undated'
+		if (sort === 'watched') {
+			return f.watchedOn
+				? f.watchedOn.slice(0, 4)
+				: 'undated'
+		}
+		return f.year
+			? String(f.year)
+			: 'undated'
 	}
 
 	const sessions = $derived.by<{ label: string, items: Personal[] }[]>(() => {
@@ -189,9 +215,15 @@
 		for (const f of sorted) {
 			const label = sessionLabel(f)
 			const prev = out[out.length - 1]
-			if (prev && prev.label === label)
+			if (prev && prev.label === label) {
 				prev.items.push(f)
-			else out.push({ label, items: [f] })
+			}
+			else {
+				out.push({
+					label,
+					items: [f],
+				})
+			}
 		}
 		return out
 	})
@@ -202,9 +234,13 @@
 	// device, so the server can't know the viewport.
 	type View = 'list' | 'grid'
 	const viewParam = params.get('view')
-	let view = $state<View>(viewParam === 'grid' ? 'grid' : 'list')
+	let view = $state<View>(viewParam === 'grid'
+		? 'grid'
+		: 'list')
 	const deviceView = (): View =>
-		matchMedia('(min-width: 640px)').matches ? 'grid' : 'list'
+		matchMedia('(min-width: 640px)').matches
+			? 'grid'
+			: 'list'
 
 	onMount(() => {
 		if (!viewParam && deviceView() === 'grid')
@@ -263,10 +299,16 @@
 	}
 
 	// --- Row copy ----------------------------------------------------------
-	const imdb = (f: Personal): string => (f.imdbRating ? f.imdbRating.toFixed(1) : '')
+	const imdb = (f: Personal): string => (f.imdbRating
+		? f.imdbRating.toFixed(1)
+		: '')
 
 	const kindLabel = (f: Personal): string =>
-		f.type === 'tv' ? (/mini/i.test(f.format) ? 'Mini series' : 'Series') : 'Film'
+		f.type === 'tv'
+			? (/mini/i.test(f.format)
+				? 'Mini series'
+				: 'Series')
+			: 'Film'
 
 	// "2h 10m" for films; series carry per-episode runtimes, so "54m".
 	function fmtRuntime(f: Personal): string {
@@ -276,12 +318,20 @@
 		const min = f.runtime % 60
 		if (!h)
 			return `${min}m`
-		return min ? `${h}h ${min}m` : `${h}h`
+		return min
+			? `${h}h ${min}m`
+			: `${h}h`
 	}
 
 	// With a type filter on, every row is that type; the label is noise.
 	const subline = (f: Personal): string =>
-		[f.year || '', fmtRuntime(f), filter === 'all' ? kindLabel(f) : ''].filter(Boolean).join(', ')
+		[
+			f.year || '',
+			fmtRuntime(f),
+			filter === 'all'
+				? kindLabel(f)
+				: '',
+		].filter(Boolean).join(', ')
 
 	const schema = $derived({
 		'@context': 'https://schema.org',
@@ -296,8 +346,18 @@
 		'breadcrumb': {
 			'@type': 'BreadcrumbList',
 			'itemListElement': [
-				{ '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': site.url },
-				{ '@type': 'ListItem', 'position': 2, 'name': 'Films', 'item': `${site.url}/films` },
+				{
+					'@type': 'ListItem',
+					'position': 1,
+					'name': 'Home',
+					'item': site.url,
+				},
+				{
+					'@type': 'ListItem',
+					'position': 2,
+					'name': 'Films',
+					'item': `${site.url}/films`,
+				},
 			],
 		},
 		// The full ledger: titles are server-rendered, so crawlers see the
@@ -308,7 +368,12 @@
 			'itemListElement': personal.map((f, i) => ({
 				'@type': 'ListItem',
 				'position': i + 1,
-				'item': { '@type': f.type === 'tv' ? 'TVSeries' : 'Movie', 'name': title(f) },
+				'item': {
+					'@type': f.type === 'tv'
+						? 'TVSeries'
+						: 'Movie',
+					'name': title(f),
+				},
 			})),
 		},
 	})
@@ -442,7 +507,11 @@
 							class={['line-opt', sort === opt.value && 'on']}
 							aria-pressed={sort === opt.value}
 							aria-label={`Sort by ${opt.by}${
-								sort === opt.value ? (dir === 'desc' ? ', descending' : ', ascending') : ''
+								sort === opt.value
+									? (dir === 'desc'
+										? ', descending'
+										: ', ascending')
+									: ''
 							}`}
 							onclick={() => setSort(opt.value)}
 						>
@@ -548,7 +617,9 @@
 									</p>
 									{#if f.directors.length}
 										<p class='lrow-by'>
-											<span class='by-lbl'>{f.type === 'tv' ? 'Created by' : 'Directed by'}</span>
+											<span class='by-lbl'>{f.type === 'tv'
+												? 'Created by'
+												: 'Directed by'}</span>
 											{f.directors.join(', ')}
 										</p>
 									{/if}

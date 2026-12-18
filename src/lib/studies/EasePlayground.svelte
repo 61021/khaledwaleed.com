@@ -25,12 +25,16 @@
 		: `elastic.out(${fmt(amplitude)}, ${fmt(period)})`)
 	const fn = $derived(gsap.parseEase(easeStr))
 	const ghost = $derived<PlotCurve>({
-		fn: gsap.parseEase(family === 'back' ? 'back.out(1.7)' : 'elastic.out(1, 0.3)'),
+		fn: gsap.parseEase(family === 'back'
+			? 'back.out(1.7)'
+			: 'elastic.out(1, 0.3)'),
 		stroke: 'color-mix(in oklab, var(--ink) 22%, transparent)',
 		dash: '4 3',
 	})
 	// elastic can peak near 1 + amplitude, so its frame gets headroom
-	const win = $derived<[number, number]>(family === 'back' ? [-0.1, 1.6] : [-0.12, 2.65])
+	const win = $derived<[number, number]>(family === 'back'
+		? [-0.1, 1.6]
+		: [-0.12, 2.65])
 
 	let runwayEl = $state<HTMLDivElement>()
 	let dotEl = $state<HTMLDivElement>()
@@ -43,7 +47,9 @@
 			return
 		stop?.()
 		cancelAnimationFrame(raf)
-		const seconds = prefersReducedMotion() ? 0.01 : DURATION
+		const seconds = prefersReducedMotion()
+			? 0.01
+			: DURATION
 		stop = driveDot(dotEl, { engine: 'gsap', ease: easeStr }, runwayEl.clientWidth - DOT, seconds)
 		const t0 = performance.now()
 		const tick = (now: number) => {
@@ -64,12 +70,17 @@
 <div class='bench'>
 	<div class='stage'>
 		<EasePlot
-			curves={[ghost, { fn, stroke: 'var(--accent)' }]}
+			curves={[
+				ghost,
+				{ fn, stroke: 'var(--accent)' },
+			]}
 			alt={`plot of ${easeStr} over the family default`}
 			window={win}
 			width={200}
 			{t}
-			tracers={[{ fn, fill: 'var(--accent)' }]}
+			tracers={[
+				{ fn, fill: 'var(--accent)' },
+			]}
 		/>
 		<div class='runway' bind:this={runwayEl}>
 			<div class='dot' bind:this={dotEl}></div>

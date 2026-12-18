@@ -18,7 +18,9 @@ export function paintingSrcset(key: string, ext: 'avif' | 'webp'): string {
 	if (!entry)
 		return `${src}.${ext}`
 	return entry.widths
-		.map(w => `${w === entry.width ? src : `${src}-${w}`}.${ext} ${w}w`)
+		.map(w => `${w === entry.width
+			? src
+			: `${src}-${w}`}.${ext} ${w}w`)
 		.join(', ')
 }
 

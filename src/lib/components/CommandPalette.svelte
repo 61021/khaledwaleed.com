@@ -26,7 +26,13 @@
 	}
 
 	const items: Item[] = [
-		{ id: 'home', title: 'Home', subtitle: 'The front page', href: '/', kind: 'page' },
+		{
+			id: 'home',
+			title: 'Home',
+			subtitle: 'The front page',
+			href: '/',
+			kind: 'page',
+		},
 		{
 			id: 'story',
 			title: 'Story',
@@ -60,7 +66,13 @@
 			kind: 'page',
 			keywords: 'motion animation interaction design details craft videos clips',
 		},
-		{ id: 'writing', title: 'Writing', subtitle: 'Essays & notes', href: '/writing', kind: 'page' },
+		{
+			id: 'writing',
+			title: 'Writing',
+			subtitle: 'Essays & notes',
+			href: '/writing',
+			kind: 'page',
+		},
 		{
 			id: 'likes',
 			title: 'Likes',
@@ -84,7 +96,13 @@
 			kind: 'page',
 			keywords: 'uses setup gear hardware software desk stack tools system',
 		},
-		{ id: 'contact', title: 'Contact', subtitle: 'Talk to me', href: '/contact', kind: 'page' },
+		{
+			id: 'contact',
+			title: 'Contact',
+			subtitle: 'Talk to me',
+			href: '/contact',
+			kind: 'page',
+		},
 		...posts.map((p): Item => ({
 			id: `post-${p.slug}`,
 			title: p.title,
@@ -122,7 +140,13 @@
 			subtitle: 'Lower the curtain and raise it again',
 			href: '',
 			kind: 'action',
-			secret: ['encore', 'curtain', 'overture', 'velvet', 'konami'],
+			secret: [
+				'encore',
+				'curtain',
+				'overture',
+				'velvet',
+				'konami',
+			],
 			run: () => curtain.encore(),
 		},
 		{
@@ -131,7 +155,15 @@
 			subtitle: 'Chopin, Nocturne in E minor, Op. 72 No. 1 · Musopen, public domain',
 			href: '',
 			kind: 'action',
-			secret: ['chopin', 'nocturne', 'now playing', 'playing', 'music', 'sound', 'piano'],
+			secret: [
+				'chopin',
+				'nocturne',
+				'now playing',
+				'playing',
+				'music',
+				'sound',
+				'piano',
+			],
 			run: () => sound.toggle(),
 		},
 		{
@@ -140,7 +172,15 @@
 			subtitle: 'Paintings that used to hang here',
 			href: '/storeroom',
 			kind: 'page',
-			secret: ['storeroom', 'storage', 'vault', 'archive', 'basement', 'paintings', 'retired'],
+			secret: [
+				'storeroom',
+				'storage',
+				'vault',
+				'archive',
+				'basement',
+				'paintings',
+				'retired',
+			],
 		},
 	]
 
@@ -196,7 +236,9 @@
 	function openPalette() {
 		if (open)
 			return
-		lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null
+		lastFocused = document.activeElement instanceof HTMLElement
+			? document.activeElement
+			: null
 		open = true
 		query = ''
 		activeIndex = 0
@@ -333,7 +375,9 @@
 					role='combobox'
 					aria-expanded={filtered.length > 0}
 					aria-controls='palette-results'
-					aria-activedescendant={filtered.length ? `palette-opt-${activeIndex}` : undefined}
+					aria-activedescendant={filtered.length
+						? `palette-opt-${activeIndex}`
+						: undefined}
 					aria-label='Search pages and essays'
 				/>
 				<span class='smallcaps'>esc</span>
@@ -342,7 +386,9 @@
 			<div class='sr-only' role='status' aria-live='polite'>
 				{filtered.length === 0
 					? `Nothing matches ${query}`
-					: `${filtered.length} result${filtered.length === 1 ? '' : 's'}`}
+					: `${filtered.length} result${filtered.length === 1
+						? ''
+						: 's'}`}
 			</div>
 
 			{#if filtered.length === 0}

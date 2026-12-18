@@ -9,7 +9,13 @@
 	title='Studies'
 	bareTitle
 	description='Numbered studies on motion and the craft of the web, written on blank paper with figures that run on the real engines.'
-	keywords={['studies', 'web craft', 'easing', 'gsap', 'css']}
+	keywords={[
+		'studies',
+		'web craft',
+		'easing',
+		'gsap',
+		'css',
+	]}
 />
 
 <div class='sheet'>

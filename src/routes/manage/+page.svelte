@@ -28,16 +28,24 @@
 		const r = await fetch(`/api/manage/films${path}`, {
 			method: init.method ?? 'GET',
 			redirect: 'manual',
-			headers: init.body === undefined ? undefined : { 'content-type': 'application/json' },
-			body: init.body === undefined ? undefined : JSON.stringify(init.body),
+			headers: init.body === undefined
+				? undefined
+				: { 'content-type': 'application/json' },
+			body: init.body === undefined
+				? undefined
+				: JSON.stringify(init.body),
 		})
 		if (!r.ok) {
 			const message = r.type === 'opaqueredirect'
 				? ''
 				: await r.json().then(b => (b as { message?: string }).message ?? '', () => '')
-			throw new ApiError(r.type === 'opaqueredirect' ? 401 : r.status, message || `Request failed (${r.status}).`)
+			throw new ApiError(r.type === 'opaqueredirect'
+				? 401
+				: r.status, message || `Request failed (${r.status}).`)
 		}
-		return (r.status === 204 ? undefined : await r.json()) as T
+		return (r.status === 204
+			? undefined
+			: await r.json()) as T
 	}
 
 	const live = (): boolean => !sessionLost
@@ -82,7 +90,9 @@
 			const r = await fetch(`/api/tmdb/search?q=${encodeURIComponent(q)}`, { signal: ctl.signal })
 			if (ctl !== searchCtl)
 				return
-			results = r.ok ? ((await r.json()).results ?? []) : []
+			results = r.ok
+				? ((await r.json()).results ?? [])
+				: []
 		}
 		catch (err) {
 			if ((err as Error).name !== 'AbortError')
@@ -124,7 +134,12 @@
 	let baseline = $state('')
 
 	function formSnapshot(): string {
-		return JSON.stringify([watched, watchedOn, notes, privateNotes])
+		return JSON.stringify([
+			watched,
+			watchedOn,
+			notes,
+			privateNotes,
+		])
 	}
 
 	const dirty = $derived(!!selected && formSnapshot() !== baseline)
@@ -147,8 +162,14 @@
 	}
 
 	const DAYS = [
-		{ label: 'Today', value: day(0) },
-		{ label: 'Yesterday', value: day(1) },
+		{
+			label: 'Today',
+			value: day(0),
+		},
+		{
+			label: 'Yesterday',
+			value: day(1),
+		},
 	]
 
 	/** The record already holding this search result, if any. */
@@ -203,7 +224,9 @@
 	async function fetchMeta(type: MediaType, tmdbId: number): Promise<FilmMeta | null> {
 		try {
 			const r = await fetch(`/api/tmdb/${type}/${tmdbId}`)
-			return r.ok ? ((await r.json()) as FilmMeta) : null
+			return r.ok
+				? ((await r.json()) as FilmMeta)
+				: null
 		}
 		catch {
 			return null
@@ -219,7 +242,10 @@
 		if (!posterPath)
 			return null
 		try {
-			return await api<FilmRecord>(`/${id}/poster`, { method: 'POST', body: { posterPath } })
+			return await api<FilmRecord>(`/${id}/poster`, {
+				method: 'POST',
+				body: { posterPath },
+			})
 		}
 		catch (err) {
 			expired(err)
@@ -244,7 +270,9 @@
 						// the refresh action can fill in directors/genres later.
 				title: selected.title,
 				year: selected.year,
-				format: selected.mediaType === 'tv' ? 'TV Series' : 'Movie',
+				format: selected.mediaType === 'tv'
+					? 'TV Series'
+					: 'Movie',
 				runtime: 0,
 				genres: [],
 				directors: [],
@@ -270,7 +298,10 @@
 				? await ensurePoster(rec.id, data.posterPath)
 				: null
 			const record = stored ?? rec
-			films = [record, ...films.filter(f => f.id !== record.id)]
+			films = [
+				record,
+				...films.filter(f => f.id !== record.id),
+			]
 			close()
 			saved = record
 		}
@@ -300,9 +331,13 @@
 	)
 	const matching = $derived.by(() => {
 		const q = find.trim().toLowerCase()
-		return q ? recent.filter(f => f.title.toLowerCase().includes(q)) : recent
+		return q
+			? recent.filter(f => f.title.toLowerCase().includes(q))
+			: recent
 	})
-	const shown = $derived(showAll || find.trim() ? matching : matching.slice(0, RECENT))
+	const shown = $derived(showAll || find.trim()
+		? matching
+		: matching.slice(0, RECENT))
 
 	async function loadFilms() {
 		listError = ''
@@ -353,7 +388,10 @@
 				const m = await fetchMeta(f.type, f.tmdbId)
 				if (m) {
 					try {
-						await api(`/${f.id}`, { method: 'PATCH', body: metaToFields(m) })
+						await api(`/${f.id}`, {
+							method: 'PATCH',
+							body: metaToFields(m),
+						})
 					}
 					catch (err) {
 						expired(err)
@@ -411,8 +449,16 @@
 					= fields.posterPath && (fields.posterPath !== f.posterPath || !f.poster)
 						? await ensurePoster(f.id, fields.posterPath)
 						: null
-				const next = { ...f, ...fields, ...(stored ? { poster: stored.poster } : {}) }
-				films = films.map(x => (x.id === f.id ? next : x))
+				const next = {
+					...f,
+					...fields,
+					...(stored
+						? { poster: stored.poster }
+						: {}),
+				}
+				films = films.map(x => (x.id === f.id
+					? next
+					: x))
 				if (editing?.id === f.id)
 					editing = next
 			}
@@ -427,14 +473,22 @@
 		refreshing = false
 	}
 
-	const kind = (t: MediaType) => (t === 'tv' ? 'Series' : 'Film')
+	const kind = (t: MediaType) => (t === 'tv'
+		? 'Series'
+		: 'Film')
 
 	const rowLine = (f: FilmRecord): string =>
 		[
 			f.year || '',
-			f.imdbRating ? `IMDb ${f.imdbRating.toFixed(1)}` : '',
-			f.watched > 1 ? `${f.watched} viewings` : '',
-			f.watchedOn ? formatDate(f.watchedOn) : '',
+			f.imdbRating
+				? `IMDb ${f.imdbRating.toFixed(1)}`
+				: '',
+			f.watched > 1
+				? `${f.watched} viewings`
+				: '',
+			f.watchedOn
+				? formatDate(f.watchedOn)
+				: '',
 		].filter(Boolean).join(' · ')
 </script>
 
@@ -468,7 +522,9 @@
 				<a class='link-quiet' href='/cdn-cgi/access/logout' data-sveltekit-reload>Sign out</a>
 			</div>
 
-			<p class='sr-only' role='status'>{saved ? `Saved ${saved.title}, ${saved.rating} out of 10.` : ''}</p>
+			<p class='sr-only' role='status'>{saved
+				? `Saved ${saved.title}, ${saved.rating} out of 10.`
+				: ''}</p>
 
 			{#if !selected}
 				<form class='mt-5' role='search' onsubmit={onSearchSubmit}>
@@ -582,7 +638,9 @@
 						</label>
 					{:else}
 						<button class='link-quiet mt-4' type='button' onclick={() => (notesOpen = true)}>
-							{notes || privateNotes ? 'Edit the notes' : 'Add a note'}
+							{notes || privateNotes
+								? 'Edit the notes'
+								: 'Add a note'}
 						</button>
 					{/if}
 
@@ -593,7 +651,9 @@
 								<button
 									type='button'
 									class={['key', rating === n && 'on', savingScore === n && 'busy']}
-									aria-label={`${n} out of 10${rating === n ? ', the current score' : ''}`}
+									aria-label={`${n} out of 10${rating === n
+										? ', the current score'
+										: ''}`}
 									onclick={() => save(n)}
 								>{n}</button>
 							{/each}
@@ -621,7 +681,9 @@
 						<span class='muted'>Syncing TMDB snapshots… {syncDone}/{syncTotal}</span>
 					{:else}
 						<span class='muted'
-						>{missing.length} title{missing.length === 1 ? ' is' : 's are'} missing the TMDB snapshot.</span
+						>{missing.length} title{missing.length === 1
+							? ' is'
+							: 's are'} missing the TMDB snapshot.</span
 						>
 						<button class='btn-sm' type='button' onclick={syncMissing}>Sync now</button>
 					{/if}
@@ -633,7 +695,9 @@
 						<span class='muted'>Storing posters… {posterDone}/{posterTotal}</span>
 					{:else}
 						<span class='muted'
-						>{missingPosters.length} poster{missingPosters.length === 1 ? ' is' : 's are'} not stored here yet.</span
+						>{missingPosters.length} poster{missingPosters.length === 1
+							? ' is'
+							: 's are'} not stored here yet.</span
 						>
 						<button class='btn-sm' type='button' onclick={storeMissingPosters}>Store now</button>
 					{/if}
@@ -641,7 +705,9 @@
 			{/if}
 
 			<div class='log-head mt-8'>
-				<h2 class='m-sub'>{find.trim() || showAll ? 'The log' : 'Latest'}</h2>
+				<h2 class='m-sub'>{find.trim() || showAll
+					? 'The log'
+					: 'Latest'}</h2>
 				{#if films.length > RECENT}
 					<label class='log-find'>
 						<span class='sr-only'>Find in the log</span>

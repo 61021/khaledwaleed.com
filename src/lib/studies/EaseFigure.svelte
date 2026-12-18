@@ -35,15 +35,24 @@
 	let raf = 0
 	let stop: (() => void) | null = null
 
-	const pen = $derived(drive.engine === 'gsap' ? 'var(--accent)' : 'var(--ink-muted)')
-	const curves = $derived<PlotCurve[]>([...(ghost ? [ghost] : []), { fn, stroke: pen }])
+	const pen = $derived(drive.engine === 'gsap'
+		? 'var(--accent)'
+		: 'var(--ink-muted)')
+	const curves = $derived<PlotCurve[]>([
+		...(ghost
+			? [ghost]
+			: []),
+		{ fn, stroke: pen },
+	])
 
 	function play() {
 		if (!dotEl || !runwayEl)
 			return
 		stop?.()
 		cancelAnimationFrame(raf)
-		const seconds = prefersReducedMotion() ? 0.01 : duration
+		const seconds = prefersReducedMotion()
+			? 0.01
+			: duration
 		stop = driveDot(dotEl, drive, runwayEl.clientWidth - DOT, seconds)
 		const t0 = performance.now()
 		const tick = (now: number) => {
@@ -74,7 +83,9 @@
 			</svg>
 		</button>
 	</div>
-	<EasePlot {curves} alt={`plot of ${label}`} window={win} {width} {t} tracers={[{ fn, fill: pen }]} />
+	<EasePlot {curves} alt={`plot of ${label}`} window={win} {width} {t} tracers={[
+		{ fn, fill: pen },
+	]} />
 	<div class='runway' bind:this={runwayEl}>
 		<div class='dot' bind:this={dotEl} style:background={pen}></div>
 	</div>

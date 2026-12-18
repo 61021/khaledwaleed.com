@@ -41,7 +41,10 @@
 		{
 			name: 'css, linear()',
 			code: `linear(${stops[0]}, ${stops[1]}, ${stops[2]}, … 77 more)`,
-			spec: { engine: 'css', timing: toCssLinear(stops) },
+			spec: {
+				engine: 'css',
+				timing: toCssLinear(stops),
+			},
 			fn: approxFn,
 			pen: 'var(--ink-muted)',
 			dash: '5 4',
@@ -62,7 +65,9 @@
 		for (const kill of kills) kill()
 		cancelAnimationFrame(raf)
 		ran = true
-		const seconds = prefersReducedMotion() ? 0.01 : DURATION
+		const seconds = prefersReducedMotion()
+			? 0.01
+			: DURATION
 		const distance = runway.clientWidth - DOT
 		kills = lanes.map((lane, i) => driveDot(dots[i]!, lane.spec, distance, seconds))
 		const t0 = performance.now()

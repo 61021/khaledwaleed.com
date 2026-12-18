@@ -26,7 +26,16 @@
 
 	// the gsap shelf, conjugated by one shared toggle
 	type Dir = 'in' | 'out' | 'inOut'
-	const families = ['sine', 'power2', 'power4', 'expo', 'circ', 'back', 'elastic', 'bounce']
+	const families = [
+		'sine',
+		'power2',
+		'power4',
+		'expo',
+		'circ',
+		'back',
+		'elastic',
+		'bounce',
+	]
 	const dirs: Dir[] = ['in', 'out', 'inOut']
 	let dir = $state<Dir>('out')
 	const shelf = $derived(families.map(family => ({
@@ -37,7 +46,11 @@
 	// elastic.in dives to -0.35 and elastic.out rings past 1.35, so the
 	// shared frame follows the conjugation instead of clipping it
 	const shelfWin = $derived<[number, number]>(
-		dir === 'out' ? [-0.1, 1.42] : dir === 'in' ? [-0.45, 1.08] : [-0.28, 1.28],
+		dir === 'out'
+			? [-0.1, 1.42]
+			: dir === 'in'
+			? [-0.45, 1.08]
+			: [-0.28, 1.28],
 	)
 
 	// the 80-stop transplant, printed in full below
@@ -48,7 +61,14 @@
 	title='A study of easing'
 	bareTitle
 	description='CSS built-in easing functions plotted against GSAP eases: what one cubic-bezier can draw, what it cannot, and why GSAP named, parameterized curves win.'
-	keywords={['easing functions', 'cubic-bezier', 'linear()', 'gsap eases', 'css transitions', 'web animation']}
+	keywords={[
+		'easing functions',
+		'cubic-bezier',
+		'linear()',
+		'gsap eases',
+		'css transitions',
+		'web animation',
+	]}
 	type='article'
 	publishedTime={study.opened}
 />
@@ -99,7 +119,12 @@
 		</p>
 
 		<div class='fig-grid' {@attach reveal}>
-			{#each [easeKw, easeInKw, easeOutKw, easeInOutKw] as kw (kw.name)}
+			{#each [
+				easeKw,
+				easeInKw,
+				easeOutKw,
+				easeInOutKw,
+			] as kw (kw.name)}
 				<EaseFigure
 					label={kw.name}
 					code={kw.code}

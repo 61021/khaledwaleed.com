@@ -34,7 +34,9 @@
 	function em(v: number): string {
 		if (Math.abs(v) < 0.0005)
 			return '0em'
-		return `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(3)}em`
+		return `${v > 0
+			? '+'
+			: '−'}${Math.abs(v).toFixed(3)}em`
 	}
 
 	function face(display: boolean): string {
@@ -49,7 +51,11 @@
 		<svg width={w} height={H} role='img' aria-label='tracking by size: apple’s table as a line, apple.com as dots'>
 			{#each Y_TICKS as t (t)}
 				<line class={['grid', t === 0 && 'zero']} x1={PAD.l} x2={w - PAD.r} y1={sy(t)} y2={sy(t)} />
-				<text class='tick' x={PAD.l - 8} y={sy(t) + 3.5} text-anchor='end'>{t === 0 ? '0' : `${t > 0 ? '+' : '−'}${Math.abs(t).toFixed(2)}`}</text>
+				<text class='tick' x={PAD.l - 8} y={sy(t) + 3.5} text-anchor='end'>{t === 0
+					? '0'
+					: `${t > 0
+						? '+'
+						: '−'}${Math.abs(t).toFixed(2)}`}</text>
 			{/each}
 			{#each X_TICKS as t (t)}
 				<text class='tick' x={sx(t)} y={H - 8} text-anchor='middle'>{t}</text>
@@ -58,7 +64,9 @@
 			<line class='cursor' x1={sx(size.px)} x2={sx(size.px)} y1={PAD.t} y2={H - PAD.b} />
 			<path class='table' d={line} />
 			{#each siteSizes as s (s.px)}
-				<circle class={['dot', s.px === size.px && 'on']} cx={sx(s.px)} cy={sy(siteEm(s))} r={s.px === size.px ? 4.5 : 3.25} />
+				<circle class={['dot', s.px === size.px && 'on']} cx={sx(s.px)} cy={sy(siteEm(s))} r={s.px === size.px
+					? 4.5
+					: 3.25} />
 			{/each}
 			<circle class='mark' cx={sx(size.px)} cy={sy(table)} r='4' />
 		</svg>
@@ -70,7 +78,10 @@
 	</p>
 
 	<div class='specimen'>
-		{#each [{ name: 'apple’s table', value: table }, { name: 'apple.com', value: site }] as row (row.name)}
+		{#each [
+			{ name: 'apple’s table', value: table },
+			{ name: 'apple.com', value: site },
+		] as row (row.name)}
 			<div class='row'>
 				<p class='spec'>
 					<span>{row.name}</span>
@@ -79,7 +90,9 @@
 				<p
 					class='sample'
 					style:font-family={face(size.face === 'display')}
-					style:font-weight={size.face === 'display' ? 600 : 400}
+					style:font-weight={size.face === 'display'
+						? 600
+						: 400}
 					style:font-size={`${size.px}px`}
 					style:letter-spacing={`${row.value}em`}
 				>

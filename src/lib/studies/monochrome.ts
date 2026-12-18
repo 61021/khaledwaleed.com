@@ -59,13 +59,25 @@ export function parseColor(input: string): Rgba {
 		if (h.length === 3 || h.length === 4)
 			h = [...h].map(c => c + c).join('')
 		const n = (i: number): number => Number.parseInt(h.slice(i, i + 2), 16)
-		return [n(0), n(2), n(4), h.length === 8 ? n(6) / 255 : 1]
+		return [
+			n(0),
+			n(2),
+			n(4),
+			h.length === 8
+				? n(6) / 255
+				: 1,
+		]
 	}
 	const m = s.match(/^rgba?\(([^)]+)\)$/)
 	if (!m)
 		throw new Error(`unparsed color ${input}`)
 	const [r, g, b, a = '1'] = m[1].split(/[\s,/]+/).filter(Boolean)
-	return [Number(r), Number(g), Number(b), Number(a)]
+	return [
+		Number(r),
+		Number(g),
+		Number(b),
+		Number(a),
+	]
 }
 
 /** Paints a color over an opaque ground, the way the page shows it. */
@@ -78,7 +90,9 @@ export function composite(color: string, ground: string): [number, number, numbe
 function luminance([r, g, b]: [number, number, number]): number {
 	const lin = (c: number): number => {
 		const v = c / 255
-		return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+		return v <= 0.04045
+			? v / 12.92
+			: ((v + 0.055) / 1.055) ** 2.4
 	}
 	return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
 }
@@ -87,7 +101,9 @@ function luminance([r, g, b]: [number, number, number]): number {
 export function contrast(color: string, ground: string): number {
 	const fg = luminance(composite(color, ground))
 	const bg = luminance(composite(ground, '#000'))
-	const [hi, lo] = fg > bg ? [fg, bg] : [bg, fg]
+	const [hi, lo] = fg > bg
+		? [fg, bg]
+		: [bg, fg]
 	return (hi + 0.05) / (lo + 0.05)
 }
 

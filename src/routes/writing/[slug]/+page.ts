@@ -17,8 +17,12 @@ export const load: PageLoad = async ({ params }) => {
 	// Neighbouring essays (posts are sorted newest-first).
 	const idx = posts.findIndex(p => p.slug === params.slug)
 	const pick = (p: (typeof posts)[number]) => ({ slug: p.slug, title: p.title })
-	const newer = idx > 0 ? pick(posts[idx - 1]) : null
-	const older = idx >= 0 && idx < posts.length - 1 ? pick(posts[idx + 1]) : null
+	const newer = idx > 0
+		? pick(posts[idx - 1])
+		: null
+	const older = idx >= 0 && idx < posts.length - 1
+		? pick(posts[idx + 1])
+		: null
 
 	return { post, Content, newer, older }
 }

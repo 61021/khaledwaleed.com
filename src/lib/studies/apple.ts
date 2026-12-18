@@ -107,7 +107,12 @@ export function siteEm(size: SiteSize): number {
 export const NAV_HEIGHT = 44
 
 export const navLinks: NavLink[] = [
-	{ label: 'Apple', x: 222, width: 30, icon: 'apple' },
+	{
+		label: 'Apple',
+		x: 222,
+		width: 30,
+		icon: 'apple',
+	},
 	{ label: 'Store', x: 273.6, width: 46 },
 	{ label: 'Mac', x: 341.2, width: 39 },
 	{ label: 'iPad', x: 401.8, width: 40 },
@@ -119,8 +124,18 @@ export const navLinks: NavLink[] = [
 	{ label: 'Entertainment', x: 834.5, width: 93 },
 	{ label: 'Accessories', x: 949.2, width: 83 },
 	{ label: 'Support', x: 1053.8, width: 60 },
-	{ label: 'Search', x: 1135.4, width: 31, icon: 'search' },
-	{ label: 'Bag', x: 1188, width: 30, icon: 'bag' },
+	{
+		label: 'Search',
+		x: 1135.4,
+		width: 31,
+		icon: 'search',
+	},
+	{
+		label: 'Bag',
+		x: 1188,
+		width: 30,
+		icon: 'bag',
+	},
 ]
 
 // The HIG's control sizes for iOS: the default and the floor.

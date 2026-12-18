@@ -12,7 +12,11 @@
 		return [
 			{ role: 'title', color: p.text },
 			{ role: 'body', color: p.secondary },
-			...(p.faint ? [{ role: 'faint', color: p.faint }] : []),
+			...(p.faint
+				? [
+					{ role: 'faint', color: p.faint },
+				]
+				: []),
 		]
 	}
 </script>
@@ -39,7 +43,9 @@
 						class='card'
 						style:background={p.surface}
 						style:border-color={p.ring ? 'transparent' : p.border}
-						style:box-shadow={p.ring ? `0 0 0 1px ${p.border}, 0 0 0 1px ${p.canvas}` : 'none'}
+						style:box-shadow={p.ring
+							? `0 0 0 1px ${p.border}, 0 0 0 1px ${p.canvas}`
+							: 'none'}
 					>
 						{#each lines(p) as line (line.role)}
 							<p class={['line', line.role]} style:color={line.color}>
@@ -49,7 +55,9 @@
 						{/each}
 					</div>
 				</div>
-				<p class='fig-cap'>{p.name}, {isAlpha(p.surface) ? 'see-through' : 'solid'}</p>
+				<p class='fig-cap'>{p.name}, {isAlpha(p.surface)
+					? 'see-through'
+					: 'solid'}</p>
 			</div>
 		{/each}
 	</div>

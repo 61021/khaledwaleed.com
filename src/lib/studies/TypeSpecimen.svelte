@@ -17,10 +17,42 @@
 	// its token table (20px -2%, 24px -4%, 48px and up -6%); a size
 	// between two tokens takes the step below it.
 	const settings: Setting[] = [
-		{ key: 'resend', font: 'domaine', face: 'var(--font-display)', weight: 400, track: () => -0.01 },
-		{ key: 'vercel', font: 'geist', face: 'var(--font-body)', weight: 400, track: px => px >= 48 ? -0.06 : px >= 24 ? -0.04 : px >= 20 ? -0.02 : 0 },
-		{ key: 'linear', font: 'inter', face: 'var(--font-body)', weight: 510, track: px => px >= 32 ? -0.022 : -0.012 },
-		{ key: 'raycast', font: 'inter', face: 'var(--font-body)', weight: 600, track: () => 0 },
+		{
+			key: 'resend',
+			font: 'domaine',
+			face: 'var(--font-display)',
+			weight: 400,
+			track: () => -0.01,
+		},
+		{
+			key: 'vercel',
+			font: 'geist',
+			face: 'var(--font-body)',
+			weight: 400,
+			track: px => px >= 48
+				? -0.06
+				: px >= 24
+				? -0.04
+				: px >= 20
+				? -0.02
+				: 0,
+		},
+		{
+			key: 'linear',
+			font: 'inter',
+			face: 'var(--font-body)',
+			weight: 510,
+			track: px => px >= 32
+				? -0.022
+				: -0.012,
+		},
+		{
+			key: 'raycast',
+			font: 'inter',
+			face: 'var(--font-body)',
+			weight: 600,
+			track: () => 0,
+		},
 	]
 
 	let size = $state(64)

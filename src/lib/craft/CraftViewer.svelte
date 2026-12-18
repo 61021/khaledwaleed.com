@@ -13,7 +13,9 @@
 
 	const { tiles, index, onclose, onstep }: Props = $props()
 
-	const tile = $derived(index === null ? null : tiles[index])
+	const tile = $derived(index === null
+		? null
+		: tiles[index])
 	const external = $derived(tile?.href?.startsWith('http') ?? false)
 
 	// The dialog opens as a modal whenever a tile is chosen, and hands
@@ -21,7 +23,9 @@
 	let opener: HTMLElement | null = null
 	const modal: Attachment<HTMLDialogElement> = (dialog) => {
 		if (index !== null && !dialog.open) {
-			opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+			opener = document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null
 			dialog.showModal()
 			hush(true)
 		}
@@ -46,7 +50,9 @@
 	function keydown(e: KeyboardEvent) {
 		if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
 			e.preventDefault()
-			onstep(e.key === 'ArrowRight' ? 1 : -1)
+			onstep(e.key === 'ArrowRight'
+				? 1
+				: -1)
 		}
 	}
 
@@ -60,7 +66,9 @@
 <dialog
 	{@attach modal}
 	class='viewer'
-	aria-label={tile ? `${tile.title}, ${tile.project}` : 'Clip'}
+	aria-label={tile
+		? `${tile.title}, ${tile.project}`
+		: 'Clip'}
 	onclose={closed}
 	onkeydown={keydown}
 	onclick={backdrop}

@@ -26,7 +26,12 @@
 	}: Props = $props()
 
 	// Variants and sizes map 1:1 onto scoped classes below.
-	const classes = $derived(['btn', `btn-${variant}`, `btn-${size}`, cls])
+	const classes = $derived([
+		'btn',
+		`btn-${variant}`,
+		`btn-${size}`,
+		cls,
+	])
 </script>
 
 {#if href}
