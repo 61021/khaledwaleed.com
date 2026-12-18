@@ -104,6 +104,7 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 			style: {
 				width: '1200px',
 				height: '630px',
+				boxSizing: 'border-box',
 				display: 'flex',
 				flexDirection: 'column',
 				justifyContent: 'space-between',
