@@ -12,32 +12,41 @@ const vitePlus = {
 	check: { fmt: false, lint: false },
 }
 
-// Browser translation happily rewrites `pnpm add` into the reader's own
-// language. Mark every code element in the prose as untranslatable.
-function untranslatableCode() {
-	return (tree) => {
-		const walk = (node) => {
-			if (node.type === 'element' && (node.tagName === 'code' || node.tagName === 'pre'))
-				node.properties = { ...node.properties, translate: 'no' }
+interface ProseNode { attrs: Record<string, unknown>, href?: string }
 
-			node.children?.forEach(walk)
-		}
+function untranslatable(node: ProseNode): void {
+	node.attrs.translate = 'no'
+}
 
-		walk(tree)
-	}
+const prose = {
+	name: 'prose',
+	parse: {
+		// Browser translation happily rewrites `pnpm add` into the reader's
+		// own language. Mark every code element as untranslatable.
+		code_span: { parse: untranslatable },
+		code_fence: { parse: untranslatable },
+		// mdsvex 0.x put rel=nofollow on every link off the site; keep it.
+		link: {
+			parse: (node: ProseNode) => () => {
+				if (/^https?:\/\//.test(node.href ?? ''))
+					node.attrs.rel = 'nofollow'
+			},
+		},
+	},
 }
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
+		mdsvex({
+			extensions: ['.svx'],
+			// 0.x curled quotes and dashes by default; the essays are written for it.
+			smart_punctuation: true,
+			plugins: [prose],
+		}),
 		sveltekit({
-			// Consult https://svelte.dev/docs/kit/integrations
-			// for more information about preprocessors
 			preprocess: [
 				vitePreprocess(),
-				mdsvex({
-					rehypePlugins: [untranslatableCode],
-				}),
 			],
 			extensions: ['.svelte', '.svx'],
 			// A phone tab outlives deploys, and with every chunk immutable-cached

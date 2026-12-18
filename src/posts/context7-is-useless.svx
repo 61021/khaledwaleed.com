@@ -12,7 +12,7 @@ tags:
 
 Every few weeks someone tells me to install Context7. My model is a year stale, libraries move, so I should bolt an MCP server onto it that pipes in fresh docs. I ran it, deleted it, and wrote one line in my `CLAUDE.md` instead:
 
-**Check official docs BEFORE setting up or using any tool/library/framework; fetch the versioned docs page matching the installed version, don't hand-roll configs or guess APIs from memory.**
+*Check official docs BEFORE setting up or using any tool/library/framework; fetch the versioned docs page matching the installed version, don't hand-roll configs or guess APIs from memory.*
 
 That line has done the job on every library I've pointed it at. Here is what the server does instead.
 
