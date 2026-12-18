@@ -1,6 +1,6 @@
-import type { FilmRecord, PersonalFilm } from '$lib/films'
-import type { MediaType } from '$lib/tmdb'
 import type { D1Database } from '@cloudflare/workers-types'
+import type { FilmRecord, PersonalFilm } from '#lib/films.ts'
+import type { MediaType } from '#lib/tmdb.ts'
 
 /** What /films may read: never privateNotes, never the TMDB posterPath. */
 export const PUBLIC_COLUMNS

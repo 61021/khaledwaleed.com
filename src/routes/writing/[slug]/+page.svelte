@@ -8,10 +8,10 @@
 		SchemaOrg,
 		Seo,
 		site,
-	} from '$lib'
-	import Breadcrumb from '$lib/components/Breadcrumb.svelte'
-	import { formatDate } from '$lib/posts'
-	import { reveal } from '$lib/reveal'
+	} from '#lib'
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte'
+	import { formatDate } from '#lib/posts.ts'
+	import { reveal } from '#lib/reveal.ts'
 
 	const { data } = $props()
 	const post = $derived(data.post)

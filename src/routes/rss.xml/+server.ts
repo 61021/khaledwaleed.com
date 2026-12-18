@@ -1,5 +1,5 @@
-import { posts } from '$lib/posts'
-import { site } from '$lib/site'
+import { posts } from '#lib/posts.ts'
+import { site } from '#lib/site.ts'
 
 export const prerender = true
 

@@ -1,13 +1,13 @@
 <script lang='ts'>
-	import type { PersonalFilm } from '$lib/films'
+	import type { PersonalFilm } from '#lib/films.ts'
 	import { replaceState } from '$app/navigation'
 	import { page } from '$app/state'
-	import { Container, Fleuron, SchemaOrg, Seo, site } from '$lib'
-	import Poster from '$lib/components/Poster.svelte'
-	import { portal } from '$lib/portal'
-	import { posterRef } from '$lib/posters'
-	import { formatDate } from '$lib/posts'
 	import { onMount } from 'svelte'
+	import { Container, Fleuron, SchemaOrg, Seo, site } from '#lib'
+	import Poster from '#lib/components/Poster.svelte'
+	import { portal } from '#lib/portal.ts'
+	import { posterRef } from '#lib/posters.ts'
+	import { formatDate } from '#lib/posts.ts'
 
 	const { films }: { films: PersonalFilm[] } = $props()
 	type Personal = PersonalFilm

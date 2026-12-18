@@ -1,8 +1,8 @@
 <script lang='ts'>
-	import { Monogram, SchemaOrg, Seo, site } from '$lib'
-	import { craftTiles, deal } from '$lib/craft/craft'
-	import CraftCard from '$lib/craft/CraftCard.svelte'
-	import CraftViewer from '$lib/craft/CraftViewer.svelte'
+	import { Monogram, SchemaOrg, Seo, site } from '#lib'
+	import { craftTiles, deal } from '#lib/craft/craft.ts'
+	import CraftCard from '#lib/craft/CraftCard.svelte'
+	import CraftViewer from '#lib/craft/CraftViewer.svelte'
 
 	const tiles = craftTiles()
 	// Both layouts ship in the markup and CSS picks one, so the wall never

@@ -1,15 +1,15 @@
 <script lang='ts'>
-	import { Seo } from '$lib'
-	import { reveal } from '$lib/reveal'
-	import { appleEase } from '$lib/studies/apple'
-	import EaseFigure from '$lib/studies/EaseFigure.svelte'
-	import { cssKeywords, cubicBezier } from '$lib/studies/easing'
-	import FooterGray from '$lib/studies/FooterGray.svelte'
-	import GlassBench from '$lib/studies/GlassBench.svelte'
-	import NavTargets from '$lib/studies/NavTargets.svelte'
-	import { studies, studyNumber } from '$lib/studies/studies'
-	import StudiesLogo from '$lib/studies/StudiesLogo.svelte'
-	import TrackingChart from '$lib/studies/TrackingChart.svelte'
+	import { Seo } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
+	import { appleEase } from '#lib/studies/apple.ts'
+	import EaseFigure from '#lib/studies/EaseFigure.svelte'
+	import { cssKeywords, cubicBezier } from '#lib/studies/easing.ts'
+	import FooterGray from '#lib/studies/FooterGray.svelte'
+	import GlassBench from '#lib/studies/GlassBench.svelte'
+	import NavTargets from '#lib/studies/NavTargets.svelte'
+	import { studies, studyNumber } from '#lib/studies/studies.ts'
+	import StudiesLogo from '#lib/studies/StudiesLogo.svelte'
+	import TrackingChart from '#lib/studies/TrackingChart.svelte'
 
 	const index = studies.findIndex(s => s.slug === 'apple')
 	const study = studies[index]

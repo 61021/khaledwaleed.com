@@ -10,6 +10,10 @@
 		"**/*.css"
 	],
 	"svelte": "./dist/index.js",
+	"imports": {
+		"#lib": "./src/lib/index.ts",
+		"#lib/*": "./src/lib/*"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -49,9 +53,9 @@
 		"@cloudflare/workers-types": "^5.20261216.1",
 		"@fontsource/jetbrains-mono": "^5.3.1",
 		"@resvg/resvg-js": "^2.6.2",
-		"@sveltejs/adapter-cloudflare": "^7.2.10",
-		"@sveltejs/kit": "^2.70.4",
-		"@sveltejs/package": "^2.5.8",
+		"@sveltejs/adapter-cloudflare": "^8.0.0",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/package": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",

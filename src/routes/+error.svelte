@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import { page } from '$app/state'
-	import { Button, Container, Fleuron, PageHeader, Seo } from '$lib'
+	import { Button, Container, Fleuron, PageHeader, Seo } from '#lib'
 </script>
 
 <Seo title='Page not found' noindex />

@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import { reveal } from '$lib/reveal'
+	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
 
 	// The lede names two ways in; the card sets exactly those two large.
 	// The socials keep to one quiet row beneath.

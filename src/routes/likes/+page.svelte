@@ -1,8 +1,8 @@
 <script lang='ts'>
-	import type { FlowItem } from '$lib/types'
-	import { Container, Fleuron, FlowList, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import { formatDate } from '$lib/posts'
-	import { reveal } from '$lib/reveal'
+	import type { FlowItem } from '#lib/types.ts'
+	import { Container, Fleuron, FlowList, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import { formatDate } from '#lib/posts.ts'
+	import { reveal } from '#lib/reveal.ts'
 
 	const lastUpdated = '2026-11-15'
 

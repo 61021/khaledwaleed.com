@@ -1,15 +1,15 @@
 <script lang='ts'>
-	import { Seo } from '$lib'
-	import { reveal } from '$lib/reveal'
-	import AlphaUnderlay from '$lib/studies/AlphaUnderlay.svelte'
-	import BlackPlates from '$lib/studies/BlackPlates.svelte'
-	import BlurIn from '$lib/studies/BlurIn.svelte'
-	import HairlineBench from '$lib/studies/HairlineBench.svelte'
-	import HeaderBench from '$lib/studies/HeaderBench.svelte'
-	import RedCanvas from '$lib/studies/RedCanvas.svelte'
-	import { studies, studyNumber } from '$lib/studies/studies'
-	import StudiesLogo from '$lib/studies/StudiesLogo.svelte'
-	import TypeSpecimen from '$lib/studies/TypeSpecimen.svelte'
+	import { Seo } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
+	import AlphaUnderlay from '#lib/studies/AlphaUnderlay.svelte'
+	import BlackPlates from '#lib/studies/BlackPlates.svelte'
+	import BlurIn from '#lib/studies/BlurIn.svelte'
+	import HairlineBench from '#lib/studies/HairlineBench.svelte'
+	import HeaderBench from '#lib/studies/HeaderBench.svelte'
+	import RedCanvas from '#lib/studies/RedCanvas.svelte'
+	import { studies, studyNumber } from '#lib/studies/studies.ts'
+	import StudiesLogo from '#lib/studies/StudiesLogo.svelte'
+	import TypeSpecimen from '#lib/studies/TypeSpecimen.svelte'
 
 	const index = studies.findIndex(s => s.slug === 'monochrome')
 	const study = studies[index]

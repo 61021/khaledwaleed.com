@@ -1,4 +1,4 @@
-import type { FilmMeta } from '$lib/tmdb'
+import type { FilmMeta } from '#lib/tmdb.ts'
 import type { RequestHandler } from './$types'
 import { env } from '$env/dynamic/private'
 import { json } from '@sveltejs/kit'

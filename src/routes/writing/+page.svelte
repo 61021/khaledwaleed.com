@@ -2,10 +2,10 @@
 	import { browser } from '$app/environment'
 	import { replaceState } from '$app/navigation'
 	import { page } from '$app/state'
-	import { Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import { formatDate, posts, topics } from '$lib/posts'
-	import { reveal } from '$lib/reveal'
 	import { tick } from 'svelte'
+	import { Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import { formatDate, posts, topics } from '#lib/posts.ts'
+	import { reveal } from '#lib/reveal.ts'
 
 	const description
 		= 'Essays and short fiction on people, ideas, art, and philosophy.'

@@ -1,12 +1,12 @@
 <script lang='ts'>
 	import { goto } from '$app/navigation'
-	import { curtain } from '$lib/curtain'
-	import { palette } from '$lib/palette'
-	import { posts } from '$lib/posts'
-	import { sound } from '$lib/sound.svelte'
 	import { onMount } from 'svelte'
 	import { quintOut } from 'svelte/easing'
 	import { fade, fly } from 'svelte/transition'
+	import { curtain } from '#lib/curtain.ts'
+	import { palette } from '#lib/palette.ts'
+	import { posts } from '#lib/posts.ts'
+	import { sound } from '#lib/sound.svelte.ts'
 
 	type Item = {
 		id: string

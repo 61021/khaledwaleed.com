@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types'
-import { listPublicFilms } from '$lib/server/films'
 import { json } from '@sveltejs/kit'
+import { listPublicFilms } from '#lib/server/films.ts'
 
 // The /films ledger as JSON, so a click into the room never waits on D1:
 // the page shows at once and this fills it. Colo-cached like the page

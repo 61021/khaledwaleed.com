@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { portal } from '$lib/portal'
 	import { onMount } from 'svelte'
+	import { portal } from '#lib/portal.ts'
 
 	let progress = $state(0)
 	let article: HTMLElement | null = null

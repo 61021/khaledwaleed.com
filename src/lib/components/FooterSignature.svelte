@@ -2,7 +2,7 @@
      hairline. The mark is drawn stroke-first and the ink settles after,
      once, when the footer arrives. -->
 <script lang='ts'>
-	import { monogram } from '$lib/monogram'
+	import { monogram } from '#lib/monogram.ts'
 
 	function sign(node: HTMLElement): (() => void) | undefined {
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches)

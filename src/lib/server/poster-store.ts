@@ -1,5 +1,5 @@
 import type { R2Bucket } from '@cloudflare/workers-types'
-import { posterKey, STORED_WIDTHS } from '$lib/posters'
+import { posterKey, STORED_WIDTHS } from '#lib/posters.ts'
 
 const TMDB_PATH = /^\/[\w-]+\.(?:jpg|jpeg|png|webp)$/
 

@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { Container, Fleuron, PageHeader, Seo } from '$lib'
 	import { onMount, untrack } from 'svelte'
+	import { Container, Fleuron, PageHeader, Seo } from '#lib'
 
 	const { data } = $props()
 

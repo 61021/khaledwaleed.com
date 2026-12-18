@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { Monogram } from '$lib'
 	import { onMount } from 'svelte'
+	import { Monogram } from '#lib'
 
 	// How long the room must stay still before the house closes for the
 	// night, and how long the lights take to come back up (the .lifting

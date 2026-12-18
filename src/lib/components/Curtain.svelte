@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { curtain } from '$lib/curtain'
 	import { onMount } from 'svelte'
+	import { curtain } from '#lib/curtain.ts'
 
 	// One performance per full arrival: the layout survives client-side
 	// navigation, so this component never remounts (and never replays)

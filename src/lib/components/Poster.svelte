@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import type { PosterRef } from '$lib/posters'
-	import { posterSrc, posterSrcset } from '$lib/posters'
+	import type { PosterRef } from '#lib/posters.ts'
+	import { posterSrc, posterSrcset } from '#lib/posters.ts'
 
 	type Props = {
 		/** where the image lives (our R2 copy, or the /manage proxy); null renders a placeholder */

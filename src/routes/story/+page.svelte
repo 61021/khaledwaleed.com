@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import { reveal } from '$lib/reveal'
+	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
 
 	type Experience = {
 		company: string

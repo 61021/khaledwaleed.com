@@ -3,27 +3,27 @@
 	import { dev } from '$app/environment'
 	import { beforeNavigate, onNavigate, preloadData } from '$app/navigation'
 	import { page, updated } from '$app/state'
-	import { AwayTab, CommandPalette, Container, Curtain, FooterSignature, JsonLd, Monogram, Screensaver, site } from '$lib'
-	import { curtain } from '$lib/curtain'
-	import { romanYear } from '$lib/dates'
-	// The display face is served pinned to its one weight (see
-	// scripts/generate-fonts.ts); Source Sans 3 stays variable, it works
-	// at 400, 600 and 700.
-	import newsreaderWoff2 from '$lib/fonts/newsreader-latin-opsz-normal-w500.woff2?url'
-	import { markHydrated } from '$lib/hydration'
-	import { paintingKeyForPath, warmPainting } from '$lib/painting-warm'
-
-	import { palette } from '$lib/palette'
-	import { roomBg, roomForPath } from '$lib/site'
-	import { mountSmoother, snapSmoother } from '$lib/smoother'
-	import { sound } from '$lib/sound.svelte'
 	// The two workhorse faces, preloaded so the first paint doesn't run
 	// in fallback type while the CSS is still being parsed for their URLs
 	// (?url resolves to the same hashed asset the @font-face rules name).
 	import sourceSansWoff2 from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url'
 	import { onMount } from 'svelte'
+	import { AwayTab, CommandPalette, Container, Curtain, FooterSignature, JsonLd, Monogram, Screensaver, site } from '#lib'
+	import { curtain } from '#lib/curtain.ts'
+	import { romanYear } from '#lib/dates.ts'
+	// The display face is served pinned to its one weight (see
+	// scripts/generate-fonts.ts); Source Sans 3 stays variable, it works
+	// at 400, 600 and 700.
+	import newsreaderWoff2 from '#lib/fonts/newsreader-latin-opsz-normal-w500.woff2?url'
+
+	import { markHydrated } from '#lib/hydration.ts'
+	import { paintingKeyForPath, warmPainting } from '#lib/painting-warm.ts'
+	import { palette } from '#lib/palette.ts'
+	import { roomBg, roomForPath } from '#lib/site.ts'
+	import { mountSmoother, snapSmoother } from '#lib/smoother.ts'
+	import { sound } from '#lib/sound.svelte.ts'
 	import '../app.css'
-	import '$lib/fonts/newsreader.css'
+	import '#lib/fonts/newsreader.css'
 	import '@fontsource-variable/source-sans-3/wght.css'
 	import '@fontsource-variable/source-sans-3/wght-italic.css'
 

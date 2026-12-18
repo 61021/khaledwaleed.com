@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import type { Snippet } from 'svelte'
-	import { paintings } from '$lib/site'
+	import { paintings } from '#lib/site.ts'
 	import Painting from './Painting.svelte'
 
 	type Props = {

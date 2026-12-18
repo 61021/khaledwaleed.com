@@ -1,8 +1,8 @@
 import type { RequestHandler } from './$types'
-import { bindings } from '$lib/server/bindings'
-import { cleanInput, deleteFilm, FilmInputError, isDuplicate, updateFilm } from '$lib/server/films'
-import { deletePoster } from '$lib/server/poster-store'
 import { error, json } from '@sveltejs/kit'
+import { bindings } from '#lib/server/bindings.ts'
+import { cleanInput, deleteFilm, FilmInputError, isDuplicate, updateFilm } from '#lib/server/films.ts'
+import { deletePoster } from '#lib/server/poster-store.ts'
 
 export const prerender = false
 

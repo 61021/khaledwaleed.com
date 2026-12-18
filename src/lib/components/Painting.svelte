@@ -1,8 +1,8 @@
 <script lang='ts'>
-	import type { Painting } from '$lib/site'
-	import sizes from '$lib/painting-sizes.json'
-	import { isPaintingWarm, paintingSrcset } from '$lib/painting-warm'
-	import { paintings } from '$lib/site'
+	import type { Painting } from '#lib/site.ts'
+	import sizes from '#lib/painting-sizes.json'
+	import { isPaintingWarm, paintingSrcset } from '#lib/painting-warm.ts'
+	import { paintings } from '#lib/site.ts'
 
 	type Props = {
 		/** key in the paintings map */

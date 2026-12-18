@@ -1,7 +1,7 @@
 import type { RequestHandler } from './$types'
-import { bindings } from '$lib/server/bindings'
-import { cleanInput, createFilm, FilmInputError, isDuplicate, listFilms } from '$lib/server/films'
 import { error, json } from '@sveltejs/kit'
+import { bindings } from '#lib/server/bindings.ts'
+import { cleanInput, createFilm, FilmInputError, isDuplicate, listFilms } from '#lib/server/films.ts'
 
 export const prerender = false
 

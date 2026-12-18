@@ -1,7 +1,7 @@
 <script lang='ts'>
-	import { Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import { formatDate } from '$lib/posts'
-	import { reveal } from '$lib/reveal'
+	import { Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import { formatDate } from '#lib/posts.ts'
+	import { reveal } from '#lib/reveal.ts'
 
 	const lastUpdated = '2026-11-15'
 

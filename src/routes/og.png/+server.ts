@@ -1,6 +1,6 @@
 import type { RequestHandler } from './$types'
-import { homePalette, renderOgPng } from '$lib/server/og'
-import { site } from '$lib/site'
+import { homePalette, renderOgPng } from '#lib/server/og.ts'
+import { site } from '#lib/site.ts'
 
 export const prerender = true
 

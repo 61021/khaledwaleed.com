@@ -1,10 +1,10 @@
-import sizes from '$lib/painting-sizes.json'
+import sizes from '#lib/painting-sizes.json'
 // Warming the next room's painting: navigation crossfades old canvas to
 // new canvas, which only works if the new canvas is already fetched AND
 // decoded when the view transition snapshots the incoming page. This
 // module fetches+decodes hero paintings ahead of the visitor: on link
 // intent (hover/focus/touch) and again, briefly awaited, in onNavigate.
-import { paintings, roomForPath } from '$lib/site'
+import { paintings, roomForPath } from '#lib/site.ts'
 
 /**
      Responsive candidates for a painting, from the generated manifest.

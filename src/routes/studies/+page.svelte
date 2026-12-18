@@ -1,8 +1,8 @@
 <script lang='ts'>
-	import { Seo } from '$lib'
-	import Scribble from '$lib/studies/Scribble.svelte'
-	import { studies, studyNumber } from '$lib/studies/studies'
-	import StudiesLogo from '$lib/studies/StudiesLogo.svelte'
+	import { Seo } from '#lib'
+	import Scribble from '#lib/studies/Scribble.svelte'
+	import { studies, studyNumber } from '#lib/studies/studies.ts'
+	import StudiesLogo from '#lib/studies/StudiesLogo.svelte'
 </script>
 
 <Seo

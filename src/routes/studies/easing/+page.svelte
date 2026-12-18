@@ -1,13 +1,13 @@
 <script lang='ts'>
-	import { Seo } from '$lib'
-	import { reveal } from '$lib/reveal'
-	import EaseFigure from '$lib/studies/EaseFigure.svelte'
-	import EasePlayground from '$lib/studies/EasePlayground.svelte'
-	import EaseRace from '$lib/studies/EaseRace.svelte'
-	import { cssKeywords, cubicBezier, linearStopsFn, sampleStops, stepsEase, toCssLinear } from '$lib/studies/easing'
-	import { studies, studyNumber } from '$lib/studies/studies'
-	import StudiesLogo from '$lib/studies/StudiesLogo.svelte'
 	import { gsap } from 'gsap'
+	import { Seo } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
+	import EaseFigure from '#lib/studies/EaseFigure.svelte'
+	import EasePlayground from '#lib/studies/EasePlayground.svelte'
+	import EaseRace from '#lib/studies/EaseRace.svelte'
+	import { cssKeywords, cubicBezier, linearStopsFn, sampleStops, stepsEase, toCssLinear } from '#lib/studies/easing.ts'
+	import { studies, studyNumber } from '#lib/studies/studies.ts'
+	import StudiesLogo from '#lib/studies/StudiesLogo.svelte'
 
 	const study = studies[0]
 	const number = studyNumber(0)

@@ -1,8 +1,8 @@
 import type { Handle } from '@sveltejs/kit'
 import { dev } from '$app/environment'
-import { accessOwner } from '$lib/server/access'
-import { withEdgeCache } from '$lib/server/edge-cache'
-import { roomBg, roomForPath } from '$lib/site'
+import { accessOwner } from '#lib/server/access.ts'
+import { withEdgeCache } from '#lib/server/edge-cache.ts'
+import { roomBg, roomForPath } from '#lib/site.ts'
 
 // Gone-but-indexed URLs. Cloudflare's _redirects file never fires here
 // (it only covers static assets; the worker owns every page path), so

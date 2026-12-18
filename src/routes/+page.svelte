@@ -1,7 +1,7 @@
 <script lang='ts'>
-	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '$lib'
-	import sizes from '$lib/painting-sizes.json'
-	import { paintings } from '$lib/site'
+	import { Button, Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
+	import sizes from '#lib/painting-sizes.json'
+	import { paintings } from '#lib/site.ts'
 
 	// The entrance hall: one card per room, each behind its own painting,
 	// hung salon-style. `span` is a card's width in sixths of the wall:

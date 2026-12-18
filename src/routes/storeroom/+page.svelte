@@ -1,7 +1,7 @@
 <script lang='ts'>
-	import { Container, Fleuron, Painting, Seo } from '$lib'
-	import { reveal } from '$lib/reveal'
-	import { retired } from '$lib/site'
+	import { Container, Fleuron, Painting, Seo } from '#lib'
+	import { reveal } from '#lib/reveal.ts'
+	import { retired } from '#lib/site.ts'
 </script>
 
 <!-- Not in the nav, the sitemap, or the index: the storeroom is found,

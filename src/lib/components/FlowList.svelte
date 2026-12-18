@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import type { FlowItem } from '$lib/types'
-	import { lineStarts } from '$lib/line-starts'
+	import type { FlowItem } from '#lib/types.ts'
+	import { lineStarts } from '#lib/line-starts.ts'
 	import Noted from './Noted.svelte'
 
 	type Props = { items: FlowItem[] }

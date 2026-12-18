@@ -1,7 +1,7 @@
 import type { EntryGenerator, RequestHandler } from './$types'
-import { formatDate, getPost, posts } from '$lib/posts'
-import { layoutHeadline, renderOgPng, writingPalette } from '$lib/server/og'
 import { error } from '@sveltejs/kit'
+import { formatDate, getPost, posts } from '#lib/posts.ts'
+import { layoutHeadline, renderOgPng, writingPalette } from '#lib/server/og.ts'
 
 // One social card per essay, prerendered at build time.
 export const prerender = true

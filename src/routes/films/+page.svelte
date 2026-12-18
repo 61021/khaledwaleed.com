@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import type { PageData } from './$types'
-	import { Container, PageHeader, Seo } from '$lib'
+	import { Container, PageHeader, Seo } from '#lib'
 	import FilmLog from './FilmLog.svelte'
 
 	const { data }: { data: PageData } = $props()

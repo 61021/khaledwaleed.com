@@ -1,5 +1,5 @@
 <script lang='ts'>
-	import { monogram } from '$lib/monogram'
+	import { monogram } from '#lib/monogram.ts'
 
 	interface Props {
 		/** Host class; the mark takes its size and colour from whatever sets it. */

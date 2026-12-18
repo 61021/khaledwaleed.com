@@ -1,13 +1,13 @@
 <script lang='ts'>
-	import type { FilmInput, FilmMetaFields, FilmRecord } from '$lib/films'
-	import type { FilmMeta, MediaType, SearchResult } from '$lib/tmdb'
+	import type { FilmInput, FilmMetaFields, FilmRecord } from '#lib/films.ts'
+	import type { FilmMeta, MediaType, SearchResult } from '#lib/tmdb.ts'
 	import { afterNavigate, beforeNavigate } from '$app/navigation'
-	import { Container } from '$lib'
-	import Poster from '$lib/components/Poster.svelte'
-	import { formatDate } from '$lib/dates'
-	import { metaToFields } from '$lib/films'
-	import { posterRef, tmdbRef } from '$lib/posters'
 	import { onMount } from 'svelte'
+	import { Container } from '#lib'
+	import Poster from '#lib/components/Poster.svelte'
+	import { formatDate } from '#lib/dates.ts'
+	import { metaToFields } from '#lib/films.ts'
+	import { posterRef, tmdbRef } from '#lib/posters.ts'
 
 	// --- Session --------------------------------------------------------
 	// Cloudflare Access signs you in before this page loads; the API behind it
