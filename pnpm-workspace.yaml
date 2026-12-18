@@ -1,4 +1,4 @@
-shellEmulator: true
+minimumReleaseAgeExcludePrune: true
 
 trustPolicy: no-downgrade
 
@@ -8,6 +8,8 @@ trustPolicy: no-downgrade
 # (it's even the example in the pnpm docs). Drop when svelte-check moves to v5.
 trustPolicyExclude:
   - chokidar@4.0.3
+
+shellEmulator: true
 
 allowBuilds:
   esbuild: true
