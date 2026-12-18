@@ -6,7 +6,7 @@
 // restarts mid-visit. One switch (the header note glyph, or "m")
 // rules both layers; "off" is remembered in localStorage, and the
 // position survives full reloads through sessionStorage.
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 
 const STORAGE_KEY = 'kw-sound'
 const POSITION_KEY = 'kw-music-position'

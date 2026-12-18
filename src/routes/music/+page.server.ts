@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types'
-import { env } from '$env/dynamic/private'
+import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN } from '$app/env/private'
 
 // Live data: read from Spotify at request time, not prerendered.
 export const prerender = false
@@ -70,18 +70,16 @@ async function fetchRecent(token: string, limit: number): Promise<SpotPlayed[]> 
 	return json.items ?? []
 }
 
-export const load: PageServerLoad = async ({ url, platform, setHeaders }) => {
+export const load: PageServerLoad = async ({ url, setHeaders }) => {
 	const requested = (url.searchParams.get('range') ?? 'medium') as RangeKey
 	const rangeKey: RangeKey = requested in RANGES
 		? requested
 		: 'medium'
 	const range = RANGES[rangeKey]
 
-	// Cloudflare runtime secrets live on platform.env; local dev reads .env.
-	const cf = (platform as { env?: Record<string, string | undefined> } | undefined)?.env ?? {}
-	const id = cf.SPOTIFY_CLIENT_ID ?? env.SPOTIFY_CLIENT_ID
-	const secret = cf.SPOTIFY_CLIENT_SECRET ?? env.SPOTIFY_CLIENT_SECRET
-	const refresh = cf.SPOTIFY_REFRESH_TOKEN ?? env.SPOTIFY_REFRESH_TOKEN
+	const id = SPOTIFY_CLIENT_ID
+	const secret = SPOTIFY_CLIENT_SECRET
+	const refresh = SPOTIFY_REFRESH_TOKEN
 
 	const empty = {
 		ok: false,

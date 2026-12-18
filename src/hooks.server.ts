@@ -1,5 +1,6 @@
-import type { Handle } from '@sveltejs/kit'
-import { dev } from '$app/environment'
+import type { Handle } from '@sveltejs/kit/hooks'
+import { dev } from '$app/env'
+import { env } from 'cloudflare:workers'
 import { accessOwner } from '#lib/server/access.ts'
 import { withEdgeCache } from '#lib/server/edge-cache.ts'
 import { roomBg, roomForPath } from '#lib/site.ts'
@@ -74,13 +75,12 @@ function isOwnerOnly(path: string): boolean {
 export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname.replace(/\/+$/, '') || '/'
 	if (isOwnerOnly(path)) {
-		const env = event.platform?.env
 		const owner = dev
 			? 'dev@localhost'
 			: await accessOwner(
 					event.request.headers.get('cf-access-jwt-assertion') ?? event.cookies.get('CF_Authorization'),
-					env?.ACCESS_TEAM_DOMAIN,
-					env?.ACCESS_AUD,
+					env.ACCESS_TEAM_DOMAIN,
+					env.ACCESS_AUD,
 				)
 		if (!owner) {
 			return withSecurityHeaders(

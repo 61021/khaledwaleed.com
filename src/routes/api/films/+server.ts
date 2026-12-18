@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types'
-import { json } from '@sveltejs/kit'
+import { env } from 'cloudflare:workers'
 import { listPublicFilms } from '#lib/server/films.ts'
 
 // The /films ledger as JSON, so a click into the room never waits on D1:
@@ -8,20 +8,20 @@ import { listPublicFilms } from '#lib/server/films.ts'
 // replaces the last good copy.
 export const prerender = false
 
-export const GET: RequestHandler = async ({ platform }) => {
-	const db = platform?.env?.DB
+export const GET: RequestHandler = async () => {
+	const db = env.DB
 	try {
 		if (!db)
 			throw new Error('D1 binding missing')
 		const films = await listPublicFilms(db)
-		return json(films, {
+		return Response.json(films, {
 			headers: {
 				'cache-control': films.length ? 'public, max-age=300' : 'no-store',
 			},
 		})
 	}
 	catch {
-		return json([], {
+		return Response.json([], {
 			status: 503,
 			headers: { 'cache-control': 'no-store' },
 		})

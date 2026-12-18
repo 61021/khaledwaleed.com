@@ -1,6 +1,6 @@
 <script lang='ts'>
-	import type { OnNavigate } from '@sveltejs/kit'
-	import { dev } from '$app/environment'
+	import type { OnNavigate } from '$app/navigation'
+	import { dev } from '$app/env'
 	import { beforeNavigate, onNavigate, preloadData } from '$app/navigation'
 	import { page, updated } from '$app/state'
 	// The two workhorse faces, preloaded so the first paint doesn't run

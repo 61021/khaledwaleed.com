@@ -1,7 +1,7 @@
 import type { FilmMeta } from '#lib/tmdb.ts'
 import type { RequestHandler } from './$types'
-import { env } from '$env/dynamic/private'
-import { json } from '@sveltejs/kit'
+import { TMDB_API_KEY } from '$app/env/private'
+import { waitUntil } from 'cloudflare:workers'
 
 // Live metadata for one title, by TMDB id + media type (no /find hop needed).
 // Cached hard at the edge + browser. Replaces the imdb-keyed /api/film/[id].
@@ -14,13 +14,13 @@ function names(arr: unknown): string[] {
 		: []
 }
 
-export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
+export const GET: RequestHandler = async ({ params, url, fetch }) => {
 	const type = params.type
 	const id = params.id
 	if ((type !== 'movie' && type !== 'tv') || !/^\d+$/.test(id))
-		return json({ error: 'bad params' }, { status: 400 })
+		return Response.json({ error: 'bad params' }, { status: 400 })
 
-	const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default
+	const cache = globalThis.caches?.default
 	const cacheKey = new Request(`${url.origin}${url.pathname}`)
 	if (cache) {
 		const hit = await cache.match(cacheKey)
@@ -28,10 +28,9 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 			return hit
 	}
 
-	const cf = (platform as { env?: Record<string, string | undefined> } | undefined)?.env ?? {}
-	const key = cf.TMDB_API_KEY ?? env.TMDB_API_KEY
+	const key = TMDB_API_KEY
 	if (!key)
-		return json({ error: 'TMDB key not configured' }, { status: 503 })
+		return Response.json({ error: 'TMDB key not configured' }, { status: 503 })
 
 	const path = type === 'movie'
 		? `/movie/${id}?append_to_response=credits,external_ids`
@@ -43,7 +42,7 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 		},
 	)
 	if (!r.ok)
-		return json({ error: 'not found' }, { status: 404 })
+		return Response.json({ error: 'not found' }, { status: 404 })
 	const d = (await r.json()) as TmdbObj
 	const imdbId = String((d.external_ids as TmdbObj | undefined)?.imdb_id ?? '')
 
@@ -76,14 +75,10 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 		}
 	}
 
-	const res = json(meta, {
+	const res = Response.json(meta, {
 		headers: { 'cache-control': 'public, max-age=604800, s-maxage=2592000' },
 	})
-	if (cache) {
-		const ctx = (
-			platform as { context?: { waitUntil?: (p: Promise<unknown>) => void } } | undefined
-		)?.context
-		ctx?.waitUntil?.(cache.put(cacheKey, res.clone()))
-	}
+	if (cache)
+		waitUntil(cache.put(cacheKey, res.clone()))
 	return res
 }

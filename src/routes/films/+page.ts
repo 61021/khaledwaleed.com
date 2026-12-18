@@ -1,6 +1,6 @@
 import type { PersonalFilm } from '#lib/films.ts'
 import type { PageLoad } from './$types'
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 import { isHydrated } from '#lib/hydration.ts'
 
 export const prerender = false

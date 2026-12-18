@@ -1,18 +1,18 @@
 import type { RequestHandler } from './$types'
-import { error, json } from '@sveltejs/kit'
+import { error } from '@sveltejs/kit'
 import { bindings } from '#lib/server/bindings.ts'
 import { cleanInput, deleteFilm, FilmInputError, isDuplicate, updateFilm } from '#lib/server/films.ts'
 import { deletePoster } from '#lib/server/poster-store.ts'
 
 export const prerender = false
 
-export const PATCH: RequestHandler = async ({ platform, request, params }) => {
-	const { db } = bindings(platform)
+export const PATCH: RequestHandler = async ({ request, params }) => {
+	const { db } = bindings()
 	try {
 		const film = await updateFilm(db, params.id, cleanInput(await request.json(), true))
 		if (!film)
 			error(404, 'No such title.')
-		return json(film)
+		return Response.json(film)
 	}
 	catch (err) {
 		if (err instanceof FilmInputError)
@@ -23,8 +23,8 @@ export const PATCH: RequestHandler = async ({ platform, request, params }) => {
 	}
 }
 
-export const DELETE: RequestHandler = async ({ platform, params }) => {
-	const { db, posters } = bindings(platform)
+export const DELETE: RequestHandler = async ({ params }) => {
+	const { db, posters } = bindings()
 	const film = await deleteFilm(db, params.id)
 	if (!film)
 		error(404, 'No such title.')

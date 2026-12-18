@@ -1,4 +1,5 @@
 import type { RequestHandler } from './$types'
+import { waitUntil } from 'cloudflare:workers'
 
 // Same-origin proxy for TMDB poster images. /manage uses it to preview search
 // candidates (no record exists yet, so nothing is stored in R2). Nothing on the
@@ -8,11 +9,11 @@ export const prerender = false
 const SIZES = new Set(['w185', 'w342', 'w500', 'w780'])
 const FILE = /^[\w-]+\.(?:jpg|jpeg|png|webp)$/
 
-export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
+export const GET: RequestHandler = async ({ params, url, fetch }) => {
 	if (!SIZES.has(params.size) || !FILE.test(params.file))
 		return new Response('bad params', { status: 400 })
 
-	const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default
+	const cache = globalThis.caches?.default
 	const cacheKey = new Request(`${url.origin}${url.pathname}`)
 	if (cache) {
 		const hit = await cache.match(cacheKey)
@@ -31,11 +32,7 @@ export const GET: RequestHandler = async ({ params, url, platform, fetch }) => {
 			'cache-control': 'public, max-age=604800, s-maxage=2592000, immutable',
 		},
 	})
-	if (cache) {
-		const ctx = (
-			platform as { context?: { waitUntil?: (p: Promise<unknown>) => void } } | undefined
-		)?.context
-		ctx?.waitUntil?.(cache.put(cacheKey, res.clone()))
-	}
+	if (cache)
+		waitUntil(cache.put(cacheKey, res.clone()))
 	return res
 }

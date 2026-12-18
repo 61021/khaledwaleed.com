@@ -1,4 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit'
+import { waitUntil } from 'cloudflare:workers'
 
 // The two live rooms (/films, /music) render in the worker against
 // upstreams that may sit an ocean away: D1's primary, Spotify. Prerendered
@@ -81,12 +82,12 @@ export async function withEdgeCache(
 	event: RequestEvent,
 	render: () => Promise<Response>,
 ): Promise<Response> {
-	const { platform, request } = event
+	const { request } = event
 	// The raw request URL, not event.url: SvelteKit normalizes event.url to
 	// the page's address for __data.json requests, and keying on it would
 	// file the HTML and the data payload under one entry.
 	const requestUrl = new URL(request.url)
-	const cache = platform?.caches?.default
+	const cache = globalThis.caches?.default
 	if (!isCachedPage(requestUrl.pathname))
 		return render()
 
@@ -107,14 +108,11 @@ export async function withEdgeCache(
 		return response
 	}
 
-	const waitUntil = platform?.ctx
-		? platform.ctx.waitUntil.bind(platform.ctx)
-		: null
 	const hit = await cache.match(key)
 	if (hit) {
 		const age = (Date.now() - Number(hit.headers.get('x-edge-stored-at'))) / 1000
 		const stale = !Number.isFinite(age) || age > Number(hit.headers.get('x-edge-fresh'))
-		if (stale && waitUntil) {
+		if (stale) {
 			waitUntil(
 				event.fetch(requestUrl.href, {
 					headers: { [REFRESH_HEADER]: '1' },
@@ -132,8 +130,7 @@ export async function withEdgeCache(
 	// Clone before rewriting: store() reads the origin's cache-control to
 	// size the freshness window, and only the outgoing copy gets CLIENT_CC.
 	const response = await render()
-	if (waitUntil)
-		waitUntil(store(cache, key, response.clone()))
+	waitUntil(store(cache, key, response.clone()))
 	response.headers.set('cache-control', CLIENT_CC)
 	response.headers.set('x-edge-cache', 'miss')
 	return response
