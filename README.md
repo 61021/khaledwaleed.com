@@ -9,8 +9,8 @@ The personal website of **Khaled Waleed**, a design engineer in Baghdad, Iraq. A
   <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5%20(runes)-FF3E00?logo=svelte&logoColor=white">
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white">
-  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-11-F69220?logo=pnpm&logoColor=white">
-  <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white">
+  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-12-F69220?logo=pnpm&logoColor=white">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white">
 </p>
 
 ---
@@ -25,14 +25,14 @@ Almost everything is **prerendered to static HTML** at build time. The single ex
 
 | Concern      | Choice                                                                                                                                                   |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Framework    | [SvelteKit 2](https://svelte.dev/docs/kit) with Svelte 5 runes                                                                                           |
+| Framework    | [SvelteKit 3](https://svelte.dev/docs/kit) with Svelte 5 runes                                                                                           |
 | Styling      | [Tailwind CSS 4](https://tailwindcss.com) + `@tailwindcss/typography`                                                                                    |
 | Content      | [mdsvex](https://mdsvex.pngwn.io) (`.svx`) for writing                                                                                                   |
 | Language     | TypeScript                                                                                                                                               |
 | OG images    | [satori](https://github.com/vercel/satori) + resvg (generated at build)                                                                                  |
 | Fonts        | Self-hosted [Newsreader](https://fonts.google.com/specimen/Newsreader) + [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) via Fontsource |
 | Runtime / PM | [Node 24](https://nodejs.org) + [pnpm 11](https://pnpm.io)                                                                                               |
-| Hosting      | [Cloudflare Pages](https://pages.cloudflare.com) (`@sveltejs/adapter-cloudflare`)                                                                        |
+| Hosting      | [Cloudflare Workers](https://workers.cloudflare.com) (`@sveltejs/adapter-cloudflare`)                                                                    |
 
 ## Getting started
 
@@ -73,7 +73,7 @@ Copy [`.env.example`](.env.example) to `.env` and fill in what you need. Everyth
 | `SPOTIFY_CLIENT_SECRET` | Live `/music` page                                                          |
 | `SPOTIFY_REFRESH_TOKEN` | Live `/music` page (obtain via `node scripts/spotify-auth.ts`)              |
 
-In production, `TMDB_API_KEY` and the three `SPOTIFY_*` values are set as Cloudflare Pages environment variables.
+They are declared in `src/env.ts`. In production, `TMDB_API_KEY` and the three `SPOTIFY_*` values are secrets on the Worker.
 
 **Analytics** are optional and off by default: paste a [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) beacon token into `cloudflareAnalyticsToken` in `src/lib/site.ts` to enable the cookieless beacon in production builds.
 
