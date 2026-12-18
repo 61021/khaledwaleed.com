@@ -45,7 +45,7 @@
 		"jose": "^6.3.1"
 	},
 	"devDependencies": {
-		"@antfu/eslint-config": "^9.5.1",
+		"@antfu/eslint-config": "^10.0.0",
 		"@cloudflare/workers-types": "^5.20261216.1",
 		"@fontsource/jetbrains-mono": "^5.3.1",
 		"@resvg/resvg-js": "^2.6.2",
