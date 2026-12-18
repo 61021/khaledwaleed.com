@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import process from 'node:process'
 // Shared satori → PNG renderer for Open Graph cards.
 // Used by /og.png (site-wide card) and /writing/[slug]/og.png (per-essay).
-import { Resvg } from '@resvg/resvg-js'
 import satori from 'satori'
 import { monogram } from '../monogram'
 
@@ -229,6 +228,10 @@ export async function renderOgPng(card: OgCard): Promise<Uint8Array<ArrayBuffer>
 	}
 
 	const svg = await satori(node, { width: 1200, height: 630, fonts })
+	// A native addon the Worker bundle can't hold; the cards only render
+	// while prerendering, in Node, so it is loaded there by name.
+	const resvg = '@resvg/resvg-js'
+	const { Resvg } = await import(/* @vite-ignore */ resvg) as typeof import('@resvg/resvg-js')
 	return new Uint8Array(new Resvg(svg).render().asPng())
 }
 
