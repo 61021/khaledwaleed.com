@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import type { PersonalFilm } from '#lib/films.ts'
-	import { replaceState } from '$app/navigation'
+	import { goto } from '$app/navigation'
 	import { page } from '$app/state'
 	import { onMount } from 'svelte'
 	import { Container, Fleuron, SchemaOrg, Seo, site } from '#lib'
@@ -60,7 +60,7 @@
 	// --- Type filter -----------------------------------------------------
 	// The controls read from the URL (?type=&sort=&dir=&view=) at init, so
 	// the server renders the exact view a shared link names; the handlers
-	// below write changes back with replaceState. Legacy names keep working.
+	// below write changes back with a shallow goto. Legacy names keep working.
 	const params = page.url.searchParams
 
 	type Filter = 'all' | 'films' | 'series'
@@ -91,7 +91,7 @@
 	let query = $state(params.get('q') ?? '')
 	let queryTimer: ReturnType<typeof setTimeout>
 
-	// Typing writes to the URL too, but on a rest beat: one replaceState per
+	// Typing writes to the URL too, but on a rest beat: one URL write per
 	// keystroke would be a history write per letter.
 	function onQuery(): void {
 		clearTimeout(queryTimer)
@@ -275,8 +275,8 @@
 	}
 
 	// --- URL persistence (?type=&sort=&dir=&view=&q=) -----------------------
-	// Written from the handlers above, never from an $effect: SvelteKit's
-	// replaceState mutates the router's page state, which is not allowed
+	// Written from the handlers above, never from an $effect: a shallow
+	// goto mutates the router's page state, which is not allowed
 	// mid-flush and would take the whole reactive graph down with it.
 	function syncUrl(): void {
 		const url = new URL(location.href)
@@ -295,7 +295,7 @@
 		if (!query.trim())
 			url.searchParams.delete('q')
 		else url.searchParams.set('q', query.trim())
-		replaceState(`${url.pathname}${url.search}`, {})
+		void goto(`${url.pathname}${url.search}`, { shallow: true, replace: true })
 	}
 
 	// --- Row copy ----------------------------------------------------------

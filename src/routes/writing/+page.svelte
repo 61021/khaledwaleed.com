@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import { browser } from '$app/env'
-	import { replaceState } from '$app/navigation'
+	import { goto } from '$app/navigation'
 	import { page } from '$app/state'
 	import { tick } from 'svelte'
 	import { Container, Fleuron, PageHeader, SchemaOrg, Seo, site } from '#lib'
@@ -34,8 +34,8 @@
 
 	// ?topic= is read once at init (browser-only: the leaf is prerendered,
 	// so the built HTML always carries the full list) and written back from
-	// the click handlers with replaceState; an $effect may not call
-	// replaceState mid-flush.
+	// the click handlers with a shallow goto; an $effect may not write the
+	// router's state mid-flush.
 	const fromUrl = browser
 		? page.url.searchParams.get('topic')
 		: null
@@ -66,7 +66,7 @@
 		if (topic)
 			url.searchParams.set('topic', topic)
 		else url.searchParams.delete('topic')
-		replaceState(`${url.pathname}${url.search}`, {})
+		void goto(`${url.pathname}${url.search}`, { shallow: true, replace: true })
 		if (fromRow && topic)
 			tick().then(() => topicsEl?.scrollIntoView({ block: 'nearest' }))
 	}

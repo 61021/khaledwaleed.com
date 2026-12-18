@@ -77,7 +77,7 @@
 						aria-current={data.range === r.key
 							? 'page'
 							: undefined}
-						data-sveltekit-noscroll
+						data-sveltekit-reset='false'
 					>
 						{r.label}
 					</a>

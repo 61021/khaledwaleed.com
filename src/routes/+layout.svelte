@@ -339,7 +339,11 @@
 	}
 
 	beforeNavigate((navigation) => {
-		// Once the version poll (svelte.config.js) spots a new build, the
+		// Filter and search changes rewrite the URL in place (shallow goto):
+		// no room change, so no reload and no walk.
+		if (navigation.shallow)
+			return
+		// Once the version poll (vite.config.ts) spots a new build, the
 		// next room change walks through the front door instead of the
 		// client router, so a long-lived tab stops hanging retired canvases.
 		// cancel() first, or the router keeps going and the walk runs under
@@ -468,6 +472,8 @@
 	}
 
 	onNavigate((navigation) => {
+		if (navigation.shallow)
+			return
 		mobileOpen = false
 		// The first walk out of the studies or the showcase arms the
 		// house sound system.
