@@ -7,10 +7,10 @@ Location: Baghdad, Iraq
 R.
 
 /* SITE */
-Last update: 2026-08
+Last update: 2026-12
 Build: 041640964002
 Standards: HTML5, CSS3
-Components: SvelteKit 5, Tailwind 4
-Software: pnpm, Vite, Cloudflare Pages
+Components: SvelteKit 3, Svelte 5, Tailwind 4
+Software: pnpm, Vite, Cloudflare Workers
 Fonts: Newsreader, Source Sans 3
 Music: Chopin, Nocturne in E minor Op. 72 No. 1 (Musopen recording, public domain, via Wikimedia Commons)

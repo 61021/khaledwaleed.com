@@ -5,7 +5,7 @@ The personal website of **Khaled Waleed**, a design engineer in Baghdad, Iraq. A
 🔗 **Live:** [khaledwaleed.com](https://khaledwaleed.com)
 
 <p>
-  <img alt="SvelteKit" src="https://img.shields.io/badge/SvelteKit-2-FF3E00?logo=svelte&logoColor=white">
+  <img alt="SvelteKit" src="https://img.shields.io/badge/SvelteKit-3-FF3E00?logo=svelte&logoColor=white">
   <img alt="Svelte 5" src="https://img.shields.io/badge/Svelte-5%20(runes)-FF3E00?logo=svelte&logoColor=white">
   <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-4-38BDF8?logo=tailwindcss&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white">
@@ -31,7 +31,7 @@ Almost everything is **prerendered to static HTML** at build time. The single ex
 | Language     | TypeScript                                                                                                                                               |
 | OG images    | [satori](https://github.com/vercel/satori) + resvg (generated at build)                                                                                  |
 | Fonts        | Self-hosted [Newsreader](https://fonts.google.com/specimen/Newsreader) + [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) via Fontsource |
-| Runtime / PM | [Node 24](https://nodejs.org) + [pnpm 11](https://pnpm.io)                                                                                               |
+| Runtime / PM | [Node 24](https://nodejs.org) + [pnpm 12](https://pnpm.io)                                                                                               |
 | Hosting      | [Cloudflare Workers](https://workers.cloudflare.com) (`@sveltejs/adapter-cloudflare`)                                                                    |
 
 ## Getting started
@@ -39,7 +39,7 @@ Almost everything is **prerendered to static HTML** at build time. The single ex
 ### Prerequisites
 
 - [Node](https://nodejs.org) `24+` (see `.node-version`)
-- [pnpm](https://pnpm.io) `11+`
+- [pnpm](https://pnpm.io) `12+`
 
 ### Install & run
 
@@ -71,7 +71,7 @@ Copy [`.env.example`](.env.example) to `.env` and fill in what you need. Everyth
 | `TMDB_API_KEY`          | `/manage` saves & the `/api/tmdb/*` endpoints (search + metadata snapshots) |
 | `SPOTIFY_CLIENT_ID`     | Live `/music` page: top tracks, artists, recently played                    |
 | `SPOTIFY_CLIENT_SECRET` | Live `/music` page                                                          |
-| `SPOTIFY_REFRESH_TOKEN` | Live `/music` page (obtain via `node scripts/spotify-auth.ts`)              |
+| `SPOTIFY_REFRESH_TOKEN` | Live `/music` page (from Spotify's authorization code flow)                 |
 
 They are declared in `src/env.ts`. In production, `TMDB_API_KEY` and the three `SPOTIFY_*` values are secrets on the Worker.
 
@@ -130,6 +130,9 @@ The `scripts/` folder holds small Node scripts for maintaining content:
 | `fetch-paintings-direct.ts`  | Same, for paintings that need a specific Commons file                    |
 | `generate-painting-sizes.ts` | Emit 720/1280px responsive variants + the `painting-sizes.json` manifest |
 | `generate-icons.ts`          | Render the apple-touch and manifest PNG icons from the wordmark          |
+| `generate-fonts.ts`          | Pin the display face to its one weight and write its subsets             |
+| `log-film.ts`                | Log a title from the terminal: TMDB snapshot, poster, IMDb score, D1 row |
+| `imdb-ratings.ts`            | Refresh every title's IMDb score from IMDb's daily ratings file          |
 | `craft-media.ts`             | Bring recorded clips onto `/showcase`: hashed files + `craft/media.json` |
 
 Run any of them with `node scripts/<name>.ts` (Node 24 runs TypeScript directly).
