@@ -38,14 +38,15 @@
 </script>
 
 {#if src && !failed}
+	<!-- loading first: set after src, a client-rendered img ignores it. -->
 	<img
+		loading={eager ? 'eager' : 'lazy'}
 		{src}
 		{srcset}
 		{alt}
 		{width}
 		{height}
 		class={[vivid && 'vivid', fluid && 'fluid']}
-		loading={eager ? 'eager' : 'lazy'}
 		decoding='async'
 		onerror={() => (failedSrc = src)}
 	/>
