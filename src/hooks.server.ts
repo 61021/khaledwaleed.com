@@ -29,6 +29,11 @@ const redirects: Record<string, string> = {
 	// The studies opened as the creative space (/space) and were renamed
 	// 2026-09-23; every study under it moves with the prefix rule below.
 	'/space': '/studies',
+	// Asked for by feed readers and crawlers that never parse the <head>.
+	'/favicon.ico': '/icon-192.png',
+	'/feed': '/rss.xml',
+	'/feed.xml': '/rss.xml',
+	'/rss': '/rss.xml',
 }
 
 // Whole branches that moved; the path keeps everything past the prefix.
