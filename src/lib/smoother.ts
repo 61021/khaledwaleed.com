@@ -80,15 +80,24 @@ export function snapSmoother(): void {
 }
 
 /**
- * Lands an element at the top of the window, scroll margin included, with
- * no easing. scrollIntoView alone moves nothing under the glide: its
- * wrapper is pinned, and only the smoother can move what is inside.
+ * Lands an element at the top of the window, scroll margin included, at
+ * once or on the page's own easing. scrollIntoView alone moves nothing
+ * under the glide: its wrapper is pinned, and only the smoother can move
+ * what is inside.
  */
-export function jumpTo(el: HTMLElement): void {
+export function jumpTo(el: HTMLElement, eased = false): void {
 	if (!smoother) {
-		el.scrollIntoView({ block: 'start', behavior: 'instant' })
+		el.scrollIntoView({
+			block: 'start',
+			behavior: eased
+				? 'auto'
+				: 'instant',
+		})
 		return
 	}
 	refreshTriggers?.()
-	smoother.scrollTop(smoother.offset(el, `top ${getComputedStyle(el).scrollMarginTop}`))
+	const top = smoother.offset(el, `top ${getComputedStyle(el).scrollMarginTop}`)
+	if (eased)
+		window.scrollTo(0, top)
+	else smoother.scrollTop(top)
 }

@@ -272,10 +272,12 @@
 	const showReturn = $derived(total > 0 && innerHeight > 0 && scrollY > innerHeight * 2)
 
 	function returnToControls(): void {
-		// Bare scrollIntoView: html's scroll-behavior is smooth, and the
-		// reduced-motion reset flips it to auto, so both ride the house rule.
-		controlsEl?.scrollIntoView({ block: 'start' })
-		controlsEl?.focus({ preventScroll: true })
+		if (!controlsEl)
+			return
+		// Focus first: ScrollSmoother answers a focus out of view with a
+		// scroll of its own, which would land over this one.
+		controlsEl.focus({ preventScroll: true })
+		jumpTo(controlsEl, true)
 	}
 
 	function setFilter(v: Filter): void {
