@@ -1,4 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit'
+import { version } from '$app/env'
 import { waitUntil } from 'cloudflare:workers'
 
 // The two live rooms (/films, /music) render in the worker against
@@ -33,9 +34,10 @@ function isCachedPage(pathname: string): boolean {
 // worker runs — retention TTL, bookkeeping headers and all — so the
 // room froze for a day and browsers were told to keep it as long
 // (observed live 2026-08-22). A path only this module ever asks for
-// keeps the copy reachable through cache.match alone.
+// keeps the copy reachable through cache.match alone. The build version
+// is in it: a page kept past a deploy points at chunks that are gone.
 function coloKey(url: URL): Request {
-	return new Request(new URL(`/__edge-cache${url.pathname}${url.search}`, url.origin).href)
+	return new Request(new URL(`/__edge-cache/${version}${url.pathname}${url.search}`, url.origin).href)
 }
 
 // What the client is told, always. A page document that carries a real
