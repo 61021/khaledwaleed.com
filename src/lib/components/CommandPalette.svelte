@@ -56,7 +56,7 @@
 			href: '/projects',
 			kind: 'page',
 			keywords:
-				'work portfolio products auction key rocca menu risha amanat baghdad enjaz oil coupon vitex open source nuxt ui',
+				'work portfolio products auction key rocca menu risha amanat baghdad enjaz oil coupon vitex iraq loto quick ev ishtar morshed passport open source nuxt ui',
 		},
 		{
 			id: 'showcase',
