@@ -45,7 +45,20 @@ export function mountSmoother(wrapper: HTMLElement, content: HTMLElement): () =>
 			refreshTriggers = () => ScrollTrigger.refresh()
 		})()
 	}
+	// A section link or a find in page scrolls the pinned wrapper itself,
+	// which the window's bar can't undo: the top of the room goes out of
+	// reach. Same spot, handed over to the smoother.
+	const reclaim = (): void => {
+		if (!smoother || !wrapper.scrollTop)
+			return
+		const top = smoother.scrollTop() + wrapper.scrollTop
+		const end = document.documentElement.scrollHeight - window.innerHeight
+		wrapper.scrollTop = 0
+		smoother.scrollTop(Math.min(top, end))
+	}
+	wrapper.addEventListener('scroll', reclaim)
 	return () => {
+		wrapper.removeEventListener('scroll', reclaim)
 		if (token !== epoch)
 			return
 		epoch++
