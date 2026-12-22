@@ -78,3 +78,17 @@ export function snapSmoother(): void {
 	refreshTriggers?.()
 	smoother.scrollTop(window.scrollY)
 }
+
+/**
+ * Lands an element at the top of the window, scroll margin included, with
+ * no easing. scrollIntoView alone moves nothing under the glide: its
+ * wrapper is pinned, and only the smoother can move what is inside.
+ */
+export function jumpTo(el: HTMLElement): void {
+	if (!smoother) {
+		el.scrollIntoView({ block: 'start', behavior: 'instant' })
+		return
+	}
+	refreshTriggers?.()
+	smoother.scrollTop(smoother.offset(el, `top ${getComputedStyle(el).scrollMarginTop}`))
+}

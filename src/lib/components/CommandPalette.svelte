@@ -224,14 +224,31 @@
 		if (!q)
 			return items.filter(it => !it.secret)
 		const parts = q.split(/\s+/)
-		return items.filter((it) => {
+		const found = items.filter((it) => {
 			const secret = it.secret
 			if (secret)
 				return parts.some(part => part.length >= 3 && secret.some(word => word.startsWith(part)))
 			const hay = `${it.title} ${it.subtitle ?? ''} ${it.keywords ?? ''}`.toLowerCase()
 			return parts.every(part => hay.includes(part))
 		})
+		return found.length || q.length < 2
+			? found
+			: [
+				filmSearch(query.trim()),
+			]
 	})
+
+	// The log lives in D1, out of the palette's reach, so words that match
+	// no page are handed to its own search.
+	function filmSearch(words: string): Item {
+		return {
+			id: 'film-search',
+			title: `Find “${words}” in Films`,
+			subtitle: 'Titles, directors and genres',
+			href: `/films?q=${encodeURIComponent(words)}#log`,
+			kind: 'page',
+		}
+	}
 
 	function openPalette() {
 		if (open)
@@ -420,7 +437,7 @@
 								aria-selected={i === activeIndex}
 							>
 								<span class='min-w-0'>
-									<span class='block text-[1.05rem]'>{item.title}</span>
+									<span class='block text-[1.05rem] wrap-anywhere'>{item.title}</span>
 									{#if item.subtitle}
 										<span class='block truncate text-[0.85rem] text-[var(--ink-dim)]'
 										>{item.subtitle}</span

@@ -1,6 +1,6 @@
 <script lang='ts'>
 	import type { PersonalFilm } from '#lib/films.ts'
-	import { goto } from '$app/navigation'
+	import { afterNavigate, goto } from '$app/navigation'
 	import { page } from '$app/state'
 	import { onMount } from 'svelte'
 	import { Container, Fleuron, SchemaOrg, Seo, site } from '#lib'
@@ -8,6 +8,7 @@
 	import { portal } from '#lib/portal.ts'
 	import { posterRef } from '#lib/posters.ts'
 	import { formatDate } from '#lib/posts.ts'
+	import { jumpTo } from '#lib/smoother.ts'
 
 	const { films }: { films: PersonalFilm[] } = $props()
 	type Personal = PersonalFilm
@@ -64,14 +65,13 @@
 	const params = page.url.searchParams
 
 	type Filter = 'all' | 'films' | 'series'
-	const typeParam = params.get('type')
-	let filter = $state<Filter>(
-		typeParam === 'films' || typeParam === 'movies'
+	const filterFrom = (type: string | null): Filter =>
+		type === 'films' || type === 'movies'
 			? 'films'
-			: typeParam === 'series' || typeParam === 'shows'
+			: type === 'series' || type === 'shows'
 			? 'series'
-			: 'all',
-	)
+			: 'all'
+	let filter = $state<Filter>(filterFrom(params.get('type')))
 
 	const filterOptions = $derived<{ value: Filter, label: string, count: number }[]>([
 		{ value: 'all', label: 'All', count: total },
@@ -245,8 +245,22 @@
 	onMount(() => {
 		if (!viewParam && deviceView() === 'grid')
 			view = 'grid'
+		// The ledger lands after the navigation, so #log was not there to jump to.
+		if (location.hash === '#log' && controlsEl)
+			jumpTo(controlsEl)
 		// A pending search sync would otherwise rewrite the next page's URL.
 		return () => clearTimeout(queryTimer)
+	})
+
+	// The palette can search again from this page, which mounts nothing new.
+	afterNavigate((nav) => {
+		if (nav.shallow || nav.from?.route.id !== '/films')
+			return
+		const next = nav.to?.url.searchParams
+		query = next?.get('q') ?? ''
+		filter = filterFrom(next?.get('type') ?? null)
+		if (nav.type === 'goto' && nav.to?.url.hash === '#log' && controlsEl)
+			jumpTo(controlsEl)
 	})
 
 	// --- Back to the controls ------------------------------------------------
@@ -473,7 +487,7 @@
 		<section aria-label='Viewing log'>
 			<!-- The scroll target for the floating return plate; focusable so
 			     the jump lands screen readers here too. -->
-			<div class='controls' bind:this={controlsEl} tabindex='-1'>
+			<div class='controls' id='log' bind:this={controlsEl} tabindex='-1'>
 				<div class='line line-fill' role='group' aria-label='Filter titles'>
 					{#each filterOptions as opt, i (opt.value)}
 						{#if i}<span class='vsep' aria-hidden='true'></span>{/if}
