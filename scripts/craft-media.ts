@@ -121,7 +121,7 @@ if (newest.length === COLS * ROWS) {
 		},
 	})
 		.composite(cells)
-		.png({ compressionLevel: 9 })
+		.png({ palette: true, effort: 10 })
 		.toFile(path.resolve('static/og-showcase.png'))
 	console.log('share card: static/og-showcase.png')
 }
