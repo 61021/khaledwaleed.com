@@ -10,6 +10,72 @@ const auctionKey = 'https://auctionkey.app'
 const rocca = 'https://roccamenu.com'
 
 export const items: CraftItem[] = [
+	// December 2026
+	{
+		id: 'shell-quick-settings',
+		title: 'Quick settings',
+		project: 'System UI',
+		about: 'The sound menu opens inside quick settings while the rest of the panel blurs behind it, the output moves to headphones, Spotify is turned up and WARP connects.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-light-select',
+		title: 'Pane of light',
+		project: 'System UI',
+		about: 'Dragging on the empty desktop draws a pane of glass that lights the wallpaper under it and dims the rest, and it fades once the pointer lets go.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-pad-keyboard',
+		title: 'Controller keyboard',
+		project: 'System UI',
+		about: 'An on-screen keyboard for a game controller on the lock screen, the lit key moves across the rows and each press types into the password field.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-screenshot',
+		title: 'Screenshot markup',
+		project: 'System UI',
+		about: 'A window lights up under the pointer, a drag cuts the region, then a line is pixelated, an arrow is drawn over it and the shot is saved.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-launcher',
+		title: 'Launcher',
+		project: 'System UI',
+		about: 'The launcher does sums, finds emoji by name and narrows the apps down as the letters are typed.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-wifi-join',
+		title: 'Joining Wi-Fi',
+		project: 'System UI',
+		about: 'A network is picked, the password field opens right under it, the row spins while it connects and then moves to the top.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-workspaces',
+		title: 'Workspace pills',
+		project: 'System UI',
+		about: 'Each workspace is a pill that holds its app icons, the one in use lights up, and a pill grows as apps open in it and shrinks when they close.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+	{
+		id: 'shell-tile-order',
+		title: 'Rearranging toggles',
+		project: 'System UI',
+		about: 'A toggle in quick settings is dragged to the front and the others slide over to make room for it.',
+		made: '2026-12',
+		ground: 'dark',
+	},
+
 	// November 2026
 	{
 		id: 'loto-sc500-neon-card',
