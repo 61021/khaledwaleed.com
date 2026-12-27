@@ -47,7 +47,11 @@
 		opener = null
 	}
 
+	// On the window: swapping the clip removes the focused element, and a key
+	// pressed after that never reaches the dialog.
 	function keydown(e: KeyboardEvent) {
+		if (index === null || e.altKey || e.ctrlKey || e.metaKey)
+			return
 		if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
 			e.preventDefault()
 			onstep(e.key === 'ArrowRight'
@@ -63,6 +67,8 @@
 	}
 </script>
 
+<svelte:window onkeydown={keydown} />
+
 <dialog
 	{@attach modal}
 	class='viewer'
@@ -70,7 +76,6 @@
 		? `${tile.title}, ${tile.project}`
 		: 'Clip'}
 	onclose={closed}
-	onkeydown={keydown}
 	onclick={backdrop}
 >
 	{#if tile}
