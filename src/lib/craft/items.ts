@@ -78,6 +78,16 @@ export const items: CraftItem[] = [
 
 	// November 2026
 	{
+		id: 'loto-sports-slip',
+		title: 'Sports slip',
+		project: 'Iraq Loto',
+		about: 'Ten matches are called home, draw or away, one gold block slides between the three keys when a pick changes and the bar turns gold once the slip is full.',
+		made: '2026-11',
+		href: `${loto}/sports`,
+		link: 'production',
+		ground: 'dark',
+	},
+	{
 		id: 'loto-sc500-neon-card',
 		title: 'Neon card',
 		project: 'Iraq Loto',
