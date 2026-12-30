@@ -46,6 +46,16 @@ export const items: CraftItem[] = [
 		ground: 'dark',
 	},
 	{
+		id: 'loto-daily-wheel',
+		title: 'Daily wheel',
+		project: 'Iraq Loto',
+		about: 'A finger throws the prize wheel, the flap leans on every peg as it slows down and it stops on a scratch card.',
+		made: '2026-12',
+		href: loto,
+		link: 'production',
+		ground: 'dark',
+	},
+	{
 		id: 'shell-screenshot',
 		title: 'Screenshot markup',
 		project: 'System UI',
