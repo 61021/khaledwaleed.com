@@ -157,7 +157,7 @@
 
 <SchemaOrg schema={storyPageSchema} />
 
-<PageHeader room='story' title='Story'>
+<PageHeader room='story' low title='Story'>
 	{#snippet lede()}
 		<p>The full story, with the CV at the end.</p>
 	{/snippet}
