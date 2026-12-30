@@ -12,6 +12,16 @@ const rocca = 'https://roccamenu.com'
 export const items: CraftItem[] = [
 	// December 2026
 	{
+		id: 'loto-sports-goal',
+		title: 'Sports slip',
+		project: 'Iraq Loto',
+		about: 'Ten matches are called home, draw or away, every pick rolls the ball closer to the goal, the tenth one scores and the bar turns gold.',
+		made: '2026-12',
+		href: `${loto}/sports`,
+		link: 'production',
+		ground: 'dark',
+	},
+	{
 		id: 'shell-quick-settings',
 		title: 'Quick settings',
 		project: 'System UI',
@@ -70,20 +80,10 @@ export const items: CraftItem[] = [
 
 	// November 2026
 	{
-		id: 'loto-sports-slip',
-		title: 'Sports slip',
-		project: 'Iraq Loto',
-		about: 'Ten matches are called home, draw or away, one gold block slides between the three keys when a pick changes and the bar turns gold once the slip is full.',
-		made: '2026-11',
-		href: `${loto}/sports`,
-		link: 'production',
-		ground: 'dark',
-	},
-	{
 		id: 'loto-sc500-neon-card',
 		title: 'Neon card',
 		project: 'Iraq Loto',
-		about: 'A scratch card with a neon edge over a grid floor: tickets are scratched open one by one and the three matching prizes stand in a gold ring.',
+		about: 'A scratch card with a neon edge over a grid floor: tickets are scratched open one by one, the foil piles up at the bottom and the three matching prizes stand in a gold ring.',
 		made: '2026-11',
 		href: `${loto}/scratch/sc500`,
 		link: 'production',
@@ -363,7 +363,7 @@ export const items: CraftItem[] = [
 		id: 'loto-draw-reveal',
 		title: 'Draw reveal',
 		project: 'Iraq Loto',
-		about: 'The six winning balls land one beat apart while matching numbers on the tickets light gold, then the red extra ball and the win.',
+		about: 'The six winning balls land one beat apart and each match flies down to the tickets and lights gold, then the red extra ball and the win.',
 		made: '2026-09',
 		ground: 'dark',
 	},
