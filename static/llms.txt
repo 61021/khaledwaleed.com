@@ -27,7 +27,7 @@
 - /writing/the-thin-line: How small the difference between a good person and a bad one really is.
 - /writing/life-is-interesting: On meaning, and why we keep asking about it.
 - /writing/sitting-in-discomfort-on-purpose: The small, private habit of voluntary difficulty.
-- /likes: A catalogue of obsessions: cinema, music, art, style, food, philosophy.
+- /likes: Things I like: cinema, music, art, style, food, and more.
 - /films: Every film and series I have watched, scored 1 to 10.
 - /tools: The hardware, software, and services in daily use, physical and digital.
 - /contact: Phone, email, GitHub, LinkedIn, Telegram, WhatsApp.
@@ -35,6 +35,6 @@
 
 ## Style note
 
-Each page is paired with one public-domain Northern Romantic painting
-(Friedrich, Dahl, Daguerre, Wright of Derby). The site is set in Newsreader
+Each page is paired with one public-domain painting (Dahl, Friedrich,
+Vermeer, Rembrandt, Metsu, Daguerre, Kersting). The site is set in Newsreader
 and Source Sans 3, built with SvelteKit, and deployed on Cloudflare Workers.
