@@ -21,11 +21,11 @@
 			title: 'Frontend Lead',
 			start: 'Jan 2025',
 			highlights: [
-				'Joined as the only frontend engineer on seven government platforms with 4+ million users, rebuilt and redesigned all seven within a year, and took production bugs from multiple a day to about weekly.',
-				'Built the frontend team from zero: scouted all three hires from the market and brought them in, then trained and onboarded them. Now lead the four, owning code review, standards, and release quality.',
-				'Helped write The Perfect Interface, the rulebook every Enjaz dashboard and app must implement, from the basics of a fast interface down to the polish details nobody notices.',
-				'The seven include Oil Coupon, Super Qi’s most-used miniapp (3+ million families), and the systems running the state OPDC’s oil-product distribution to gas stations, bakeries, generators, and farms nationwide.',
-				'Designed and built Enjaz’s corporate website, enjaz.tech.',
+				'Seven government platforms with 4+ million users, I was the only frontend engineer on them, rebuilt and redesigned all seven within a year, and production bugs went from multiple a day to about weekly.',
+				'One of the seven is Oil Coupon, the most used miniapp in Super Qi, with 3+ million families on it, and the others manage the state’s oil products for gas stations, bakeries, generators and farms all over Iraq.',
+				'Found the other three frontend engineers myself, brought them in and trained them, and now I lead the four of us, review the code and set the standards.',
+				'Helped write The Perfect Interface, the rules every dashboard and app at Enjaz has to follow, down to the teeny tiny details nobody would even notice.',
+				'The company website, enjaz.tech, is mine too, design and code.',
 			],
 		},
 		{
@@ -35,9 +35,9 @@
 			title: 'Director of AI & Technology',
 			start: 'Feb 2024',
 			highlights: [
-				'Center member of an Iraqi NGO advancing democracy and human rights; own all of its technology.',
-				'Work with Iraq’s top researchers, applying advanced AI models to the center’s research.',
-				'Built and operate ishtarcenter.com and the center’s conference website.',
+				'A member of the center, an Iraqi NGO for democracy and human rights, and I run everything technical.',
+				'I work with some of Iraq’s top researchers and use AI models in their research.',
+				'Built ishtarcenter.com and the website of its conference, and I keep both running.',
 			],
 		},
 		{
@@ -47,11 +47,12 @@
 			title: 'Founder & Lead Engineer',
 			start: 'Oct 2021',
 			highlights: [
-				'Run a four-person design-engineering studio (“Software, pretty and perfect”) building web platforms and mobile apps for Iraqi companies and NGOs, with 20+ production deployments on Cloudflare.',
-				'Built Iraq Loto alone, Iraq’s national lottery, with number draws, scratch cards and sports: one Cloudflare Worker serving three sales channels (web, Super Qi miniapp, POS terminals in shops), 870K+ users, and a report to the Ministry of Labour and Social Affairs every draw.',
-				'Risha, e-learning for Iraq’s sixth-preparatory students (mobile app, dashboard, website): led all design and frontend, 25K+ downloads.',
-				'Auction Key, a car-auction platform with built-in ERP and white-label apps: 1,000+ cars and $3M+ in transactions a month for Al-Nejoum Al-Zahera.',
-				'Also Quick EV (Iraq’s first EV charging network, every picture a line drawing of the real chargers), Rocca Menu (QR menus in 20+ venues), and platforms for the Afaq Al-Obaidi group and the Al-Amal Association.',
+				'My own studio, “Software, pretty and perfect”, four of us making websites and apps for Iraqi companies and NGOs, with 20+ deployments live on Cloudflare.',
+				'Iraq Loto, Iraq’s national lottery, I built all of it alone, number draws, scratch cards and sports, 870K+ users, sold on the web, in Super Qi and on POS terminals in shops, all on one Cloudflare Worker, and the Ministry of Labour and Social Affairs gets a report every draw.',
+				'Risha, an e-learning app for Iraq’s sixth-preparatory students, 25K+ downloads, I designed it and built the frontend of the app, the dashboard and the website.',
+				'Auction Key, our car-auction platform, Al-Nejoum Al-Zahera moves 1,000+ cars and $3M+ a month through it, and it comes with its own ERP and apps under the client’s name.',
+				'Quick EV, the website of Iraq’s first EV charging network, every picture is a line drawing of the real chargers.',
+				'Rocca Menu, QR menus for 20+ restaurants and cafés, and platforms for the Afaq Al-Obaidi group and the Al-Amal Association.',
 			],
 		},
 		{
@@ -62,8 +63,7 @@
 			start: 'Feb 2024',
 			end: 'Dec 2024',
 			highlights: [
-				'Built Morshed’s website, accounting ERP, and internal workflow systems, then shipped websites and ERPs for its clients.',
-				'Owned the whole digital transformation of the business-development & PR firm.',
+				'A business development and PR firm, I built their website, accounting ERP and internal systems, then websites and ERPs for their clients.',
 			],
 		},
 		{
@@ -73,8 +73,8 @@
 			start: 'Oct 2022',
 			end: 'Dec 2024',
 			highlights: [
-				'Built the Iraqi Electronic Passport platform’s public website and appointment-booking flow, plus the frontends for the General Company for Ports of Iraq and the Shipping Agencies systems.',
-				'Mentored three interns through their first production features.',
+				'The public website and appointment booking of the Iraqi Electronic Passport, and the frontends for the General Company for Ports of Iraq and the Shipping Agencies.',
+				'Mentored three interns until their first features were in production.',
 			],
 		},
 		{
@@ -85,7 +85,7 @@
 			start: 'Oct 2021',
 			end: 'Oct 2022',
 			highlights: [
-				'Designed and built websites for Dutch brands, Inflexio among them, plus Speetu’s own logo and brand identity.',
+				'Designed and built websites for Dutch brands like Inflexio, and made Speetu’s own logo and brand identity.',
 			],
 		},
 		{
@@ -95,7 +95,7 @@
 			start: 'Jun 2021',
 			end: 'Oct 2021',
 			highlights: [
-				'Produced print and digital brand assets (brochures, posters, social-media sets, web graphics), mostly for beauty and organic brands, doctors, and surgeons.',
+				'Brochures, posters, social media posts and web graphics, mostly for beauty and organic brands, doctors and surgeons.',
 			],
 		},
 		{
@@ -105,7 +105,7 @@
 			start: 'Apr 2019',
 			end: 'Jun 2021',
 			highlights: [
-				'First job ever, in a mid-sized Al-Harithiya supermarket: checkout, inventory, and restocking, learning to handle impatient adults before having a high-school ID.',
+				'My first job ever, a supermarket in Al-Harithiya, I did the checkout, the inventory and the shelves, and learned how to deal with impatient adults before I even had a high school ID.',
 			],
 		},
 	]
