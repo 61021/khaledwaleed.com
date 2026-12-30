@@ -118,7 +118,7 @@
 				},
 			],
 			outro:
-				'From the same years: frontends for the General Company for Ports of Iraq and the Shipping Agencies systems.',
+				'Also at Digital Logic: frontends for the General Company for Ports of Iraq and the Shipping Agencies systems.',
 		},
 		{
 			id: 'earlier',
