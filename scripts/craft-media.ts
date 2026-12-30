@@ -93,17 +93,22 @@ const COLS = 3
 const ROWS = 2
 const cellW = Math.floor((W - GAP * (COLS + 1)) / COLS)
 const cellH = Math.floor((H - GAP * (ROWS + 1)) / ROWS)
+/** Clips whose point sits away from the middle of the frame. */
+const CROP: Record<string, string> = { 'loto-sports-goal': 'bottom' }
 const newest = items
 	.map((item, i) => ({ item, i }))
 	.filter(({ item }) => sorted[item.id])
 	.sort((a, b) => b.item.made.localeCompare(a.item.made) || a.i - b.i)
 	.slice(0, COLS * ROWS)
-	.map(({ item }) => sorted[item.id] as { poster: string })
+	.map(({ item }) => ({
+		poster: (sorted[item.id] as { poster: string }).poster,
+		crop: CROP[item.id] ?? 'centre',
+	}))
 if (newest.length === COLS * ROWS) {
 	const corner = Buffer.from(`<svg width="${cellW}" height="${cellH}"><rect width="${cellW}" height="${cellH}" rx="12" ry="12"/></svg>`)
 	const cells = await Promise.all(newest.map(async (m, i) => ({
 		input: await sharp(path.join(OUT, m.poster))
-			.resize(cellW, cellH, { fit: 'cover' })
+			.resize(cellW, cellH, { fit: 'cover', position: m.crop })
 			.composite([
 				{ input: corner, blend: 'dest-in' },
 			])
