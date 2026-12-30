@@ -116,7 +116,7 @@ static/                   # paintings, logos, manifest, etc.
 | `/library`  | Books (hidden for now, 302s to `/likes`)                                                |
 | `/films`    | A ledger of ~225 rated films & shows, server-rendered from D1, searchable, with stats   |
 | `/music`    | **Live** top tracks & artists from Spotify (hidden for now, 302s to `/likes`)           |
-| `/likes`    | A catalogue of obsessions                                                               |
+| `/likes`    | Things I like: cinema, music, art, style, food                                          |
 | `/tools`    | The hardware, software, and services in daily use (`/uses` 301s here)                   |
 | `/contact`  | Ways to get in touch                                                                    |
 

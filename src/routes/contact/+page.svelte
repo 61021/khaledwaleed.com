@@ -23,7 +23,7 @@
 
 <Seo
 	title='Contact'
-	description='Get in touch with Khaled Waleed, design engineer in Baghdad. Available for select consulting and contract work.'
+	description='Contact Khaled Waleed, design engineer in Baghdad. Open to senior roles and select contract work.'
 />
 
 <SchemaOrg schema={contactSchema} />

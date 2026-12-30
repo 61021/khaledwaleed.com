@@ -19,7 +19,7 @@
 			key: 'projects',
 			name: 'Projects',
 			span: 3,
-			note: 'Seven government platforms, two products of my own, and the client work, with the numbers.',
+			note: 'Iraq Loto, seven government platforms, two products of my own, and the rest of the client work.',
 		},
 		{
 			href: '/writing',
@@ -81,7 +81,7 @@
 </script>
 
 <Seo
-	description='Khaled Waleed is a design engineer in Baghdad, Iraq, building production web apps in SvelteKit, Nuxt, and Go.'
+	description='Khaled Waleed is a design engineer in Baghdad. He leads frontend at Enjaz, built Iraq Loto alone, and rebuilt seven government platforms used by 4M+ people.'
 	type='profile'
 />
 

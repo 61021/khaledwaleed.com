@@ -277,7 +277,7 @@
 		},
 	]
 
-	const description = `A scattered, evolving catalogue of Khaled Waleed's obsessions: cinema, music, art, style, food, philosophy, and everything in between. Updated ${lastUpdated}.`
+	const description = `What Khaled Waleed likes: cinema, music, art, style, food, places, and more. Updated ${lastUpdated}.`
 
 	const schema = {
 		'@context': 'https://schema.org',

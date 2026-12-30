@@ -11,7 +11,7 @@
 	{#snippet lede()}
 		<p>
 			{page.status === 404
-				? 'Nothing lives at this address. The link may be old, or the page may have moved.'
+				? 'There is no page at this address. The link may be old, or the page may have moved.'
 				: (page.error?.message ?? 'An unexpected error occurred.')}
 		</p>
 	{/snippet}

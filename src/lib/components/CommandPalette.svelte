@@ -76,7 +76,7 @@
 		{
 			id: 'likes',
 			title: 'Likes',
-			subtitle: 'A catalogue of obsessions',
+			subtitle: 'Cinema, music, art, style, food',
 			href: '/likes',
 			kind: 'page',
 		},

@@ -97,7 +97,7 @@
 		{
 			id: 'government',
 			name: 'Government platforms',
-			intro: 'From the Enjaz and Digital Logic years.',
+			intro: 'Built at Enjaz, and at Digital Logic before it.',
 			items: [
 				{
 					name: 'The seven oil platforms',
@@ -260,7 +260,7 @@
 
 <PageHeader room='projects' title='Projects'>
 	{#snippet lede()}
-		<p>What I have shipped, with the numbers. Clips of the details are on <a href='/showcase' class='link'>Showcase</a>.</p>
+		<p>What I have shipped. Clips of the details are on <a href='/showcase' class='link'>Showcase</a>.</p>
 	{/snippet}
 </PageHeader>
 

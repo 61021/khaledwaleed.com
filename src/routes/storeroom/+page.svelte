@@ -12,8 +12,8 @@
 	<header class='pt-32 text-center sm:pt-36'>
 		<h1>Storeroom</h1>
 		<p class='mx-auto mt-4 max-w-md text-[var(--ink-muted)]'>
-			Paintings that used to hang here. When a room is re-hung, the old
-			canvas comes down to this page, plate and all.
+			Paintings that used to be on this site. When a page gets a new one,
+			the old one moves here.
 		</p>
 	</header>
 
