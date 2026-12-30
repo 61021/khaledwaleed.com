@@ -3,7 +3,7 @@
 	import { formatDate } from '#lib/posts.ts'
 	import { reveal } from '#lib/reveal.ts'
 
-	const lastUpdated = '2026-11-15'
+	const lastUpdated = '2026-12-30'
 
 	type Project = {
 		name: string
@@ -63,7 +63,7 @@
 				{
 					name: 'Iraq Loto',
 					url: 'https://loto.iq',
-					measure: '590K+ users',
+					measure: '870K+ users',
 					note: 'Iraq’s national lottery, built entirely by me, sold on the web, in Super Qi and on POS terminals in shops.',
 				},
 				{
