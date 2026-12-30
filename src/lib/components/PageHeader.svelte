@@ -8,17 +8,19 @@
 		eyebrow?: string
 		title: string
 		lede?: Snippet
+		/** rests the copy on the canvas's lower edge, for a painting too bright mid-height */
+		low?: boolean
 		children?: Snippet
 	}
 
-	const { room, eyebrow, title, lede, children }: Props = $props()
+	const { room, eyebrow, title, lede, low = false, children }: Props = $props()
 
 	const p = $derived(paintings[room as keyof typeof paintings])
 </script>
 
 <header class='page-header'>
 	<div class='hero-wrap'>
-		<div class='hero' style:--focal={p?.focal ?? 'center'}>
+		<div class={['hero', low && 'low']} style:--focal={p?.focal ?? 'center'}>
 			<!-- One hero canvas per page; a room change walks it in under
 			     the old room's copy. -->
 			<div class='hero-art'>
@@ -220,6 +222,21 @@
 		.hero-content {
 			padding-block: 3.5rem;
 			text-align: center;
+		}
+
+		/* The bottom padding clears the plate. */
+		.low {
+			justify-content: flex-end;
+			padding-bottom: 3.25rem;
+		}
+
+		.low .hero-content {
+			padding-block: 0 0.5rem;
+		}
+
+		.low .lede {
+			margin-top: 0.6rem;
+			max-width: none;
 		}
 
 		.hero-eyebrow {
