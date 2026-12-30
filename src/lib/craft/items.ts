@@ -115,11 +115,12 @@ export const items: CraftItem[] = [
 		id: 'quickev-station-map',
 		title: 'Station map',
 		project: 'Quick EV',
-		about: 'A night map of Baghdad with the charging station on it, picking the pin flies the map in while the station card opens with its plugs, price and hours.',
+		about: 'A night map of Baghdad with the charging station on it, tapping the pin flies the map in while the station card opens with its price and hours.',
 		made: '2026-10',
 		href: `${quickev}/stations`,
 		link: 'production',
 		ground: 'dark',
+		caption: 'top',
 	},
 	{
 		id: 'turner-storm',
