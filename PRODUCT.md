@@ -21,7 +21,7 @@ A personal museum instead of a developer portfolio: every page is a room hung wi
 ## Operating Context
 
 - SvelteKit 5 + Tailwind 4 + mdsvex, prerendered pages and API routes served by one Cloudflare Worker; push to main is a deploy.
-- The films and music logs read from a self-hosted PocketBase; posters are served from its file fields.
+- The film log lives in a D1 database and its posters in an R2 bucket; /music reads live from Spotify and is hidden for now.
 - Facts about Khaled sync FROM a private canon file (khaled.md) outside this repo and are never invented on-site first; /story mirrors the CV word for word.
 
 ## Capabilities and Constraints
